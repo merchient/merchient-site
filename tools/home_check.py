@@ -8,7 +8,7 @@ Exits 0 only when all five checks hold; prints one line per check.
      icons, insurance/, accounting/ and privacy/ (all three present); none points at any other page or page folder.
   3. No script, form, img, svg, iframe, og:, twitter:, external URL; the CSP meta has no script-src.
   4. sitemap.xml has exactly the four <loc>s: the home page, /insurance/, /accounting/, /privacy/.
-  5. sitemap.xml does not list /samples/ or example/ (robots.txt keeps /samples/ out of search).
+  5. sitemap.xml does not list /samples/ or example/ (robots.txt asks search engines not to crawl /samples/).
 Paste S3 (30 Nov 2026) retired the old product pages and removed the checks that tested only them: d/ and its template
 unchanged (old check 5), every old .html page still there (old check 6), and the checks on example/outbound/ (old
 checks 7, 9, 10, 11 and 12). tools/live_check.py checks the rest of the live site.
@@ -186,7 +186,7 @@ def main():
     for word in ('samples', 'example'):
         if word in sm:
             problems.append('sitemap.xml mentions "%s"' % word)
-    check('sitemap: does not list /samples/ (robots.txt keeps it out of search) or example/', problems)
+    check('sitemap: does not list /samples/ (robots.txt asks search engines not to crawl it) or example/', problems)
 
     bad = 0
     for name, problems in results:

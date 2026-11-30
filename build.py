@@ -7,7 +7,7 @@ Run it from this folder after adding or removing a page:
     python3 build.py --check    changes nothing, and fails if sitemap.xml is out of date or a listed page is missing
 
 The pages are hand-written. The sitemap lists the home page, /insurance/, /accounting/ and /privacy/. /samples/ never
-goes in (robots.txt keeps it out of search).
+goes in (robots.txt asks search engines not to crawl it).
 
 Paste S3 (30 Nov 2026) retired the old products' pages and everything this script used to build for them (the
 ingredient guides, the ad index, Winning Lines, the scan box, the founding places and the configurator).
