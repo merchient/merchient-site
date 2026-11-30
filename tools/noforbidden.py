@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""noforbidden: content 42's forbidden-word list (the register) on the home page and /pricing (site 51).
+"""noforbidden: content 42's forbidden-word list (the register) on the home page (site 51; /pricing was retired in paste S3).
 
 The list is the REGISTER rule of ~/code/merchient-content/tools/check.py (content 42, read only), copied here: an
 exclamation mark, "only", "just", "discount", "cheap", "free", "trial", "no card", approv*, "ban" or "ban-proof",
@@ -9,7 +9,7 @@ brand's line quoted as it ran, in the sample) is not ours and is skipped; every 
 It reads what nofree.py reads: the visible text, inline scripts, mailto links and the attributes a reader or a
 search engine sees (content, alt, title, aria-label, placeholder, value, data-say).
 
-  python3 tools/noforbidden.py              index.html and pricing.html; exit 1 on any hit
+  python3 tools/noforbidden.py              index.html; exit 1 on any hit
   python3 tools/noforbidden.py PAGE ...     the pages named
   python3 tools/noforbidden.py --selftest   the built-in cases
 """
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nofree  # noqa: E402  (the same page reader)
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT = ("index.html", "pricing.html")
+DEFAULT = ("index.html",)  # paste S3: pricing.html is retired
 nofree.ATTRS = nofree.ATTRS | {"data-say"}
 REGISTER = (
     (re.compile(r"(?<!<)!(?!\[)"), "an exclamation mark"),

@@ -1,29 +1,20 @@
 #!/usr/bin/env python3
-"""Site 54: the check for the plain home page. Run: python3 -I tools/home_check.py
+"""The check for the home page (site 54, paste S2, paste S3). Run: python3 -I tools/home_check.py
 
-Exits 0 only when all twelve checks hold; prints one line per check.
-  1. index.html carries Varma's text (11 Nov 2026) word for word, and nothing else, on its visible text.
-  2. Every href and src is one of the allowed few; none points at any page or page folder of the repo.
+Exits 0 only when all five checks hold; prints one line per check.
+  1. index.html carries the S2 text word for word, and nothing else, on its visible text; since paste S3 the footer is
+     the one line with the address and a link to Privacy.
+  2. Every href and src is one of the allowed few: /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts,
+     icons, insurance/, accounting/ and privacy/ (all three present); none points at any other page or page folder.
   3. No script, form, img, svg, iframe, og:, twitter:, external URL; the CSP meta has no script-src.
-  4. sitemap.xml has exactly one <loc>: https://merchient.com/
-  5. Nothing under d/ and not order-desk-template.html differs from HEAD.
-  6. Every .html file that HEAD tracks still exists.
-Site 55 adds three:
-  7. example/outbound/index.html exists and has <meta name="robots" content="noindex, nofollow">.
-  8. sitemap.xml does not list it (check 4 holds: exactly one <loc>, the home page).
-  9. index.html has no link to example/.
-Site 56 adds three (on Varma's corrected example page):
- 10. no http:// or https:// reference in any href, src or CSS url(...) (no outside fonts or files).
- 11. no <form, <img, <iframe and no <script src=; one inline script is allowed (it draws the table).
- 12. its visible text contains "any likeness to a real business is by chance" and "7 days after you give us access".
-Paste S2 (30 Nov 2026): the home page says the story the cold emails tell (insurance agencies and accounting firms).
-  Check 1 now holds the S2 text instead of Varma's 11 Nov text (which had "Half is paid to start"); check 2 also allows
-  the two links insurance/ and accounting/; checks 4 and 8 want the three <loc>s: the home page, /insurance/, /accounting/.
-  The page text is joined as written (no space added between an element and the text after it).
+  4. sitemap.xml has exactly the four <loc>s: the home page, /insurance/, /accounting/, /privacy/.
+  5. sitemap.xml does not list /samples/ or example/ (robots.txt keeps /samples/ out of search).
+Paste S3 (30 Nov 2026) retired the old product pages and removed the checks that tested only them: d/ and its template
+unchanged (old check 5), every old .html page still there (old check 6), and the checks on example/outbound/ (old
+checks 7, 9, 10, 11 and 12). tools/live_check.py checks the rest of the live site.
 """
 import os
 import re
-import subprocess
 import sys
 from html.parser import HTMLParser
 
@@ -99,25 +90,6 @@ class Page(HTMLParser):
             self.body.append(data)
 
 
-class VisibleText(HTMLParser):
-    """All text a visitor sees: everything outside script, style and title."""
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.stack, self.parts = [], []
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ('script', 'style', 'title'):
-            self.stack.append(tag)
-
-    def handle_endtag(self, tag):
-        if self.stack and self.stack[-1] == tag:
-            self.stack.pop()
-
-    def handle_data(self, data):
-        if not self.stack:
-            self.parts.append(data)
-
-
 def repo_page_names():
     """Every .html file in the repo (name, stem, path) and every top-level folder that holds one, plus OLD_NAMES."""
     names = set(OLD_NAMES)
@@ -132,10 +104,6 @@ def repo_page_names():
                 if os.sep in rel:
                     names.add(top)
     return names
-
-
-def git(*args):
-    return subprocess.run(['git', '-C', ROOT] + list(args), capture_output=True, text=True)
 
 
 def main():
@@ -211,89 +179,14 @@ def main():
         locs = re.findall(r'<loc>([^<]*)</loc>', f.read())
     check('sitemap: exactly the <loc>s ' + ', '.join(SITEMAP), [] if locs == SITEMAP else ['found %r' % locs])
 
-    # 5. d/ and the template untouched
-    r = git('diff', '--quiet', 'HEAD', '--', 'd', 'order-desk-template.html')
-    check('git diff --quiet HEAD -- d order-desk-template.html', [] if r.returncode == 0 else ['exit %d %s' % (r.returncode, r.stderr.strip())])
-
-    # 6. every tracked old page still exists
-    r = git('ls-tree', '-r', '--name-only', 'HEAD')
-    tracked = [p for p in r.stdout.splitlines() if p.endswith('.html')]
-    gone = [p for p in tracked if not os.path.exists(os.path.join(ROOT, p))]
-    check('pages: all %d .html files tracked at HEAD still exist' % len(tracked),
-          gone + ([] if r.returncode == 0 and tracked else ['git ls-tree found nothing']))
-
-    # 7. Varma's example page exists and is noindex
-    problems = []
-    ex = os.path.join(ROOT, 'example', 'outbound', 'index.html')
-    if not os.path.isfile(ex):
-        problems.append('example/outbound/index.html does not exist')
-    else:
-        with open(ex, encoding='utf-8') as f:
-            ex_page = Page()
-            ex_page.feed(f.read())
-        robots = [(m.get('content') or '').replace(' ', '').lower() for m in ex_page.metas
-                  if (m.get('name') or '').lower() == 'robots']
-        if 'noindex,nofollow' not in robots:
-            problems.append('no <meta name="robots" content="noindex, nofollow">; found %r' % robots)
-    check('example: example/outbound/index.html exists and has the noindex, nofollow meta', problems)
-
-    # 8. the sitemap does not list it
+    # 5. the sitemap leaves out /samples/ and example/
     with open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8') as f:
         sm = f.read()
     problems = []
-    if 'example' in sm:
-        problems.append('sitemap.xml mentions "example"')
-    if 'samples' in sm:
-        problems.append('sitemap.xml mentions "samples" (S1/S2: /samples/ stays out of search)')
-    if locs != SITEMAP:
-        problems.append('sitemap.xml <loc> list is %r, not %r' % (locs, SITEMAP))
-    check('sitemap: does not list example/outbound/ or /samples/ (still the four <loc>s of check 4)', problems)
-
-    # 9. the home page does not link to it
-    problems = []
-    for tag, k, v in page.links:
-        if 'example' in v.lower():
-            problems.append('<%s %s="%s">' % (tag, k, v))
-    if re.search(r'example/', raw, re.I):
-        problems.append('index.html contains the text "example/"')
-    check('links: index.html has no link to example/', problems)
-
-    # 10 to 12. Varma's corrected example page: nothing from outside, nothing that takes input, the two lines
-    problems10, problems11, problems12 = [], [], []
-    if not os.path.isfile(ex):
-        for p in (problems10, problems11, problems12):
-            p.append('example/outbound/index.html does not exist')
-    else:
-        with open(ex, encoding='utf-8') as f:
-            ex_raw = f.read()
-        ex_low = ex_raw.lower()
-        # 10. no outside reference in an href, a src or a CSS url(...) (a protocol-relative // counts as outside)
-        refs = re.findall(r'\b(?:href|src)\s*=\s*["\']?\s*([^"\'>\s]+)', ex_raw, re.I)
-        refs += re.findall(r'url\(\s*["\']?\s*([^)"\']+)', ex_raw, re.I)
-        refs += re.findall(r'@import\s+["\']?\s*([^"\';\s]+)', ex_raw, re.I)
-        for v in refs:
-            if re.match(r'(?:https?:)?//', v.strip(), re.I) or re.search(r'https?://', v, re.I):
-                problems10.append('outside reference ' + v)
-        # 11. no form, img, iframe, script src; one inline script allowed
-        for t in ('<form', '<img', '<iframe'):
-            if t in ex_low:
-                problems11.append(t + ' found')
-        if re.search(r'<script\b[^>]*\bsrc\s*=', ex_low):
-            problems11.append('<script src= found')
-        n_scripts = len(re.findall(r'<script\b', ex_low))
-        if n_scripts > 1:
-            problems11.append('want at most one inline script, found %d' % n_scripts)
-        # 12. the two lines, on the visible text
-        vt = VisibleText()
-        vt.feed(ex_raw)
-        ex_visible = collapse(' '.join(vt.parts))
-        for want in ('any likeness to a real business is by chance', '7 days after you give us access'):
-            if want not in ex_visible:
-                problems12.append('visible text lacks "%s"' % want)
-    check('example: no http:// or https:// in any href, src or CSS url(...) (no outside fonts or files)', problems10)
-    check('example: no <form, <img, <iframe, no <script src=; one inline script allowed', problems11)
-    check('example: visible text has "any likeness to a real business is by chance" and "7 days after you give us access"',
-          problems12)
+    for word in ('samples', 'example'):
+        if word in sm:
+            problems.append('sitemap.xml mentions "%s"' % word)
+    check('sitemap: does not list /samples/ (robots.txt keeps it out of search) or example/', problems)
 
     bad = 0
     for name, problems in results:
