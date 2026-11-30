@@ -2,7 +2,8 @@
 """The check for the live site after paste S3 (30 Nov 2026). Run: python3 -I tools/live_check.py
 
 Paste S3 retired every page of the old products; the site is the home page, /insurance/, /accounting/, /privacy/, the
-404 page and /samples/. Exits 0 only when all six checks hold; prints one line per check.
+404 page and /samples/, and three redirect pages at old addresses. Exits 0 only when all seven checks hold; prints one
+line per check.
   1. The published files (git ls-files: what a push to main publishes) are exactly LIVE_FILES, no more and no fewer.
   2. Every live page's footer is the one line with the address and one link, to Privacy (there is no Terms page).
   3. No live page contains "Vera", "rejected ad", "Half", "$450", "$2,500", "$6,000" or "hello@merchient.com".
@@ -11,6 +12,8 @@ Paste S3 retired every page of the old products; the site is the home page, /ins
   5. The 404 page says "There is no page at this address." and links to the home page, /insurance/, /accounting/ and
      akhil@merchient.com, and is noindex.
   6. The privacy page says what the paste lists, and nothing else.
+  7. privacy.html, terms.html and data-deletion.html (old addresses outside dashboards may hold) are redirect pages only:
+     noindex, a meta refresh to /privacy/, one plain link to /privacy/ and no other text; no retired word.
 """
 import os
 import posixpath
@@ -31,7 +34,9 @@ LIVE_FILES = {
     'samples/renewal-policy-check.pdf', 'samples/renewal-policy-check-page-1.png',
     'samples/month-end-close.pdf', 'samples/month-end-close-page-1.png',
     'tools/home_check.py', 'tools/live_check.py', 'tools/nofree.py', 'tools/noforbidden.py',
+    'privacy.html', 'terms.html', 'data-deletion.html',
 }
+REDIRECTS = ('privacy.html', 'terms.html', 'data-deletion.html')  # each sends the visitor on to /privacy/
 PAGES = {  # each live page and the address it is served at
     'index.html': '/', 'insurance/index.html': '/insurance/', 'accounting/index.html': '/accounting/',
     'privacy/index.html': '/privacy/', '404.html': None,
@@ -87,6 +92,32 @@ class Page(HTMLParser):
             self.main.append(data)
         elif self.part == 'footer':
             self.footer.append(data)
+
+
+class Body(HTMLParser):
+    """For the redirect pages: links, metas, and all text inside body."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self.metas, self.text, self.inside = [], [], [], False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for k in ('href', 'src'):
+            if k in a:
+                self.links.append((tag, k, a[k]))
+        if tag == 'meta':
+            self.metas.append(a)
+        if tag == 'body':
+            self.inside = True
+
+    def handle_endtag(self, tag):
+        if tag == 'body':
+            self.inside = False
+
+    def handle_data(self, data):
+        if self.inside:
+            self.text.append(data)
 
 
 def read(rel):
@@ -186,6 +217,35 @@ def main():
     text = collapse(''.join(page.main))
     check('privacy: the paste\'s four points and the contact, nothing else',
           [] if text == collapse(' '.join(PRIVACY)) else ['main text reads %r' % text])
+
+    # 7. the redirect pages at the old addresses
+    problems = []
+    for rel in REDIRECTS:
+        with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
+            raw = f.read()
+        page = Body()
+        page.feed(raw)
+        metas = page.metas
+        robots = [(m.get('content') or '').lower() for m in metas if (m.get('name') or '').lower() == 'robots']
+        refresh = [(m.get('content') or '').replace(' ', '') for m in metas
+                   if (m.get('http-equiv') or '').lower() == 'refresh']
+        hrefs = [v for _t, k, v in page.links if k == 'href' and _t == 'a']
+        if robots != ['noindex']:
+            problems.append('%s: robots meta is %r' % (rel, robots))
+        if refresh != ['0;url=/privacy/']:
+            problems.append('%s: refresh is %r' % (rel, refresh))
+        if hrefs != ['/privacy/']:
+            problems.append('%s: links %r' % (rel, hrefs))
+        if collapse(''.join(page.text)) != 'Privacy':
+            problems.append('%s: body text reads %r' % (rel, collapse(''.join(page.text))))
+        for t in ('<script', '<form', '<iframe', '<img', '<link rel="stylesheet"'):
+            if t in raw.lower():
+                problems.append('%s: %s found' % (rel, t))
+        for word in BANNED:
+            if word in raw:
+                problems.append('%s contains %r' % (rel, word))
+    check('redirects: %s each noindex, a refresh to /privacy/, one link to /privacy/, no other text' % ', '.join(REDIRECTS),
+          problems)
 
     bad = 0
     for name, problems in results:

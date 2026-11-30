@@ -11,6 +11,7 @@ It is a static site: plain HTML pages and one stylesheet, with no JavaScript, no
 - `accounting/`: month-end close for accounting firms, with page one of the sample shown the same way
 - `privacy/`: the privacy page
 - `404.html`: shown for every address with no page
+- `privacy.html`, `terms.html`, `data-deletion.html`: old addresses that outside dashboards may still hold; each sends the visitor on to `/privacy/` and asks search engines not to index it
 - `samples/`: the two sample PDFs and an image of page one of each; `robots.txt` asks search engines not to crawl the folder, and the sitemap leaves it out
 - `fonts/`: Archivo and Archivo Narrow, self-hosted, with their SIL Open Font License files
 
