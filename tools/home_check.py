@@ -16,6 +16,10 @@ Site 56 adds three (on Varma's corrected example page):
  10. no http:// or https:// reference in any href, src or CSS url(...) (no outside fonts or files).
  11. no <form, <img, <iframe and no <script src=; one inline script is allowed (it draws the table).
  12. its visible text contains "any likeness to a real business is by chance" and "7 days after you give us access".
+Paste S2 (30 Nov 2026): the home page says the story the cold emails tell (insurance agencies and accounting firms).
+  Check 1 now holds the S2 text instead of Varma's 11 Nov text (which had "Half is paid to start"); check 2 also allows
+  the two links insurance/ and accounting/; checks 4 and 8 want the three <loc>s: the home page, /insurance/, /accounting/.
+  The page text is joined as written (no space added between an element and the text after it).
 """
 import os
 import re
@@ -26,27 +30,32 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://merchient.com/'
 
-HEADING = 'We build and run automation for businesses'
-EXPECTED = [  # Varma's text, word for word; the labels are not page text
+HEADING = 'For insurance agencies and accounting firms'
+EXPECTED = [  # paste S2's home page text, word for word (every fact from the paste's story list)
     HEADING,
-    'Merchient takes one task your team does by hand every day and makes it run by itself, with a person checking anything unclear.',
+    'We start with one job for each.',
+    'Insurance agencies: renewal policy checks. You send a renewal and the expiring policy. '
+    'Within 24 hours you get every difference with its page number.',
+    'Accounting firms: month-end close. You send one month of bank and card activity for one client. '
+    'Within 24 hours you get every transaction categorized and each account reconciled to its statement.',
     'How we work',
-    'You see it working first. Before you pay, we show the task running on sample work, and then on a piece of your own.',
-    'A fixed price and a date. One page says what will be built, the price, and the day it goes live. '
-    'We aim for 7 days from the day you give us access. Half is paid to start. If it is not live on the agreed day, that half is returned.',
-    'We keep it running. A monthly plan covers watching it, fixing it, and changing it as your business changes. You can stop the plan in any month.',
+    'First job: no charge. One job on your own work, with the client name removed if you prefer. No contract.',
+    'The founding offer. We will choose two agencies and two accounting firms by 10 December 2026. No setup fee. '
+    'Nothing to pay until your own reviewer signs off. Then $1,500 a month, fixed for 12 months.',
     'How we check our work',
-    'We test each system against cases with known right answers before it touches real work. '
-    'It is built to stop and ask a person when it is not sure, instead of guessing.',
+    'Software does the first pass on every job. Akhil Varma, our founder, checks every result before it goes back to you. '
+    'Nothing goes to your client, or to a carrier.',
     'Contact',
-    'akhil@merchient.com',
+    'Reply to the email you received, or write to akhil@merchient.com.',
     'Merchient is a trading name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
 ]
 FOOTER = EXPECTED[-1]
+NEW_PAGES = ('insurance/', 'accounting/')  # paste S2: the two pages the home page links
+SITEMAP = [SITE] + [SITE + p for p in NEW_PAGES]
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
              'welcome', 'sample-report', 'sample-morning', 'vera-month', 'shopify', 'previews', 'weekly', 'd')
-ALLOWED_EXACT = {'/', './', SITE, 'mailto:akhil@merchient.com', 'styles.css'}
+ALLOWED_EXACT = {'/', './', SITE, 'mailto:akhil@merchient.com', 'styles.css'} | set(NEW_PAGES)
 ALLOWED_PATTERNS = (r'fonts/[A-Za-z0-9._-]+', r'favicon[A-Za-z0-9._-]*\.(?:ico|svg|png)', r'apple-touch-icon[A-Za-z0-9._-]*\.png')
 
 
@@ -139,7 +148,7 @@ def main():
     page.feed(raw)
 
     # 1. the text, word for word, in order, and nothing added
-    visible = collapse(' '.join(page.body))
+    visible = collapse(''.join(page.body))  # S2: joined as written, so "akhil@merchient.com." keeps its full stop
     problems, at = [], 0
     for want in EXPECTED:
         i = visible.find(want, at)
@@ -148,14 +157,14 @@ def main():
         else:
             at = i + len(want)
     if visible != collapse(' '.join(EXPECTED)):
-        problems.append('the page text differs from Varma\'s text (something added, left out or reworded)')
+        problems.append('the page text differs from the S2 text (something added, left out or reworded)')
     if collapse(' '.join(page.header)) != 'Merchient':
         problems.append('the header is not the plain word "Merchient"')
     h1 = re.findall(r'<h1[ >]', raw)
     h2 = re.findall(r'<h2[ >]', raw)
     if len(h1) != 1 or len(h2) != 3:
         problems.append('want one h1 and three h2, found %d and %d' % (len(h1), len(h2)))
-    check('text: Varma\'s paragraphs, headings and footer line word for word, nothing added', problems)
+    check('text: the S2 paragraphs, headings and footer line word for word, nothing added', problems)
 
     # 2. every href and src
     pages = repo_page_names()
@@ -164,14 +173,17 @@ def main():
         ok = v in ALLOWED_EXACT or any(re.fullmatch(p, v) for p in ALLOWED_PATTERNS)
         bare = v.split('#')[0].split('?')[0].lstrip('./').strip('/')
         old = bare in pages or (bare + '.html') in pages or bare.split('/')[0] in pages
-        if v.startswith('mailto:') or v in ('/', './', SITE):
+        if v.startswith('mailto:') or v in ('/', './', SITE) or v in NEW_PAGES:
             old = False
         if not ok or old:
             problems.append('<%s %s="%s">%s' % (tag, k, v, ' (a page of the repo)' if old else ''))
     if not page.links:
         problems.append('no links found (the parser read nothing)')
-    check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons (%d checked, %d pages and folders barred)'
-          % (len(page.links), len(pages)), problems)
+    missing = [p for p in NEW_PAGES if p not in [v for _t, _k, v in page.links]]
+    if missing:
+        problems.append('no link to %s' % ', '.join(missing))
+    check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons, and insurance/ and '
+          'accounting/ (both present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
 
     # 3. nothing else on the page
     problems = []
@@ -195,7 +207,7 @@ def main():
     # 4. the sitemap
     with open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8') as f:
         locs = re.findall(r'<loc>([^<]*)</loc>', f.read())
-    check('sitemap: exactly one <loc>, ' + SITE, [] if locs == [SITE] else ['found %r' % locs])
+    check('sitemap: exactly the <loc>s ' + ', '.join(SITEMAP), [] if locs == SITEMAP else ['found %r' % locs])
 
     # 5. d/ and the template untouched
     r = git('diff', '--quiet', 'HEAD', '--', 'd', 'order-desk-template.html')
@@ -229,9 +241,11 @@ def main():
     problems = []
     if 'example' in sm:
         problems.append('sitemap.xml mentions "example"')
-    if locs != [SITE]:
-        problems.append('sitemap.xml <loc> list is %r, not just %s' % (locs, SITE))
-    check('sitemap: does not list example/outbound/ (still the one <loc>, ' + SITE + ')', problems)
+    if 'samples' in sm:
+        problems.append('sitemap.xml mentions "samples" (S1/S2: /samples/ stays out of search)')
+    if locs != SITEMAP:
+        problems.append('sitemap.xml <loc> list is %r, not %r' % (locs, SITEMAP))
+    check('sitemap: does not list example/outbound/ or /samples/ (still the three <loc>s of check 4)', problems)
 
     # 9. the home page does not link to it
     problems = []
@@ -285,7 +299,7 @@ def main():
         for p in problems:
             print('        - ' + p)
         bad += bool(problems)
-    print('words in the page text (main and footer): %d; Varma\'s text: %d' % (
+    print('words in the page text (main and footer): %d; the S2 text: %d' % (
         len(visible.split()), len(' '.join(EXPECTED).split())))
     sys.exit(1 if bad else 0)
 
