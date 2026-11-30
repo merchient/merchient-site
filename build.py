@@ -1560,7 +1560,8 @@ def sitemap(guides, winning):
     # issues, winning lines, method, cases or d/. The old pages stay in the repo, reachable only by their addresses.
     # Paste S2 (30 Nov 2026): plus the two pages for the people the emails write to. /samples/ never goes in (robots.txt
     # keeps it out of search).
-    urls = [SITE, SITE + 'insurance/', SITE + 'accounting/']
+    # Paste S3 (30 Nov 2026): plus /privacy/, the short privacy page that replaces the old one.
+    urls = [SITE, SITE + 'insurance/', SITE + 'accounting/', SITE + 'privacy/']
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
 

@@ -47,10 +47,12 @@ EXPECTED = [  # paste S2's home page text, word for word (every fact from the pa
     'Nothing goes to your client, or to a carrier.',
     'Contact',
     'Reply to the email you received, or write to akhil@merchient.com.',
-    'Merchient is a trading name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
+    # Paste S3 (30 Nov 2026): the footer line on every live page, and a link to Privacy (there is no Terms page).
+    'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
+    'Privacy',
 ]
-FOOTER = EXPECTED[-1]
-NEW_PAGES = ('insurance/', 'accounting/')  # paste S2: the two pages the home page links
+FOOTER = EXPECTED[-2]
+NEW_PAGES = ('insurance/', 'accounting/', 'privacy/')  # paste S2: the two pages the home page links; S3: privacy/
 SITEMAP = [SITE] + [SITE + p for p in NEW_PAGES]
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
@@ -182,8 +184,8 @@ def main():
     missing = [p for p in NEW_PAGES if p not in [v for _t, _k, v in page.links]]
     if missing:
         problems.append('no link to %s' % ', '.join(missing))
-    check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons, and insurance/ and '
-          'accounting/ (both present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
+    check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons, and insurance/, '
+          'accounting/ and privacy/ (all present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
 
     # 3. nothing else on the page
     problems = []
@@ -245,7 +247,7 @@ def main():
         problems.append('sitemap.xml mentions "samples" (S1/S2: /samples/ stays out of search)')
     if locs != SITEMAP:
         problems.append('sitemap.xml <loc> list is %r, not %r' % (locs, SITEMAP))
-    check('sitemap: does not list example/outbound/ or /samples/ (still the three <loc>s of check 4)', problems)
+    check('sitemap: does not list example/outbound/ or /samples/ (still the four <loc>s of check 4)', problems)
 
     # 9. the home page does not link to it
     problems = []
