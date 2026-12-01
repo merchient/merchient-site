@@ -6,7 +6,8 @@ Paste S3 retired every page of the old products; the site is the home page, /ins
 web pages (tools/samples_check.py checks those against the PDFs). Exits 0 only when all seven checks hold; prints one
 line per check.
   1. The published files (git ls-files: what a push to main publishes) are exactly LIVE_FILES, no more and no fewer.
-  2. Every live page's footer is the one line with the address and one link, to Privacy (there is no Terms page).
+  2. Every live page's footer is the one line with the address and, since paste site-d1203, five links: How it works,
+     Your data, The founding offer, Samples, Privacy (there is no Terms page).
   3. No live page contains "Vera", "rejected ad", "Half", "$450", "$2,500", "$6,000" or "hello@merchient.com".
   4. Every href and src on a live page resolves to a published file (or is mailto:akhil@merchient.com); the 404 page's
      start at the site root, because GitHub Pages shows it at any depth. No script, form or iframe on any live page.
@@ -49,7 +50,10 @@ PAGES = {  # each live page and the address it is served at
     'samples/month-end-close/index.html': '/samples/month-end-close/',
     'how-it-works/index.html': '/how-it-works/', 'your-data/index.html': '/your-data/', 'founding/index.html': '/founding/',
 }
-FOOTER = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA. Privacy'
+FOOTER = ('Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA. '
+          'How it works Your data The founding offer Samples Privacy')  # site-d1203: five links
+FOOTER_TARGETS = ['how-it-works/index.html', 'your-data/index.html', 'founding/index.html', 'samples/index.html',
+                  'privacy/index.html']
 BANNED = ('Vera', 'rejected ad', 'Half', '$450', '$2,500', '$6,000', 'hello@merchient.com')
 NOT_FOUND = ['Page not found', 'There is no page at this address.', 'The home page',
              'For insurance agencies: renewal policy checks', 'For accounting firms: month-end close',
@@ -170,9 +174,10 @@ def main():
         if text != FOOTER:
             problems.append('%s: footer reads %r' % (rel, text))
         links = [target(PAGES[rel] or '/', v) for v in page.footer_links]
-        if links != ['privacy/index.html']:
+        if links != FOOTER_TARGETS:
             problems.append('%s: footer links %r' % (rel, page.footer_links))
-    check('footer: every live page has the one line with the address, and one link, to Privacy', problems)
+    check('footer: every live page has the one line with the address, and the links How it works, Your data, '
+          'The founding offer, Samples, Privacy', problems)
 
     # 3. the retired words. site-d1203: the renewal sample's wind deductible is $2,500 (as in its PDF and the email);
     # that page's text is pinned to the PDF by tools/samples_check.py, so "$2,500" is not the old setup price there.

@@ -5,7 +5,8 @@ Exits 0 only when all five checks hold; prints one line per check.
   1. index.html carries the S2 text word for word, and nothing else, on its visible text; since paste S3 the footer is
      the one line with the address and a link to Privacy.
   2. Every href and src is one of the allowed few: /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts,
-     icons, insurance/, accounting/ and privacy/ (all three present); none points at any other page or page folder.
+     icons, insurance/, accounting/, privacy/, how-it-works/, your-data/, founding/ and samples/ (all present); none
+     points at any other page or page folder.
   3. No script, form, img, svg, iframe, og:, twitter:, external URL; the CSP meta has no script-src.
   4. sitemap.xml has exactly the seven <loc>s: the home page, /insurance/, /accounting/, /how-it-works/, /your-data/,
      /founding/, /privacy/ (paste site-d1203 added the middle three).
@@ -37,14 +38,16 @@ EXPECTED = [  # paste S2's home page text, word for word (every fact from the pa
     'How we check our work',
     'Software does the first pass on every job. Akhil Varma, our founder, checks every result before it goes back to you. '
     'Nothing goes to your client, or to a carrier.',
+    'How it works · Your data · Samples on made-up accounts',  # paste site-d1203: links to the new pages
     'Contact',
     'Reply to the email you received, or write to akhil@merchient.com.',
     # Paste S3 (30 Nov 2026): the footer line on every live page, and a link to Privacy (there is no Terms page).
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
-    'Privacy',
+    'How it works Your data The founding offer Samples Privacy',  # paste site-d1203: the footer's five links
 ]
 FOOTER = EXPECTED[-2]
-NEW_PAGES = ('insurance/', 'accounting/', 'privacy/')  # paste S2: the two pages the home page links; S3: privacy/
+NEW_PAGES = ('insurance/', 'accounting/', 'privacy/',  # paste S2: the two pages the home page links; S3: privacy/
+             'how-it-works/', 'your-data/', 'founding/', 'samples/')  # paste site-d1203
 SITEMAP = [SITE] + [SITE + p for p in ('insurance/', 'accounting/', 'how-it-works/', 'your-data/', 'founding/',
                                        'privacy/')]  # paste site-d1203: three more pages
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
@@ -154,8 +157,8 @@ def main():
     missing = [p for p in NEW_PAGES if p not in [v for _t, _k, v in page.links]]
     if missing:
         problems.append('no link to %s' % ', '.join(missing))
-    check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons, and insurance/, '
-          'accounting/ and privacy/ (all present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
+    check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons, and '
+          + ', '.join(NEW_PAGES) + ' (all present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
 
     # 3. nothing else on the page
     problems = []
