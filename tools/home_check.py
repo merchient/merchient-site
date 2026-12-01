@@ -7,7 +7,8 @@ Exits 0 only when all five checks hold; prints one line per check.
   2. Every href and src is one of the allowed few: /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts,
      icons, insurance/, accounting/ and privacy/ (all three present); none points at any other page or page folder.
   3. No script, form, img, svg, iframe, og:, twitter:, external URL; the CSP meta has no script-src.
-  4. sitemap.xml has exactly the four <loc>s: the home page, /insurance/, /accounting/, /privacy/.
+  4. sitemap.xml has exactly the seven <loc>s: the home page, /insurance/, /accounting/, /how-it-works/, /your-data/,
+     /founding/, /privacy/ (paste site-d1203 added the middle three).
   5. sitemap.xml does not list /samples/ or example/ (robots.txt asks search engines not to crawl /samples/).
 Paste S3 (30 Nov 2026) retired the old product pages and removed the checks that tested only them: d/ and its template
 unchanged (old check 5), every old .html page still there (old check 6), and the checks on example/outbound/ (old
@@ -44,7 +45,8 @@ EXPECTED = [  # paste S2's home page text, word for word (every fact from the pa
 ]
 FOOTER = EXPECTED[-2]
 NEW_PAGES = ('insurance/', 'accounting/', 'privacy/')  # paste S2: the two pages the home page links; S3: privacy/
-SITEMAP = [SITE] + [SITE + p for p in NEW_PAGES]
+SITEMAP = [SITE] + [SITE + p for p in ('insurance/', 'accounting/', 'how-it-works/', 'your-data/', 'founding/',
+                                       'privacy/')]  # paste site-d1203: three more pages
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
              'welcome', 'sample-report', 'sample-morning', 'vera-month', 'shopify', 'previews', 'weekly', 'd')

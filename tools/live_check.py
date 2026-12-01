@@ -39,6 +39,7 @@ LIVE_FILES = {
     # paste site-d1203: the samples as web pages, their index, and their check
     'samples/index.html', 'samples/renewal-policy-check/index.html', 'samples/month-end-close/index.html',
     'tools/samples_check.py',
+    'how-it-works/index.html', 'your-data/index.html', 'founding/index.html',
 }
 REDIRECTS = ('privacy.html', 'terms.html', 'data-deletion.html')  # each sends the visitor on to /privacy/
 PAGES = {  # each live page and the address it is served at
@@ -46,6 +47,7 @@ PAGES = {  # each live page and the address it is served at
     'privacy/index.html': '/privacy/', '404.html': None,
     'samples/index.html': '/samples/', 'samples/renewal-policy-check/index.html': '/samples/renewal-policy-check/',
     'samples/month-end-close/index.html': '/samples/month-end-close/',
+    'how-it-works/index.html': '/how-it-works/', 'your-data/index.html': '/your-data/', 'founding/index.html': '/founding/',
 }
 FOOTER = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA. Privacy'
 BANNED = ('Vera', 'rejected ad', 'Half', '$450', '$2,500', '$6,000', 'hello@merchient.com')
