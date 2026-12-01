@@ -629,3 +629,36 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 .first-page > a:hover img { border-color: var(--accent); }
 .first-page figcaption { margin-top: 8px; color: var(--muted); font-size: var(--t-s); }
 .first-page figcaption a { color: var(--ink); font-weight: 700; }
+
+/* site-d1203 (1 Dec 2026): the samples as web pages (samples/*/), their index, and the steps on /how-it-works/.
+   The sample tables use .rb (above), which stacks each row on a phone with its column names. */
+.wide { width: min(1000px, 100%); }
+.made-up { margin: 0 0 26px; padding: 12px 14px; background: var(--label); border: 2px solid var(--ink); border-left-width: 8px; }
+.made-up p { margin: 0 0 6px; }
+.made-up p:last-child { margin-bottom: 0; }
+.sample-doc { padding: 16px 16px 6px; background: var(--label); border: 2px solid var(--ink); }
+.doc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 4px solid var(--ink); }
+.legal .doc-head h2 { margin: 0; padding: 0; border: 0; font-size: var(--t-xl); }
+.doc-brand { margin: 0; font: 700 var(--t-s)/1.2 var(--narrow); letter-spacing: .14em; }
+.doc-meta { display: grid; gap: 10px 24px; margin: 0 0 14px; }
+.doc-meta dt { font: 700 var(--t-xs)/1.3 var(--narrow); letter-spacing: .06em; text-transform: uppercase; }
+.doc-meta dd { margin: 2px 0 0; }
+@media (min-width: 640px) { .doc-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } .doc-meta.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.doc-result { font-weight: 800; }
+.legal .sample-doc h3 { margin: 26px 0 8px; }
+.rb .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rb .diff { font-weight: 800; }
+.rb tr.total td { font-weight: 800; border-top: 4px solid var(--ink); }
+.doc-quote { margin: 0 0 1em; padding-left: 12px; border-left: 4px solid var(--ink); }
+.page-mark { margin: 30px 0 14px; padding-top: 8px; border-top: 2px dashed var(--ink); font: 700 var(--t-xs)/1.3 var(--narrow); letter-spacing: .06em; text-transform: uppercase; }
+.sign { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--ink); font-size: var(--t-s); }
+.doc-foot { margin: 18px 0 8px; padding-top: 8px; border-top: 1px solid var(--ink); font-size: var(--t-xs); }
+@media (max-width: 720px) {
+  .rb .num { text-align: left; }
+  .rb tr.total td { border-top: 0; }
+  .rb tr.total { border-top: 4px solid var(--ink); }
+}
+.sample-list { padding-left: 0 !important; list-style: none; border-bottom: 1px solid var(--ink); }
+.legal .sample-list li { margin: 0; padding: 16px 0; border-top: 1px solid var(--ink); }
+.legal .sample-list h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--t-l); }
+.sample-list p { margin: 0 0 6px; }

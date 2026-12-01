@@ -2,7 +2,8 @@
 """The check for the live site after paste S3 (30 Nov 2026). Run: python3 -I tools/live_check.py
 
 Paste S3 retired every page of the old products; the site is the home page, /insurance/, /accounting/, /privacy/, the
-404 page and /samples/, and three redirect pages at old addresses. Exits 0 only when all seven checks hold; prints one
+404 page and /samples/, and three redirect pages at old addresses. Paste site-d1203 added the samples' index and their
+web pages (tools/samples_check.py checks those against the PDFs). Exits 0 only when all seven checks hold; prints one
 line per check.
   1. The published files (git ls-files: what a push to main publishes) are exactly LIVE_FILES, no more and no fewer.
   2. Every live page's footer is the one line with the address and one link, to Privacy (there is no Terms page).
@@ -35,11 +36,16 @@ LIVE_FILES = {
     'samples/month-end-close.pdf', 'samples/month-end-close-page-1.png',
     'tools/home_check.py', 'tools/live_check.py', 'tools/nofree.py', 'tools/noforbidden.py',
     'privacy.html', 'terms.html', 'data-deletion.html',
+    # paste site-d1203: the samples as web pages, their index, and their check
+    'samples/index.html', 'samples/renewal-policy-check/index.html', 'samples/month-end-close/index.html',
+    'tools/samples_check.py',
 }
 REDIRECTS = ('privacy.html', 'terms.html', 'data-deletion.html')  # each sends the visitor on to /privacy/
 PAGES = {  # each live page and the address it is served at
     'index.html': '/', 'insurance/index.html': '/insurance/', 'accounting/index.html': '/accounting/',
     'privacy/index.html': '/privacy/', '404.html': None,
+    'samples/index.html': '/samples/', 'samples/renewal-policy-check/index.html': '/samples/renewal-policy-check/',
+    'samples/month-end-close/index.html': '/samples/month-end-close/',
 }
 FOOTER = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA. Privacy'
 BANNED = ('Vera', 'rejected ad', 'Half', '$450', '$2,500', '$6,000', 'hello@merchient.com')
@@ -166,10 +172,13 @@ def main():
             problems.append('%s: footer links %r' % (rel, page.footer_links))
     check('footer: every live page has the one line with the address, and one link, to Privacy', problems)
 
-    # 3. the retired words
+    # 3. the retired words. site-d1203: the renewal sample's wind deductible is $2,500 (as in its PDF and the email);
+    # that page's text is pinned to the PDF by tools/samples_check.py, so "$2,500" is not the old setup price there.
     problems = []
     for rel, (raw, page) in pages.items():
         for word in BANNED:
+            if word == '$2,500' and rel == 'samples/renewal-policy-check/index.html':
+                continue
             if word in raw:
                 problems.append('%s contains %r' % (rel, word))
     check('words: no live page contains ' + ', '.join('"%s"' % w for w in BANNED), problems)

@@ -12,12 +12,12 @@ It is a static site: plain HTML pages and one stylesheet, with no JavaScript, no
 - `privacy/`: the privacy page
 - `404.html`: shown for every address with no page
 - `privacy.html`, `terms.html`, `data-deletion.html`: old addresses that outside dashboards may still hold; each sends the visitor on to `/privacy/` and asks search engines not to index it
-- `samples/`: the two sample PDFs and an image of page one of each; `robots.txt` asks search engines not to crawl the folder, and the sitemap leaves it out
+- `samples/`: the two sample PDFs and an image of page one of each; an index page; and each sample as a web page with the same content as its PDF (`samples/renewal-policy-check/`, `samples/month-end-close/`), marked as a made-up account. `robots.txt` asks search engines not to crawl the folder, its pages are noindex, and the sitemap leaves it out
 - `fonts/`: Archivo and Archivo Narrow, self-hosted, with their SIL Open Font License files
 
 ## How it is built
 
-The pages are written by hand. `python3 build.py` writes `sitemap.xml`, which lists the home page, `/insurance/`, `/accounting/` and `/privacy/`; `python3 build.py --check` changes nothing and fails if it is out of date. `python3 -I tools/home_check.py` checks the home page, `python3 -I tools/live_check.py` checks the files that are published and every live page, and `tools/nofree.py` and `tools/noforbidden.py` check the words.
+The pages are written by hand. `python3 build.py` writes `sitemap.xml`, which lists the home page, `/insurance/`, `/accounting/` and `/privacy/`; `python3 build.py --check` changes nothing and fails if it is out of date. `python3 -I tools/home_check.py` checks the home page, `python3 -I tools/live_check.py` checks the files that are published and every live page, `python3 -I tools/samples_check.py` checks that each sample's web page has its PDF's text word for word, and `tools/nofree.py` and `tools/noforbidden.py` check the words.
 
 ## How it is published
 
