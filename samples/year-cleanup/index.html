@@ -19,9 +19,10 @@
 </head>
 <body>
 
-<!-- Paste R2 (4 Dec 2026): the PDF and the article below are written together by tools/make_sample.py from the
-     practice lane's sample facts (its numbers, read only), with QA's (K12) changes: no person named, every file listed.
-     tools/samples_check.py checks the page against the PDF word for word. -->
+<!-- Paste R2 (4 Dec 2026): the PDF is the practice lane's sample, copied byte for byte by tools/make_sample.py
+     (its rebuild of 4 Dec, 12:03, with QA's K12 changes: no person named, every file listed), and the article below
+     is written by the same script from that PDF's own words. tools/samples_check.py and make_sample.py --check check
+     the page against the PDF word for word. -->
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -39,41 +40,41 @@
     </div>
 
     <article class="sample-doc" aria-labelledby="doc-title">
-      <h2 id="doc-title">Page 1. The three-month test: 3 months behind, with no books</h2>
-      <p class="doc-note">A made-up business from our practice papers. The names, people and numbers are invented.</p>
-      <p>What the firm sent: 13 files: 9 monthly statements for 3 accounts (Savings 1409, Operating checking 2582, Business credit card 3170), a payroll register, a card-processor payout report, the firm's chart of accounts and a short note; no books at all.</p>
-      <p>Before: 500 bank and card lines, no books. After: 500 lines in a clean ledger, one per statement line. Every month ties to the bank statement to the cent, or we show the difference and why: 9 account-months tie, 0 show the difference and why. 6 lines wait for the firm's answer instead of a guess.</p>
+      <h2 id="doc-title">Page 1. The three-month test: 3 months behind, names covered, from the bank and card statements and the chart of accounts (plus the card processor's monthly statements, the payroll register)</h2>
+      <p class="doc-note">One of two made-up businesses in this sample, from our practice papers. The names, people and numbers are invented.</p>
+      <p>What the firm sent: 14 files: 8 bank and card statement files; the card processor's monthly statements; the firm's chart of accounts; a short note; the payroll register, for 3 accounts (Business credit card 5284, Operating checking 3584, Savings 3647); no books. We ask a firm for these papers when the client has them: the processor's statements turn net deposits into gross sales and fees; the payroll register turns net pay into gross wages.</p>
+      <p>Before: 379 bank and card lines, no books. After: 379 lines in a clean ledger, one per statement line. Every month ties to the bank statement to the cent, or we show the difference and why: 9 account-months tie, 0 show the difference and why. 6 lines wait for the firm's answer instead of a guess.</p>
       <h3>Each month against the bank statement</h3>
       <div class="rb-wrap">
         <table class="rb ties">
           <thead><tr><th scope="col">Account</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th></tr></thead>
           <tbody>
-            <tr><td data-label="Account">Savings 1409</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
-            <tr><td data-label="Account">Operating checking 2582</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
-            <tr><td data-label="Account">Business credit card 3170</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
+            <tr><td data-label="Account">Business credit card 5284</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
+            <tr><td data-label="Account">Operating checking 3584</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
+            <tr><td data-label="Account">Savings 3647</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
           </tbody>
         </table>
       </div>
       <h3>What we fixed</h3>
       <ul>
         <li>card sales deposited net of fees (grossed up): 1</li>
+        <li>sales tax inside sales (moved to sales tax payable): 1</li>
         <li>payroll booked net (grossed up to wages): 1</li>
-        <li>1099 vendors listed: 2</li>
       </ul>
-      <h3>What we would ask the firm</h3>
-      <p>1. Checks 1863 (2026-01-01, 199.96), 1879 (2026-01-01, 1,263.78) and 1880 (2026-03-30, 216.93) cleared with no payee printed and there are no books. Who were they paid to and what for?</p>
-      <p>2. A deposit of 4,052.48 on 2026-03-04 in operating checking has no description. What is it (patient payment, owner money, loan, refund)?</p>
-      <p>3. Card charge PAYPAL *VRNM 88 for 893.37 on 2026-03-17: who is this merchant and was it a business or personal purchase?</p>
-      <p>4. Card charge 'POS 0047 STORE 2231' for 381.95 on 2026-03-20 names no merchant: what was bought, and was it business or personal?</p>
-      <p>5. Under the client note's policy we treated these card charges as the owner's personal spending (Owner draw): Pebble Creek Kids Camp (2), Maison Lumen Boutique, Goldfinch Jewelers (2), Trailhead Outfitters. Please confirm none was a business expense.</p>
+      <h3>What we would ask the firm (one question per payee, the largest dollars first)</h3>
+      <p>1. Who made the 6,257.50 deposit on 2026-03-26 into checking 3584 and what was it for (customer payment, owner money, loan, refund)?</p>
+      <p>2. Per your note we booked these card charges as owner's draw (personal): Sunset Pet Resort (2), Pebble Creek Kids Camp, Goldfinch Jewelers, Trailhead Outfitters, Blue Lantern Spa and Salon. Please confirm none were business expenses.</p>
+      <p>3. What was the 753.39 card charge 'SQ *MERIDIAN 4471' on 2026-03-10 and what was it for?</p>
+      <p>4. What was the 622.69 card purchase 'POS 0047 STORE 2231' on 2026-02-16, and was it for the business?</p>
+      <p>5. Which account do you use for Oilcycle Waste Oil Pickup: Repairs and maintenance or Utilities?</p>
       <h3>How good, and how long</h3>
-      <p>Checked against the answer key of this made-up business: 500 of 500 lines categorized right; 10 of 10 planted problems found; 0 right lines changed wrongly; 9 of 9 account-months right; 0 guesses where the answer was to ask.</p>
-      <p>Time: 0.9 minutes of machine work, 0.6 more for a second, independent check; 1.5 minutes from papers to a checked result. Akhil reads every result before it goes back. Our promise is 48 hours (the clock stops while we wait on the firm).</p>
+      <p>Checked against the answer key of this made-up business: 379 of 379 lines categorized right; 22 of 22 planted problems found; 0 right lines changed wrongly; 9 of 9 account-months right; 0 guesses where the answer was to ask.</p>
+      <p>Time: 1.3 minutes of machine work, 0.4 more for a second, independent check; 1.9 minutes from papers to a checked result. Akhil reads every result before it goes back. Our promise is 48 hours (the clock stops while we wait on the firm).</p>
       <hr class="doc-break">
       <h2>Page 2. The full catch-up: 12 months behind, with the client's own messy books</h2>
-      <p class="doc-note">A made-up business from our practice papers. The names, people and numbers are invented.</p>
-      <p>What the firm sent: 42 files: 36 monthly statements for 3 accounts (Operating checking 3824, Business checking 2 4077, Business credit card 8027), 2 of them as exports, a loan statement, a payroll register, a card-processor payout report, the firm's chart of accounts and a short note; and the client's own books: 1687 rows kept through 2026-05, 11 of them uncategorized.</p>
-      <p>Before: 4025 bank and card lines, 2347 of them not in the client's books at all. After: 4025 lines in a clean ledger, one per statement line. Every month ties to the bank statement to the cent, or we show the difference and why: 36 account-months tie, 0 show the difference and why. 9 lines wait for the firm's answer instead of a guess.</p>
+      <p class="doc-note">One of two made-up businesses in this sample, from our practice papers. The names, people and numbers are invented.</p>
+      <p>What the firm sent: 42 files: 36 bank and card statement files; the firm's chart of accounts; a short note; the client's own books; the payroll register; the card processor's payout report; the loan statement, for 3 accounts (Operating checking 3824, Business checking 2 4077, Business credit card 8027); the client's books: 1687 rows kept through 2026-05, 11 of them uncategorized. We ask a firm for these papers when the client has them: the payroll register turns net pay into gross wages; the processor's payout report turns net deposits into gross sales and fees; the loan statement splits each payment into principal and interest.</p>
+      <p>Before: 4025 bank and card lines, 2347 of them not in the client's books at all. After: 4025 lines in a clean ledger, one per statement line. Every month ties to the bank statement to the cent, or we show the difference and why: 34 account-months tie, 2 show the difference and why. 9 lines wait for the firm's answer instead of a guess.</p>
       <h3>Each month against the bank statement</h3>
       <div class="rb-wrap">
         <table class="rb ties">
@@ -81,7 +82,7 @@
           <tbody>
             <tr><td data-label="Account">Operating checking 3824</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td><td data-label="Apr">ties</td><td data-label="May">ties</td><td data-label="Jun">ties</td><td data-label="Jul">ties</td><td data-label="Aug">ties</td><td data-label="Sep">ties</td><td data-label="Oct">ties</td><td data-label="Nov">ties</td><td data-label="Dec">ties</td></tr>
             <tr><td data-label="Account">Business checking 2 4077</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td><td data-label="Apr">ties</td><td data-label="May">ties</td><td data-label="Jun">ties</td><td data-label="Jul">ties</td><td data-label="Aug">ties</td><td data-label="Sep">ties</td><td data-label="Oct">ties</td><td data-label="Nov">ties</td><td data-label="Dec">ties</td></tr>
-            <tr><td data-label="Account">Business credit card 8027</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td><td data-label="Apr">ties</td><td data-label="May">ties</td><td data-label="Jun">ties</td><td data-label="Jul">ties</td><td data-label="Aug">ties</td><td data-label="Sep">ties</td><td data-label="Oct">ties</td><td data-label="Nov">ties</td><td data-label="Dec">ties</td></tr>
+            <tr><td data-label="Account">Business credit card 8027</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td><td data-label="Apr">ties</td><td data-label="May">ties</td><td data-label="Jun">ties</td><td data-label="Jul">named</td><td data-label="Aug">named</td><td data-label="Sep">ties</td><td data-label="Oct">ties</td><td data-label="Nov">ties</td><td data-label="Dec">ties</td></tr>
           </tbody>
         </table>
       </div>
@@ -100,18 +101,17 @@
         <li>payroll booked net (grossed up to wages): 1</li>
         <li>loan payments split into principal and interest: 1</li>
         <li>vendor refunds booked as income: 1</li>
-        <li>1099 vendors listed: 5</li>
       </ul>
-      <h3>What we would ask the firm</h3>
-      <p>1. 2026-03-31 DEPOSIT 7,341.58 into operating checking 3824: nothing in the papers says what it is (sales, loan, owner money, refund?). What was it?</p>
-      <p>2. Checks 1063 (7/29, 704.98), 1066 (9/16, 438.41), 1068 (10/30, 693.94), 1070 (11/19, 517.27), 1075 (11/25, 1,049.18), 1072 (12/4, 824.90) show no payee on the statement and are not in the books. Who were they paid to and for what?</p>
-      <p>3. 2026-02-11 card charge PAYPAL *VRNM 88, 249.28: the papers do not say who VRNM is. What was this purchase?</p>
-      <p>4. 2026-07-04 card charge POS 0047 STORE 2231, 377.33: the store is not named anywhere in the papers. What store and what was bought?</p>
-      <p>5. the client's note says the operating checking had 166,053.70 at the end of August; the statement says 166,503.70 (the statement is used)</p>
-      <p>6. Per the client note we treated these card charges as personal (owner draw): Blue Lantern Spa and Salon 1/28 201.86; Pebble Creek Kids Camp 4/1 177.52 and 11/8 62.23; Sunset Pet Resort 6/7 86.68; Goldfinch Jewelers 9/13 143.51. Please confirm none were business.</p>
+      <h3>What we would ask the firm (one question per payee, the largest dollars first)</h3>
+      <p>1. the client's note says the operating checking had 166,053.70 at the end of August; the statement says 166,503.70 (the statement is used)</p>
+      <p>2. Deposit of 7,341.58 on 2026-03-31 into operating checking 3824 has no payer on the statement and the books mark it Ask My Accountant. What was it (sales, a loan, the owner putting money in, a refund)?</p>
+      <p>3. Sales tax payments go to the NC Department of Revenue, but the note says the restaurant is in Boulder, CO. We booked them against Sales tax payable; please confirm which state the sales tax is filed with.</p>
+      <p>4. Checks 1063 (2026-07-29, 704.98), 1066 (2026-09-16, 438.41), 1068 (2026-10-30, 693.94), 1070 (2026-11-19, 517.27), 1075 (2026-11-25, 1,049.18) and 1072 (2026-12-04, 824.90) cleared operating checking 3824 with no payee. Who was each paid to and what for?</p>
+      <p>5. Per your note, we booked these card charges as the owner's owner draw (personal): Blue Lantern Spa and Salon 201.86 (2026-01-28; the old books had it as Meals), Pebble Creek Kids Camp 177.52 (2026-04-01) and 62.23 (2026-11-08; the books had Supplies), Sunset Pet Resort 86.68 (2026-06-07), Goldfinch Jewelers 143.51 (2026-09-13). Please confirm none were business expenses.</p>
+      <p>... and 2 more, all in the full result (none is left out).</p>
       <h3>How good, and how long</h3>
       <p>Checked against the answer key of this made-up business: 4025 of 4025 lines categorized right; 22 of 22 planted problems found; 0 right lines changed wrongly; 36 of 36 account-months right; 0 guesses where the answer was to ask.</p>
-      <p>Time: 1.0 minutes of machine work, 1.3 more for a second, independent check; 2.4 minutes from papers to a checked result. Akhil reads every result before it goes back. Our promise is 48 hours (the clock stops while we wait on the firm).</p>
+      <p>Time: 1.3 minutes of machine work, 1.1 more for a second, independent check; 2.5 minutes from papers to a checked result. Akhil reads every result before it goes back. Our promise is 48 hours (the clock stops while we wait on the firm).</p>
     </article>
   </div>
 </main>
