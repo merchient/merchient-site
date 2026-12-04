@@ -58,7 +58,7 @@ EXPECTED = [
     'See a two-page sample on two made-up businesses from our practice papers: a three-month test and a full catch-up.',
     'How you check us',
     'If you chose a client you already finished, compare ours with your own books.',
-    'How we check our own work: what we measure, and the latest figures from our practice papers.',  # R2 /proof/
+    'How we check our own work: what we measure, and the figures from our practice papers.',  # R2 /proof/
     'Our software does the first pass. Akhil Varma, our founder, checks every result before it goes back to you.',
     'Your reviewer approves every result. We do not prepare or file returns, and we do not give advice.',
     'What it costs',
