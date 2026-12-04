@@ -35,6 +35,7 @@ EXPECTED = [
     'Test us on work you already finished',
     OFFER,
     'The first file is free. We sign a confidentiality agreement before you send it.',
+    'How the test works',
     'What you send',
     "The client's bank and card statements for the year, and the books as they reached you. For the test, black out "
     'the names and keep your finished version.',
@@ -53,13 +54,13 @@ EXPECTED = [
     'We are new. Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. Our founder, Akhil Varma, '
     'works from India.',
     TRUE_SENTENCE,
-    'The cleanup, step by step · Your data',
+    'The cleanup, step by step · Your data · Client consent for work outside the US',
     'Contact',
     'Reply to the email you received, or write to akhil@merchient.com.',
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),
 ]
-ALLOWED = ('cleanup/', 'your-data/', 'samples/year-cleanup/', 'samples/', 'privacy/')
+ALLOWED = ('cleanup/', 'test-us/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/')
 H2 = 7
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',

@@ -1,0 +1,263 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 8 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+>>
+endobj
+6 0 obj
+<<
+/Author (Orbline LLC \(Merchient\)) /CreationDate (D:20000101000000+00'00') /Creator (tools/make_nda_pdf.py) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Draft: to be read by a lawyer before use) /Title (Mutual confidentiality agreement \(draft\)) /Trapped /False
+>>
+endobj
+7 0 obj
+<<
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
+>>
+endobj
+8 0 obj
+<<
+/Length 5657
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 52.8 729.8 cm
+q
+0 0 0 RG
+1.2 w
+n -5 -5 516.4 23 re S
+Q
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Draft: to be read by a lawyer before use) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 700.8 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F2 15.5 Tf 19 TL (Mutual confidentiality agreement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 655.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 27.6 Tm /F1 9.6 Tf 12.4 TL (This agreement is between Orbline LLC, a Wyoming limited liability company that trades as Merchient, 30 N Gould St,) Tj T* (Ste R, Sheridan, WY 82801, USA \("Merchient"\), and the firm named below \("the Firm"\). It starts on the date the second) Tj T* (of us signs.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 625.8 cm
+q
+BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (1. Why.) Tj /F1 9.6 Tf ( The Firm may send Merchient files so that Merchient can redo a bookkeeping cleanup as a test, or do paid) Tj T* (cleanup work. Each of us may also tell the other about its business. This agreement keeps that information confidential.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 571.2 cm
+q
+BT 1 0 0 1 0 40 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (2. What is confidential.) Tj /F1 9.6 Tf ( Everything one of us \(the sender\) gives the other \(the receiver\) for that purpose, in any form,) Tj T* (marked or not: files, statements, books, information about the Firm's clients, prices and plans. It is not confidential if the) Tj T* (receiver can show that it \(a\) is public through no fault of the receiver, \(b\) was already lawfully known to the receiver, \(c\)) Tj T* (came lawfully from someone free to share it, or \(d\) was built by the receiver without using the sender's information.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 516.6 cm
+q
+BT 1 0 0 1 0 40 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (3. How the receiver treats it.) Tj /F1 9.6 Tf ( The receiver uses it only for the purpose in section 1, protects it with at least reasonable) Tj T* (care and no less care than its own confidential information, and shares it only with the people and services that need it) Tj T* (for that purpose. For Merchient, these are Akhil Varma and the software Merchient uses, which runs on Anthropic's) Tj T* (Claude AI service. The receiver is responsible for what they do with it. Merchient never sells the Firm's information.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 474.4 cm
+q
+BT 1 0 0 1 0 27.6 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (4. The Firm's clients.) Tj /F1 9.6 Tf ( The Firm decides what to send and blacks out what Merchient does not need. Akhil Varma) Tj T* (works from India, so what the Firm sends is read outside the United States. The Firm is responsible for any consent its) Tj T* (clients must give first, such as consent under section 7216 of the Internal Revenue Code.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 444.6 cm
+q
+BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (5. If the law requires it.) Tj /F1 9.6 Tf ( The receiver may disclose what a law or a court order requires it to disclose, after telling the) Tj T* (sender, where the law allows, so that the sender can object.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 414.8 cm
+q
+BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (6. Deleting it.) Tj /F1 9.6 Tf ( When the sender asks, the receiver deletes or returns the sender's information within ____ days and) Tj T* (confirms this in writing.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 385 cm
+q
+BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (7. How long.) Tj /F1 9.6 Tf ( This agreement lasts ____ years from its start. The duties in sections 3 to 6 continue for ____ years after) Tj T* (it ends.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 355.2 cm
+q
+BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (8. Nothing else.) Tj /F1 9.6 Tf ( This agreement gives no licence to the other's information and does not oblige either of us to do) Tj T* (business. Changes must be in writing, signed by both.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 337.8 cm
+q
+BT 1 0 0 1 0 2.8 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (9. Remedies.) Tj /F1 9.6 Tf ( Money may not be enough to make up for a breach, so the sender may also ask a court to stop it.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 320.4 cm
+q
+BT 1 0 0 1 0 2.8 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (10. Law.) Tj /F1 9.6 Tf ( The laws of ____________ govern this agreement.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 52.8 307.4 cm
+Q
+q
+1 0 0 1 50.4 179.4 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 105 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F2 9.6 Tf 17 TL (For the Firm) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 88 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Firm name: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 71 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Address: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 54 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Name: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 37 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Title: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 20 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Signature: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Date: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 255.6 105 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F2 9.6 Tf 17 TL (For Orbline LLC \(Merchient\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 255.6 88 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Name: Akhil Varma) Tj T* ET
+Q
+Q
+q
+1 0 0 1 255.6 71 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Title: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 255.6 54 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Signature: ______________________) Tj T* ET
+Q
+Q
+q
+1 0 0 1 255.6 37 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Date: ______________________) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0 0 0 RG
+.8 w
+n 0 128 m 511.2 128 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000582 00000 n 
+0000000934 00000 n 
+0000000993 00000 n 
+trailer
+<<
+/ID 
+[<adeb45af899d2a0d4942cedebe4d7d96><adeb45af899d2a0d4942cedebe4d7d96>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 6 0 R
+/Root 5 0 R
+/Size 9
+>>
+startxref
+6701
+%%EOF

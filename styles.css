@@ -668,3 +668,11 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 .legal .offer { padding: 12px 14px; background: var(--label); border: 2px solid var(--ink); border-left-width: 8px; font-size: var(--t-l); font-weight: 700; line-height: 1.4; }
 .price-line { font-weight: 800; }
 .rb caption { margin: 0 0 8px; color: var(--muted); font-size: var(--t-s); text-align: left; caption-side: top; }
+/* K4 stage 3: a draft for a lawyer (the heading), a document shown on a page (/nda/, /consent/), the signature columns */
+.draft-head { margin: 0 0 18px; padding: 8px 12px; border: 2px solid var(--ink); font: 800 var(--t-s)/1.35 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
+.doc-page { margin: 14px 0 18px; padding: 16px 16px 6px; background: var(--label); border: 2px solid var(--ink); }
+.doc-page .draft-head { background: var(--paper); }
+.legal .doc-page h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: var(--t-xl); }
+.sig-grid { display: grid; gap: 4px 28px; margin: 18px 0 8px; padding-top: 12px; border-top: 2px solid var(--ink); }
+.sig-grid p { margin: 0 0 8px; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .sig-grid { grid-template-columns: 1fr 1fr; } }

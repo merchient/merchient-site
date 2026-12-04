@@ -19,6 +19,10 @@ Exits 0 only when every check holds; prints one line per check.
   8. Each redirect page is noindex, a meta refresh to its target, one plain link to it, and no other text.
   9. /cleanup/'s table is the one-month example's reconciliation table: its cells, in order, are a run of words in
      samples/month-end-close.pdf (read by tools/samples_check.py's reader), so every figure in it comes from the PDF.
+ 10. The drafts for a lawyer: /nda/ and nda/merchient-confidentiality-agreement-draft.pdf say the same words in the same
+     order (tools/make_nda_pdf.py's reader), the PDF is one page, and both start "Draft: to be read by a lawyer before
+     use"; /consent/ starts with that line and "This is not legal advice." Links out of the site only to the official
+     sources listed in EXTERNAL.
 """
 import os
 import posixpath
@@ -48,6 +52,8 @@ LIVE_FILES = {
     'founding/index.html',
     # paste K4
     'cleanup/index.html', 'samples/year-cleanup/index.html',
+    'test-us/index.html', 'your-data/index.html', 'consent/index.html', 'nda/index.html',
+    'nda/merchient-confidentiality-agreement-draft.pdf', 'tools/make_nda_pdf.py',
 }
 KEPT = ('insurance/index.html', 'founding/index.html', 'samples/renewal-policy-check/index.html')
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the year-cleanup sample page
@@ -55,6 +61,12 @@ REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/privacy/', 'data-delet
              'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/',
              'samples/month-end-close/index.html': '/samples/year-cleanup/'}
 REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Year-end cleanup', '/samples/year-cleanup/': 'Year-end cleanup sample'}
+EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; nothing is loaded from them
+    'https://www.law.cornell.edu/uscode/text/26/7216',
+    'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301',
+    'https://www.irs.gov/irb/2013-03_IRB',
+    'https://www.irs.gov/tax-professionals/section-7216-information-center')}
+DRAFT = 'Draft: to be read by a lawyer before use'
 SCRIPTED = {}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
 ADDRESS = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.'
 RETIRED = ('Vera', 'rejected ad', 'Half', '$450', '$1,500', '$2,500', '$6,000', 'hello@merchient.com',
@@ -216,6 +228,8 @@ def main():
             if served(rel) is None and not v.startswith('/'):
                 problems.append('%s: <%s %s="%s"> (the 404 page needs links from the site root)' % (rel, tag, k, v))
                 continue
+            if v in EXTERNAL.get(rel, ()):
+                continue
             t = target(served(rel) or '/', v)
             if t not in tracked:
                 problems.append('%s: <%s %s="%s"> reaches %s, which is not published' % (rel, tag, k, v, t or 'outside the site'))
@@ -307,6 +321,27 @@ def main():
     figures = samples_check.FIGURE.findall(' '.join(run))
     check('cleanup: the table (%d cells, %d figures) is a run of words in samples/month-end-close.pdf'
           % (len(page.cells), len(figures)), problems)
+
+    # 10. the drafts for a lawyer: the agreement's page and PDF say the same words on one page; both drafts say so
+    import make_nda_pdf
+    problems = []
+    page_words = make_nda_pdf.article_words()
+    pdf_words, pages = make_nda_pdf.pdf_words()
+    if pages != 1:
+        problems.append('the agreement PDF has %d pages' % pages)
+    if pdf_words != page_words:
+        problems.append('the PDF (%d words) and the page (%d words) differ' % (len(pdf_words), len(page_words)))
+    if ' '.join(page_words[:len(DRAFT.split())]) != DRAFT:
+        problems.append('the agreement does not start with %r' % DRAFT)
+    raw, page = footed['nda/index.html']
+    if 'merchient-confidentiality-agreement-draft.pdf' not in [v for _t, _k, v in page.links]:
+        problems.append('/nda/ does not link its PDF')
+    raw, page = footed['consent/index.html']
+    text = collapse(''.join(page.main))
+    if not text.startswith(DRAFT + '. This is not legal advice.'):
+        problems.append('/consent/ does not start with %r' % (DRAFT + '. This is not legal advice.'))
+    check('drafts: /nda/ and its PDF the same %d words on 1 page, headed %r; /consent/ headed so and "not legal advice"'
+          % (len(page_words), DRAFT), problems)
 
     bad = 0
     for name, problems in results:

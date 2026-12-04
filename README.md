@@ -8,7 +8,10 @@ It is a static site: plain HTML pages and one stylesheet, with no forms, no cook
 
 - `index.html`: the home page: the test offer, what a firm sends and gets back, how it checks us, what it costs, who we are
 - `cleanup/`: the cleanup step by step, for the test and for paid work, with the reconciliation table of the one-month example, and what we do not do
-- `your-data/`: who reads the files a firm sends, and how to have them deleted
+- `test-us/`: the two steps of the test, and a one-page guide to blacking out names
+- `your-data/`: who reads the files a firm sends, what to do before sending, and how to have them deleted
+- `nda/`: the mutual confidentiality agreement, a draft to be read by a lawyer before use, as a page and a one-page PDF (`nda/merchient-confidentiality-agreement-draft.pdf`), built from the page by `python3 tools/make_nda_pdf.py` (it needs ReportLab)
+- `consent/`: why a US tax preparer may need a client's written consent before tax return information goes outside the United States (section 7216), with sample wording; a draft to be read by a lawyer, not legal advice
 - `privacy/`: the privacy page
 - `samples/`: the sample PDFs and an image of page one of each; an index page; and each sample as a web page with the same content as its PDF, marked as a made-up account. `robots.txt` asks search engines not to crawl the folder, its pages are noindex, and the sitemap leaves it out. The index lists the accounting sample only: `samples/year-cleanup/`, which until the full-year sample is ready shows the one-month example (`samples/month-end-close.pdf`)
 - `insurance/`, `founding/` and the renewal sample: kept at their addresses, out of the navigation and the sitemap
@@ -22,7 +25,7 @@ Every redirect page asks search engines not to index it.
 
 ## How it is built
 
-The pages are written by hand. `python3 build.py` writes `sitemap.xml`, the footer links on every page that carries the footer, and the price line (from `PRICE_PER_MONTH_OF_BOOKS` at the top of `build.py`; while it is empty, no price shows). `python3 build.py --check` changes nothing and fails if any of them is out of date. `python3 -I tools/home_check.py` checks the home page, `python3 -I tools/live_check.py` checks the files that are published and every live page, and `python3 -I tools/samples_check.py` checks that each sample's web page has its PDF's text word for word.
+The pages are written by hand. `python3 build.py` writes `sitemap.xml`, the footer links on every page that carries the footer, and the price line (from `PRICE_PER_MONTH_OF_BOOKS` at the top of `build.py`; while it is empty, no price shows). `python3 build.py --check` changes nothing and fails if any of them is out of date. `python3 -I tools/home_check.py` checks the home page, `python3 -I tools/live_check.py` checks the files that are published and every live page, `python3 -I tools/samples_check.py` checks that each sample's web page has its PDF's text word for word, and `python3 tools/make_nda_pdf.py --check` checks that the agreement's PDF is up to date.
 
 ## How it is published
 
