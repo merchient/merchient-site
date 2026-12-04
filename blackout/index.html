@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black out names in your browser · Merchient</title>
 <meta name="description" content="Open a statement, drag black boxes over names and account numbers, and save a copy. It all happens in your browser: the file never leaves your computer.">
@@ -16,6 +16,7 @@
 <link rel="preload" href="../fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script type="module" src="blackout.js"></script>
+<script type="module" src="blackout-pdf.js"></script>
 </head>
 <body>
 
@@ -38,8 +39,8 @@
     <noscript><p class="offer">This tool needs JavaScript, which your browser has switched off. The rest of the site works without it.</p></noscript>
 
     <section class="bo-tool" aria-label="The blackout tool">
-      <p><label for="bo-file"><strong>1. Open a file:</strong> a PNG or JPG scan.</label></p>
-      <p><input id="bo-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></p>
+      <p><label for="bo-file"><strong>1. Open a file:</strong> a PDF, or a PNG or JPG scan.</label></p>
+      <p><input id="bo-file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"></p>
       <p><strong>2. Drag a box</strong> over each name and number.</p>
       <p class="bo-bar"><button type="button" class="btn btn-small" id="bo-undo" disabled>Undo the last box</button> <button type="button" class="btn btn-small" id="bo-clear" disabled>Remove all boxes</button> <button type="button" class="btn btn-small" id="bo-save" disabled>3. Save a blacked-out copy</button></p>
       <p class="bo-status" id="bo-status" role="status" aria-live="polite"></p>
@@ -48,13 +49,15 @@
 
     <h2>What the saved copy is</h2>
     <ul>
-      <li>The page is saved as a picture, with the black boxes painted into it. The pixels under a box are replaced with black.</li>
+      <li>Each page is saved as a picture, with the black boxes painted into it. The pixels under a box are replaced with black.</li>
+      <li>A PDF comes back as a PDF made only of those pictures. The words under a box are gone from the file, not covered: the saved copy has no text a search can find, and none of the original file's hidden details, such as its title or author.</li>
       <li>A PNG or JPG comes back as a PNG.</li>
+      <li>If a page shows a blank area where the original has a picture, this page could not draw that picture: do not use that copy.</li>
       <li>Open the saved copy and look at it before you send it. <a href="../test-us/#blackout">What to black out</a></li>
     </ul>
 
     <h2>How we know the file stays on your computer</h2>
-    <p>This page loads its own files from merchient.com when it opens, and makes no request after that. Its security settings also tell the browser to refuse any connection from the page's code.</p>
+    <p>This page loads its own files from merchient.com when it opens, and makes no request after that. Its security settings also tell the browser to refuse any connection from the page's code. We tested this in Chrome: after the page had loaded, opening a PDF and a scan, blacking out a name and an account number and saving the copies made no request.</p>
   </div>
 </main>
 

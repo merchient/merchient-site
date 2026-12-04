@@ -54,7 +54,8 @@ LIVE_FILES = {
     'cleanup/index.html', 'samples/year-cleanup/index.html',
     'test-us/index.html', 'your-data/index.html', 'consent/index.html', 'nda/index.html',
     'nda/merchient-confidentiality-agreement-draft.pdf', 'tools/make_nda_pdf.py',
-    'blackout/index.html', 'blackout/blackout.js',
+    'blackout/index.html', 'blackout/blackout.js', 'blackout/blackout-pdf.js',
+    'blackout/pdfjs/pdf.min.mjs', 'blackout/pdfjs/pdf.worker.min.mjs', 'blackout/pdfjs/LICENSE', 'blackout/pdfjs/SOURCE.txt',
 }
 KEPT = ('insurance/index.html', 'founding/index.html', 'samples/renewal-policy-check/index.html')
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the year-cleanup sample page
@@ -68,7 +69,11 @@ EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; 
     'https://www.irs.gov/irb/2013-03_IRB',
     'https://www.irs.gov/tax-professionals/section-7216-information-center')}
 DRAFT = 'Draft: to be read by a lawyer before use'
-SCRIPTED = {'blackout/index.html': ('blackout/blackout.js',)}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
+SCRIPTED = {'blackout/index.html': ('blackout/blackout.js', 'blackout/blackout-pdf.js')}
+PINNED = {  # PDF.js 6.5.438 from the npm registry, unchanged (blackout/pdfjs/SOURCE.txt)
+    'blackout/pdfjs/pdf.min.mjs': '3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440',
+    'blackout/pdfjs/pdf.worker.min.mjs': '1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa',
+    'blackout/pdfjs/LICENSE': '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594'}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
 ADDRESS = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.'
 RETIRED = ('Vera', 'rejected ad', 'Half', '$450', '$1,500', '$2,500', '$6,000', 'hello@merchient.com',
            'founding offer', 'insurance agenc', 'renewal', 'retainer', 'month-end close', 'Month-end close')
@@ -343,6 +348,26 @@ def main():
         problems.append('/consent/ does not start with %r' % (DRAFT + '. This is not legal advice.'))
     check('drafts: /nda/ and its PDF the same %d words on 1 page, headed %r; /consent/ headed so and "not legal advice"'
           % (len(page_words), DRAFT), problems)
+
+    # 11. the blackout tool: its policy forbids connections; the pinned PDF.js files are the bytes recorded
+    import hashlib
+    problems = []
+    raw, page = footed['blackout/index.html']
+    csp = [m.get('content', '') for m in page.metas if (m.get('http-equiv') or '').lower() == 'content-security-policy']
+    if len(csp) != 1 or "connect-src 'none'" not in csp[0] or "default-src 'none'" not in csp[0]:
+        problems.append('the blackout page\'s policy is %r' % csp)
+    for rel, want in PINNED.items():
+        with open(os.path.join(ROOT, rel), 'rb') as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+        if got != want:
+            problems.append('%s sha256 %s, not %s' % (rel, got, want))
+    with open(os.path.join(ROOT, 'blackout/blackout-pdf.js'), encoding='utf-8') as f:
+        js = f.read()
+    for word in ('fetch(', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 'standardFontDataUrl', 'cMapUrl', 'wasmUrl', 'iccUrl'):
+        if word in js or word in open(os.path.join(ROOT, 'blackout/blackout.js'), encoding='utf-8').read():
+            problems.append('the tool\'s own code names %s' % word)
+    check('blackout: the page allows no connection (connect-src \'none\'); PDF.js files are the %d pinned sha256s; the tool\'s '
+          'own code fetches nothing and gives PDF.js no address to fetch from' % len(PINNED), problems)
 
     bad = 0
     for name, problems in results:

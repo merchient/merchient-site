@@ -1,0 +1,19 @@
+PDF.js, by the Mozilla Foundation, under the Apache License 2.0 (LICENSE, beside this file).
+
+Package:   pdfjs-dist 6.5.438, from the npm registry (published 1 November 2026), fetched 4 December 2026 with
+           npm pack pdfjs-dist@6.5.438 --ignore-scripts (no install script ran).
+Tarball:   pdfjs-dist-6.5.438.tgz, 9,144,013 bytes
+           sha1   e7f8986ec4ea04057b5d9d2f0e5b63ea94d2303f (matches the registry's dist.shasum)
+           sha512 vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==
+                  (matches the registry's dist.integrity)
+Files copied unchanged from the package:
+           build/pdf.min.mjs         -> pdf.min.mjs
+                  sha256 3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440
+           build/pdf.worker.min.mjs  -> pdf.worker.min.mjs
+                  sha256 1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa
+           LICENSE                   -> LICENSE
+                  sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+
+Used by blackout/blackout-pdf.js to draw each page of a PDF on a canvas in the visitor's browser. It is given the file's
+bytes, and no address to fetch fonts, character maps, colour profiles or WebAssembly from, so it fetches nothing.
+tools/live_check.py checks the three sha256 values above.
