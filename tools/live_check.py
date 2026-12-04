@@ -53,7 +53,7 @@ LIVE_FILES = {
     # paste K4
     'cleanup/index.html', 'samples/year-cleanup/index.html',
     'test-us/index.html', 'your-data/index.html', 'consent/index.html', 'nda/index.html',
-    'nda/merchient-confidentiality-agreement-draft.pdf', 'tools/make_nda_pdf.py',
+    'nda/merchient-confidentiality-agreement-draft.pdf', 'nda/merchient-confidentiality-agreement-draft.txt', 'tools/make_nda.py',
     'blackout/index.html', 'blackout/blackout.js', 'blackout/blackout-pdf.js',
     'blackout/pdfjs/pdf.min.mjs', 'blackout/pdfjs/pdf.worker.min.mjs', 'blackout/pdfjs/LICENSE', 'blackout/pdfjs/SOURCE.txt',
     # AUDIT changes: the blackout proof as a script, and every check in one command
@@ -345,25 +345,25 @@ def main():
           % (len(page.cells), len(figures)), problems)
 
     # 10. the drafts for a lawyer: the agreement's page and PDF say the same words on one page; both drafts say so
-    import make_nda_pdf
+    import make_nda  # R4: the accounts lane's agreement, word for word (its text and PDF copied byte for byte)
     problems = []
-    page_words = make_nda_pdf.article_words()
-    pdf_words, pages = make_nda_pdf.pdf_words()
-    if pages != 1:
-        problems.append('the agreement PDF has %d pages' % pages)
-    if pdf_words != page_words:
-        problems.append('the PDF (%d words) and the page (%d words) differ' % (len(pdf_words), len(page_words)))
-    if ' '.join(page_words[:len(DRAFT.split())]) != DRAFT:
-        problems.append('the agreement does not start with %r' % DRAFT)
+    page_words = make_nda.article_words()
+    text_words = make_nda.text_words(open(make_nda.TXT, encoding='utf-8').read())
+    pdf_words, pages = make_nda.pdf_words()
+    if page_words != text_words:
+        problems.append('the page (%d words) and the agreement text (%d words) differ' % (len(page_words), len(text_words)))
+    if DRAFT not in ' '.join(page_words[:20]) or DRAFT not in ' '.join(pdf_words[:60]):
+        problems.append('the agreement (page or PDF) does not open with %r' % DRAFT)
     raw, page = footed['nda/index.html']
-    if 'merchient-confidentiality-agreement-draft.pdf' not in [v for _t, _k, v in page.links]:
-        problems.append('/nda/ does not link its PDF')
+    for f in ('merchient-confidentiality-agreement-draft.pdf', 'merchient-confidentiality-agreement-draft.txt'):
+        if f not in [v for _t, _k, v in page.links]:
+            problems.append('/nda/ does not link %s' % f)
     raw, page = footed['consent/index.html']
     text = collapse(''.join(page.main))
     if not text.startswith(DRAFT + '. This is not legal advice.'):
         problems.append('/consent/ does not start with %r' % (DRAFT + '. This is not legal advice.'))
-    check('drafts: /nda/ and its PDF the same %d words on 1 page, headed %r; /consent/ headed so and "not legal advice"'
-          % (len(page_words), DRAFT), problems)
+    check('drafts: /nda/ is the agreement text word for word (%d words; its PDF %d pages), headed %r; /consent/ headed so and "not legal advice"'
+          % (len(page_words), pages, DRAFT), problems)
 
     # 11. the blackout tool: its policy forbids connections; the pinned PDF.js files are the bytes recorded
     import hashlib

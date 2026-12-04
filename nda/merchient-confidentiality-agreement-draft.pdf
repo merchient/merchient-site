@@ -1,5 +1,5 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
 /F1 2 0 R /F2 3 0 R
@@ -17,7 +17,7 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 8 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources <<
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -27,237 +27,67 @@ endobj
 endobj
 5 0 obj
 <<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 6 0 obj
 <<
-/Author (Orbline LLC \(Merchient\)) /CreationDate (D:20000101000000+00'00') /Creator (tools/make_nda_pdf.py) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Draft: to be read by a lawyer before use) /Title (Mutual confidentiality agreement \(draft\)) /Trapped /False
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
 >>
 endobj
 7 0 obj
 <<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
+/Author (Merchient) /CreationDate (D:20261204201527+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261204201527+05'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (cleanup-confidentiality-agreement) /Trapped /False
 >>
 endobj
 8 0 obj
 <<
-/Length 6139
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2685
 >>
 stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 52.8 729.8 cm
-q
-0 0 0 RG
-1.2 w
-n -5 -5 516.4 23 re S
-Q
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Draft: to be read by a lawyer before use) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 700.8 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 3.5 Tm /F2 15.5 Tf 19 TL (Mutual confidentiality agreement) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 655.6 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 27.6 Tm /F1 9.6 Tf 12.4 TL (This agreement is between Orbline LLC, a Wyoming limited liability company that trades as Merchient, 30 N Gould St,) Tj T* (Ste R, Sheridan, WY 82801, USA \("Merchient"\), and the firm named below \("the Firm"\). It starts on the date the second) Tj T* (of us signs.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 613.4 cm
-q
-BT 1 0 0 1 0 27.6 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (1. Why.) Tj /F1 9.6 Tf ( The Firm may send Merchient files so that Merchient can do catch-up bookkeeping on three months of one) Tj T* (client as a test, or do paid catch-up work. Each of us may also tell the other about its business. This agreement keeps) Tj T* (that information confidential.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 558.8 cm
-q
-BT 1 0 0 1 0 40 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (2. What is confidential.) Tj /F1 9.6 Tf ( Everything one of us \(the sender\) gives the other \(the receiver\) for that purpose, in any form,) Tj T* (marked or not: files, statements, books, information about the Firm's clients, prices and plans. It is not confidential if the) Tj T* (receiver can show that it \(a\) is public through no fault of the receiver, \(b\) was already lawfully known to the receiver, \(c\)) Tj T* (came lawfully from someone free to share it, or \(d\) was built by the receiver without using the sender's information.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 467 cm
-q
-BT 1 0 0 1 0 77.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (3. How the receiver treats it.) Tj /F1 9.6 Tf ( The receiver uses it only for the purpose in section 1, protects it with at least reasonable) Tj T* (care and no less care than its own confidential information, and shares it only with the people and services that need it) Tj T* (for that purpose. For Merchient, the people and services that read it are Akhil Varma and the software Merchient uses,) Tj T* (which runs on Anthropic's Claude AI service. Copies also sit in Merchient's mailbox and in the inbox of Instantly, the) Tj T* (service Merchient's emails are sent through, when the Firm emails files; on the server of Merchient's handover link) Tj T* (when the Firm uses it; and on Akhil Varma's computer while the work is done. The receiver is responsible for what they) Tj T* (do with it. Merchient never sells the Firm's information.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 424.8 cm
-q
-BT 1 0 0 1 0 27.6 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (4. The Firm's clients.) Tj /F1 9.6 Tf ( The Firm decides what to send and blacks out what Merchient does not need. Akhil Varma) Tj T* (works from India, so what the Firm sends is read outside the United States. The Firm is responsible for any consent its) Tj T* (clients must give first, such as consent under section 7216 of the Internal Revenue Code.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 395 cm
-q
-BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (5. If the law requires it.) Tj /F1 9.6 Tf ( The receiver may disclose what a law or a court order requires it to disclose, after telling the) Tj T* (sender, where the law allows, so that the sender can object.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 352.8 cm
-q
-BT 1 0 0 1 0 27.6 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (6. Deleting it.) Tj /F1 9.6 Tf ( When the sender asks, the receiver deletes or returns the sender's information within ____ days,) Tj T* (including every copy named in section 3, and confirms this in writing. What Anthropic's service keeps is set by) Tj T* (Anthropic's terms: ______________.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 323 cm
-q
-BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (7. How long.) Tj /F1 9.6 Tf ( This agreement lasts ____ years from its start. The duties in sections 3 to 6 continue for ____ years after) Tj T* (it ends.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 293.2 cm
-q
-BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (8. Nothing else.) Tj /F1 9.6 Tf ( This agreement gives no licence to the other's information and does not oblige either of us to do) Tj T* (business. Changes must be in writing, signed by both.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 275.8 cm
-q
-BT 1 0 0 1 0 2.8 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (9. Remedies.) Tj /F1 9.6 Tf ( Money may not be enough to make up for a breach, so the sender may also ask a court to stop it.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 258.4 cm
-q
-BT 1 0 0 1 0 2.8 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (10. Law.) Tj /F1 9.6 Tf ( The laws of ____________ govern this agreement.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 52.8 245.4 cm
-Q
-q
-1 0 0 1 50.4 117.4 cm
-q
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 0 105 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F2 9.6 Tf 17 TL (For the Firm) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 88 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Firm name: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 71 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Address: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 54 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Name: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 37 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Title: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 20 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Signature: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 3 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Date: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 255.6 105 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F2 9.6 Tf 17 TL (For Orbline LLC \(Merchient\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 255.6 88 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Name: Akhil Varma) Tj T* ET
-Q
-Q
-q
-1 0 0 1 255.6 71 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Title: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 255.6 54 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Signature: ______________________) Tj T* ET
-Q
-Q
-q
-1 0 0 1 255.6 37 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 7.4 Tm /F1 9.6 Tf 17 TL (Date: ______________________) Tj T* ET
-Q
-Q
-q
-1 J
-1 j
-0 0 0 RG
-.8 w
-n 0 128 m 511.2 128 l S
-Q
-Q
-Q
- 
-endstream
+Gb!#\gQL=$&UjCTFSR5'8nLJK\p9q7M4I>*f:."sj%@k75U7U`LB=gc3/mi#VnoFR,KB:lOsu_fU&Y8NVb^YeRc%Q:s!E)eGIR4B%j?W=h/4X"K:$O@dehc8^V91f&ZtuJ,ZrV*IrCW>>4U)kR+Ek)F:ldW'a8TeRST7ES4AK^7er?W#j[C]0hj#]KR<DLqGHCs:.aj:DY-lAcBOXen`/0UX"cN[-i/`MZBT7^)#kn1`lCj:.M[8'?iEX?BK6C>o^g>^=*4<Ih>WP5k[-3,JpG#qh=ik5Pn`q8ZSp)%q1KOB'WBs!+IpZAbD:ah*\Sj]$DL.j;dC_,%;'uA!u9,V40VmC*hseb=,;eJUGjZVL.Z"!*D('g.JJ'N&`Soio@47o?RSIp$8V-\pg5/bT6%8WDo`f"9?O)%BaldF'BN*RphaM]8VNGGTL?+7=B#p(>T7t[n(ZSZQi-gF"fKa0kt3B^q&;DXq\5uqRaX`9M#?@Jp.B6P;g[V:MGLKX*nA3q%mhA[m=Z^NMc<jmQ<JU*Ti7`VkR=T/b*SrP3Mr-sIEA9!3rMZa\!+0rq7aGqWi`]p2)F?((&0WBquN:,>!U]lmR6Io),7c,$AaBhX^"nY5:N!0$re61Co(i]V=,RH=N>r[k=lf?QecZF]%Lg"lX+a>_j:k!QD_2L1pe&hZ4^n>kDdVl8o#nq91auePT"qZAG<Ypd+XlaHRTKL$S[t_W"*TF#JN0S%mW4Q^!U_1)+OdT-(3paM_\&Y3-$D;XW0.rR[?bRU!iA'dcC/PR#aq4b1m3n?6m/:4=mq^=B(]"I](#SSAa+q%W^7r^3*l#Ef8OfGKP(PJQNLHj)l?@ge$uP2#M00YpI[75%;D3'8Y3U@.=.e'SMh/5<Ho<pCB#D\fD`SNE(OVkM;)"+nN<IZrIX07>GljSBF<0JN#7t4Co!kIP;OL<L$FdYTLb`q)ncb2JM4.1n)+L";==P>LLUaDTqP5]P6l+R:c775!h44@TB:B8FZph1CLf)\OngcJ]3C<^hr?'!M3&Uh!CXsU(Lkomsf^k\PjUh`&XD-L"2=p(l7IboO`_RO*5B=&!6N0]/+#POlH!`J=>a_H70>^'<LAof^@BV2PS84S"kJ](iQSIAgs+VS6_/F=Z/^7*U-n";KLiCr'l8s'![eZ<lUtoH=eh`oGdQ/^M`"u&lObC@!ABQ^2I:*#dcdeW`CUY@n>:n[a_PdB_HBeoVQkY0q6L9dkm`4HD#U?3WOl4Y6Ko831=2X"N1n=BkO2VHU"f!h[]\/NjYq/``&7%83<E5+VWNg4Se@Q/V,RC'F:ee_&=oV)$aa*LUdn`^i-=STf"2WVYTo-BbdO-d,GXq>K]u;esj=9dGO;EPie'-G?L=uGUN)&ee7t@m>^0#Hodckil0]b<NY9lITlifnu%*ocs)-aBj^b)j)Y_g3#6$c(i:!<bt"#4hUoppk9M^VEWLTOb"!a"\k`4X+uf,qf-R5_>YKqEUl7=P)da'.If-4`*lD2K4BU/S'IVgIW_QXSjUMrp@qo-Qk4@md;b-Tb*ao^i?JE.,ISY[kXD>/Kc_q7(Q+:qL1uOO)&Du`(S"I_9mdpfO]pM1KD-1(cg5L]kk,9\q`_;/p=#EM*:c88P5^B\U-![4e#^N+lp%VR/Uct^[7_Hl3O\0qHh*;^&<Jb%oT'`Qs$ZS),+uNF_/QAo8BqIe1[ed[6MuGf:]tN=&N;b!Y@rQWW\1n0MKCN$9Pc[GT)&:HB)6`Ii3.Mn)ZkgcmUD(,,qX&`O<OlS0JEt(^$'<:g&;Xeo2@pPZ$o0tL4OM?#Qd+s8`M0Wk[qXJ4oEc8c4E<)_0E/:9ru*h]Mg&sOeDom+6Wus['nY8n>))Vkrh$.b`'oZWf,BpEG1gk?(FW9OldYZ&X)"oYea)@J6h6@B:m#j\^rJeO%b\]ZZm3;K;#7!J:`<`9FS],jI(=S]N8-1;'"S$,58Ys4C0uZM=N)F>K'*.1rfekG^u6YI!Z9MYgk.n&G_`]!5L#\\TfioI$HH_\:X;bFk1V(LaZQZXm((jCM<n7>KI;93UMlLfWrb_+J-0h#l:4!3dC(<Y*bd=W8(6&+^HF(@dYkSfX]iAQSLW\>CYBE++t!%.[]1U@OG1$>Jc.?/P@n&Xgi<;uq8;Z_s'-j0X,>]]IWO^rg]Z/WcaLaoPKH;`e?4DHGb>+a=63b;5SZ6GE(g\7T;<KjE;OT!P9T0MTJ#qRrgil$N?sE,6+Uumf28lJ)Am#?a)!_uUh\)4$26.nV'R<2a-4q9V)@N,A=Y_[jKnTp!>(MA0H>l0%a0;OrO?S"0a,'0lf5?f6)T->X!XgG<l(@/@:.Z1Z`dS:VD"Z_hGaU/)SVlV)9qA$Z@abT?(#eZYT(RuS+Ab1joKIaRMJXu"5$pqd3L_/PRk!?4t'Ai$SEF;%qOFY_;\3PpmH`sO-JK$O%$B4dU)e).gUVL2KE$s=S'(R)=L&1rp%C6njAs^)"T`]`cNHEVPucHX%GBSR&u\!&FZ%+B.c=Y='H)0?2-Go%.umoGZH)%G7iR+,hcj_]iD.O8#"iM?.[="<q<m<nJs5>>gY.$cP.F")c[t`9bZ5MW]'i0Aj**Er0a"Ea.^t,0jXRrL![8m-`$/>J:9)Gje-/MGp\Rf&M?4bWo2Qhn9M#c1u<XWZLefZ:7"`C]iXc;Mj9p%e:>r)IfiAO^O-~>endstream
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2495
+>>
+stream
+Gatm<gN)%<&q/A5oUFqo"p%!YQ8cjEZb%M2EMTZd<I,O76NS#W_or*mnaH3oj$HQX.BuM,Op,8Hh/iF7pDH@5ia3u2V^9a:GP'q9Ln^:)eeBDr6?bB\bMC]5=#(E;63b;7h@=r$L*E)Xcm"jc,JeU?:Qbkb8[Ok>F8VWLZXcC?_[E3in0F]I(rWXWde,!TdOa"IUAO96h6P+]VOO(LpMWQh7).-Q[OtU&>E/-Ikth6"[*)OnN9JIB1lpg.1nqa&hn>kuYB9Llp0q]M*!ar'5-Xd:g1Z?KZhZH6oP$k&BT@_BATPk/?qfT'k4O=*."K6`kTC3[o6H;Pdps4h.>XIW]+&''8$eU#@Ur6Z)k)U1:Y:dg2g"G/<BES!d7P2n?rWOHBpWPO:\6Ac,q8lP8,/^h:93.gRZUZu*upjGd>=cZrkpJ]15(jT`lXUBW27a,S=BcTJ\B7OL@XW2fn=R[aD;JF#G2.^9*^+$Au2$u6+N\[bJfhFCL*sQT\S!7'OuIZCo:4&J&D0g>^o#j%sE<;>HP"XQ!h2HWsi4Y]$pThiW+lC'5U1j/)WRb[Bh/nm(B65Ti)=RaQJhD,M8q*fGf"3crb6DfC\T+fMc?^PZkE5!`*!rfjS36^4?2m3d3o16^^*6b%o_q!FLkGP-Iub9!^V%E4W=CUt5HYVcuhuS:"UAACpD(=1dPNHVAI3;+3HD:GNE7'>pe)``AXYKgT\NA8C@NnP(eTmnB!,]?Se`Se$])TIY:<8*7k9m\m?V-M#]n</rWoe7gDY"8\1[ML$B/60kX;B7CQ6i8[9"UMt[>eDO=DcELOT3e3*r2%$2+oSO3[ZH7=tQs)@IJXM-Y9Qdm6/E8FUNWdXBB8OaBnH&T+&<X)<hATDl!(IiP?`8:I*t]qrD2efWl`%7I,um_%L9ld5!@R5[4W;,CZGN`DR7GJI=m+J?*CIDR15flL)L@h1eQQ&OSjInp.h/qj$akPT*n-2\UF$+;L5rD1fCbFZ9/5hAEYqt%VG"@-K8j1p8]4:(*nD$PlI)n53t1h;=1R5>+=fq)gt,kV$0^u?Od'"J$Fi*cZ4VV[2GWQN8J'6U;L=.\8o7_*_r[o^6Ih.j-;+L(-#ehLBtE<B`VC*c,Z<e1]WI[7pUtpS("Ustk]"JK^u\Qtb$GrZH4%UI4Kg>PO7VY2T\=TbTM9'()n=%pe[.e_gXFSj`=(l^K*-BtQ7YMAf&ij389iko!EC>a[W\^r:I$R'Z*`iR2D8rg!;4IF#BD\R.aS@kZc4^0APt5&c7#Jn/u:UcbJ7uA=]ub62lK[q0T"]'BU:@<I@i56>rL6qf@da$bV-+LVsE%<c!l+NcuR\F>,4T`*q6Dp)I.$3H'_\)R><QZBVrN.B,Z,[TH@M&Cb-4iai8cgm*Z=BYV@6=U$^"mJOK`5gsdb_b3=AXqXYe<p+dUW9j*]3"YCdSh2-Wu4iP=?9:-N/AAGln$eW:^K11^#Q"6`dbuMQeUrme![&E".::W0F(9F,s]-q'pWR95c]TXu'AgQ=6;s.iSkBRhM*4jT]_i95(p=Oq/fJ?i%(Uqb*OM$60>\?p%d_`:@ifGVZ9Q3?33g:;e&i&%Nb13_#1MW`uKAWo5MoY#]FrsN:=VV)G0k*H?Lk71;a=b4ok+.LQG]ke]B-Irlo^>gWSMc:PI*E'`Wm?Cii+gkP6mjcABNr%_H*2`[q#u&_h.=hOJg8<^J]B@Jd;`cUTF^7p;9HNt@MOTF!2,]V(i%kr%;WMGs!5:X2;_qGDQ$X[4GY6saf54.*MM^K)=k0!$EY67C.`Dh:g;5c2S9mh1U2qM7>au-RpRnMoCOf5P8?]3PCI@$'mZegmO)#`BIuaF;9`\-H_"iDAoT?Q_iSrr=^'D'0[Lns]>Z.NInuVG>%3c%od8_p-#,>(^dnl<h9b:jT6@kD'n!je%t3#=Xfq)WRs5%0</"i4E*G%_iS0^4/Wp#&d=F1k`%_1Q#3hA&AiB8"#Cij5bX2Pk7Cekq)kjbla*d_YJuYZL\ZJC?m<ln?(%g61-e\g$Y)R$u;lu?:;VKlo,SF\noSuhj7_gN0_`)lN_JY471ftia)'=CV3*&#rh44Xo%fqUHYpO'?A)P_"b90\Pd2sGoE_V819IjaMStZWKl:'`b86;-rEa1]O\"bpsR&d+uj;,HZa=hu8"ui#n.2g:OB)fnYIH9_HTE-@EB"1htiOU&KZcbS8SGN6VEU_fBj:TD1!t`naDKtYb%XdJ)g>0M,km:^6(RKpGPS6!%KBt=me0chkR)dJ!T7Z/^4W6S+#)(YLioH@UhDXW,glDSoVTRt"nJig9<7;M:]V^&E*\p]Os!cIm&Ufg<%qgDaAsWmpF21=a56Jh\Cejj1&5Nb?[!XGA5G/TNiuKsUI)<MUU&X-8lW#Wk8)jmZo4TnM_l*<T&]<QlJ%\1jgKb]R+AS",,u)7PI4j_a7M]KQU)B'5memjng@t0j]cXS9c$Oa&hM:LA:u6SKU8#(tMU,@Gom_OD_8H~>endstream
 endobj
 xref
-0 9
+0 11
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000514 00000 n 
-0000000582 00000 n 
-0000000934 00000 n 
-0000000993 00000 n 
+0000000073 00000 n 
+0000000114 00000 n 
+0000000221 00000 n 
+0000000333 00000 n 
+0000000526 00000 n 
+0000000720 00000 n 
+0000000788 00000 n 
+0000001087 00000 n 
+0000001152 00000 n 
+0000003928 00000 n 
 trailer
 <<
 /ID 
-[<adeb45af899d2a0d4942cedebe4d7d96><adeb45af899d2a0d4942cedebe4d7d96>]
-% ReportLab generated PDF document -- digest (opensource)
+[<fa93003ba5cbb0c9b20c9be834e059c6><fa93003ba5cbb0c9b20c9be834e059c6>]
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
 >>
 startxref
-7183
+6515
 %%EOF

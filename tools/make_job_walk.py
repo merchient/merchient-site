@@ -8,7 +8,7 @@ that run's own files (paste R3b, 4 Dec 2026).
                                                  figures and every question are in samples/year-cleanup-sample.pdf);
                                                  fails if the owner's name is anywhere on the page
 
-The run is page 1 of the sample: ~/code/merchient-practice/delivery/results/r2_practice_r3/H02 (read only): the files
+The run is page 1 of the sample: ~/code/merchient-practice/delivery/results/r3_cause_confirm/H02 (read only; R4): the files
 that arrived (report.json), the ledger (ledger.csv), the ties (reconciliation.json, in cents), the questions
 (questions.json), the adjusting entries, the 1099 list, the checker's result and the minutes. Nothing is typed but
 words: the ten example lines are named by their line ids (LINES), and every field of them is read from the ledger.
@@ -26,12 +26,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import samples_check  # noqa: E402  (the site's PDF reader)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUN = os.path.join(os.path.expanduser('~'), 'code', 'merchient-practice', 'delivery', 'results', 'r2_practice_r3', 'H02')
+RUN = os.path.join(os.path.expanduser('~'), 'code', 'merchient-practice', 'delivery', 'results', 'r3_cause_confirm', 'H02')
 PAGE = os.path.join(ROOT, 'watch', 'index.html')
 SAMPLE_PDF = os.path.join(ROOT, 'samples', 'year-cleanup-sample.pdf')
 BLOCK = re.compile(r'(<!-- walk -->)(.*?)(<!-- /walk -->)', re.S)
-# Ten lines, one for each kind of evidence: the client's note, a vendor's trade, a check image, a transfer paired on both
-# sides, the payroll register, a sales tax payment, a card purchase. None names a person.
+# Ten lines that show the kinds of evidence the job uses: the client's note, a vendor's trade, check images, a transfer
+# paired on both sides, the payroll register, a sales tax payment. None names a person.
 LINES = ('L00001', 'L00002', 'L00003', 'L00004', 'L00008', 'L00012', 'L00034', 'L00110', 'L00195', 'L00211')
 MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
 KINDS = {'statement': 'a bank or card statement', 'statement (2 accounts in one file)': 'a bank statement, two accounts in one file',
@@ -41,7 +41,7 @@ KINDS = {'statement': 'a bank or card statement', 'statement (2 accounts in one 
          'client note': 'a short note', 'payroll register': 'the payroll register'}
 ENTRIES = {'processor_fees': "card sales grossed up by the processor's fees",
            'sales_tax_reclass': 'sales tax moved out of sales, to sales tax payable',
-           'payroll_gross_up': 'payroll grossed up from net pay to wages and taxes'}
+           'payroll_gross_up': "payroll grossed up to gross wages: the employees' own taxes withheld, moved from payroll taxes to wages"}
 
 
 def money(cents_or_dollars, cents=False):
@@ -83,15 +83,27 @@ def block(d):
 
     # 1. The papers that arrived
     L.append('    <h2 id="papers">Step 1 of 6: the papers that arrived</h2>')
-    L.append('    <p>%s files, for %s accounts, %s months behind, names covered. No books.</p>' % (
+    L.append('    <p>%s files, for %s accounts, %s months behind. No books.</p>' % (
         fig('files', rep['files_received']), fig('accounts', len(accounts)), fig('months', rep['months_behind'])))
+    L.append("    <p>The test needs only the bank and card statements and your chart of accounts. This client also had the card "
+             "processor's monthly statements, the payroll register and a short note: the processor's statements turn net "
+             "deposits into gross sales and fees; the payroll register turns net pay into gross wages.</p>")
     L.append('    <div class="rb-wrap">')
     L.append('      <table class="rb walk">')
-    L.append('        <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>')
+    L.append('        <thead><tr><th scope="col">File, as our intake saved it</th><th scope="col">What it is</th></tr></thead>')
     L.append('        <tbody>')
+    covers = {}
+    for r in recon:
+        covers.setdefault(r['file'], set()).add(r['account'])
+    duplicate = any('DUPLICATE' in str(v) for acc in (rep.get('coverage') or {}).values() for v in acc.values())
     for name, kind in sorted(rep['files'].items(), key=lambda kv: kv[0].lower()):
+        what = KINDS.get(kind, kind)
+        if name in covers:
+            what += ': ' + ', '.join(sorted(covers[name]))
+        elif kind == 'statement' and duplicate:
+            what = 'a second copy of a statement, counted once'
         L.append('          <tr><td data-label="File"><code>%s</code></td><td data-label="What it is">%s</td></tr>' % (
-            escape(name), escape(KINDS.get(kind, kind))))
+            escape(name), escape(what)))
     L.append('        </tbody>')
     L.append('      </table>')
     L.append('    </div>')
@@ -117,8 +129,9 @@ def block(d):
 
     # 3. Ten lines
     L.append('    <h2 id="lines">Step 3 of 6: ten lines, each with its category and why</h2>')
-    L.append('    <p>Ten of the %s lines, one for each kind of evidence. For every line, the ledger keeps the reason and the '
-             'statement line it came from.</p>' % fig('lines2', len(ledger)))
+    L.append('    <p>Ten of the %s lines, chosen to show the kinds of evidence the job uses: the client\'s note, a vendor\'s '
+             'trade, check images, a transfer paired on both sides, the payroll register, a sales tax payment. For every '
+             'line, the ledger keeps the reason and the statement line it came from.</p>' % fig('lines2', len(ledger)))
     L.append('    <div class="rb-wrap">')
     L.append('      <table class="rb walk">')
     L.append('        <thead><tr><th scope="col">Date</th><th scope="col">The statement says</th><th scope="col">Amount</th>'
@@ -139,8 +152,15 @@ def block(d):
 
     # 4. Questions
     L.append('    <h2 id="questions">Step 4 of 6: questions instead of guesses</h2>')
+    asked_ids = {x['line_id'] for x in asked}
+    open_q = [i for i, q in enumerate(d['questions'], 1) if set(q['lines']) <= asked_ids]
+    confirm = [(i, q) for i, q in enumerate(d['questions'], 1) if not set(q['lines']) & asked_ids]
+    said = ''.join(' Question %d asks you to confirm %s lines the job booked to %s.' % (
+        i, fig('q.%d.confirm' % i, len(q['lines'])), escape(by_id[q['lines'][0]]['category'])) for i, q in confirm)
     L.append('    <p>Where the papers could not settle a line, the job asked instead of guessing: %s lines wait in "Ask the '
-             'firm" for your answer. One question per payee, the largest dollars first:</p>' % fig('asked', len(asked)))
+             'firm" for your answer (question%s %s).%s The largest dollars first:</p>' % (
+                 fig('asked', len(asked)), '' if len(open_q) == 1 else 's',
+                 ', '.join(str(i) for i in open_q[:-1]) + (' and ' if len(open_q) > 1 else '') + str(open_q[-1]), said))
     L.append('    <ol>')
     for i, q in enumerate(d['questions'], 1):
         L.append('      <li>%s <small>(%s %s, %s)</small></li>' % (
@@ -183,8 +203,13 @@ def block(d):
              'line it came from.</li>' % fig('lines3', len(ledger)))
     L.append('      <li>The questions: %s, the largest dollars first.</li>' % fig('qn', len(d['questions'])))
     L.append('      <li>The ties: %s account-months, each against its statement.</li>' % fig('am2', len(recon)))
+    kinds = []
+    for e in d['entries']:
+        if e['type'] not in kinds:
+            kinds.append(e['type'])
     L.append('      <li>%s adjusting entries: %s.</li>' % (fig('entries', len(d['entries'])), '; '.join(
-        escape(ENTRIES.get(e['type'], e['type'].replace('_', ' '))) for e in d['entries'])))
+        '%s (%s)' % (escape(ENTRIES.get(k, k.replace('_', ' '))), fig('entries.%s' % k, sum(1 for e in d['entries'] if e['type'] == k)))
+        for k in kinds)))
     L.append('      <li>A trial balance, and a list of %s vendors who may need a 1099.</li>' % fig('v1099', len(d['v1099'])))
     L.append('    </ul>')
     checked = 'checked by a fresh checker: pass' in d['result']
@@ -256,9 +281,9 @@ def main(argv):
         if re.search(r'\b%s\b' % re.escape(w.lower()), text):
             problems.append('the page holds the owner\'s name (%s)' % w)
     pdf = ' '.join(samples_check.pdf_text_plain(SAMPLE_PDF)[0])
-    sample = [('%d files' % d['report']['files_received']), ('%d bank and card lines' % len(d['ledger'])),
+    sample = [('%d files' % d['report']['files_received']), ('%d lines in a clean ledger' % len(d['ledger'])),
               ('%d account-months tie' % sum(1 for r in d['recon'] if r['status'] == 'ties')),
-              ('%d lines wait' % sum(1 for x in d['ledger'] if x['category'] == 'Ask the firm')),
+              ('%d held for %d questions' % (sum(1 for x in d['ledger'] if x['category'] == 'Ask the firm'), len(d['questions']))),
               ('%.1f minutes from papers' % d['run_result']['wall_minutes'])] + [q['question'] for q in d['questions']]
     for s in sample:
         if ' '.join(s.split()) not in pdf:

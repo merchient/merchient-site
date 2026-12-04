@@ -75,7 +75,9 @@ def blocks(path):
             text = ' '.join(' '.join(parts).split())
             f = FONT.search(b)
             if not f:
-                role = 'cell'
+                tm = re.search(rb'1 0 0 1 ([\d.-]+) ([\d.-]+) Tm', b)
+                page.append(('cell', text, float(tm.group(2)) if tm else None, float(tm.group(1)) if tm else 0.0))  # y: its row; x: its column
+                continue
             else:
                 face, size = names.get(f.group(1).decode(), ''), float(f.group(2))
                 if face.endswith('Bold'):
@@ -92,15 +94,26 @@ def blocks(path):
 
 
 def table(cells):
-    """The header row is 'Account' and the month names that follow it; the rest are rows of that width."""
-    if not cells or cells[0] != 'Account':
-        raise SystemExit('make_sample: a table in the PDF does not start with "Account": %r' % cells[:3])
-    width = 1
-    while width < len(cells) and cells[width] in MONTHS:
-        width += 1
-    if width == 1 or len(cells) % width:
-        raise SystemExit('make_sample: a table in the PDF is not %d columns wide: %r' % (width, cells))
-    return [cells[i:i + width] for i in range(0, len(cells), width)]
+    """[(text, y, x)] -> rows: the cells drawn at one height are one row, and the first row is the header. A cell goes
+    under the header it is drawn at or right of (numbers are drawn right-aligned); a column a row leaves empty is ''."""
+    rows = []
+    for text, y, x in cells:
+        if rows and rows[-1][0] == y:
+            rows[-1][1].append((x, text))
+        else:
+            rows.append((y, [(x, text)]))
+    head = [x for x, _t in rows[0][1]]
+    out = [[t for _x, t in rows[0][1]]]
+    for _y, row in rows[1:]:
+        line = [''] * len(head)
+        for x, t in row:
+            col = max([i for i, hx in enumerate(head) if hx - 8 <= x] or [0])
+            if line[col]:
+                raise SystemExit('make_sample: two cells of a row fall under one header (%r): %r' % (out[0][col], row))
+            line[col] = t
+        out.append(line)
+    rows = out
+    return rows
 
 
 def article(pages):
@@ -110,11 +123,11 @@ def article(pages):
             out.append('      <hr class="doc-break">')
         i = 0
         while i < len(page):
-            role, text = page[i]
+            role, text = page[i][0], page[i][1]
             if role == 'cell':
                 cells = []
                 while i < len(page) and page[i][0] == 'cell':
-                    cells.append(page[i][1])
+                    cells.append((page[i][1], page[i][2], page[i][3]))
                     i += 1
                 rows = table(cells)
                 head = rows[0]
@@ -157,7 +170,7 @@ def with_article(page_html, art):
 
 
 def named(pages):
-    return [t for page in pages for _r, t in page if OWNER.search(t)]
+    return [b[1] for page in pages for b in page if OWNER.search(b[1])]
 
 
 def source_note():

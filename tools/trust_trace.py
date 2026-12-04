@@ -66,7 +66,7 @@ TRACE = {
          [('api.merchient.com',), ('Not open yet',)]),
         ("While we work on them: on Akhil's computer, where our software reads them, and with Anthropic's Claude AI "
          'service, which our software sends them to for reading.', 'source',
-         [(AUDIT, "read by our software, which runs on Anthropic's Claude AI service"), (PLACES, "the job's agents read")],
+         [(AUDIT, "read by our software, which runs on Anthropic's Claude AI service"), (DS, 'on one computer, a Mac')],
          [('one computer',), ('Anthropic',)]),
         ('The work is done on one computer, a Mac.', 'source', [(DS, 'on one computer, a Mac')], [('one computer, a Mac',)]),
         ('Its disk is encrypted (FileVault), and the job files sit outside iCloud Drive.', 'source',
