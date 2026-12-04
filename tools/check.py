@@ -20,6 +20,8 @@ Runs, in order, and exits 1 if any fails:
                                             already on the site (R5)
   python3 -I tools/make_questions.py --check /questions/: twelve answers word for word with QA's passing verdict on each
                                             sentence; reads only this folder (a change in the content lane's file is a note)
+  python3 -I tools/make_security.py --check /security/: every sentence and cell is the accounts lane's security plan, word
+                                            for word, and every "not yet" of the plan is on it (a newer plan there is a note)
   python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
 """
 import os
@@ -43,6 +45,7 @@ def main(argv):
         [PY, '-I', 'tools/make_job_walk.py', '--check'],
         [PY, '-I', 'tools/kinds_check.py'],
         [PY, '-I', 'tools/make_questions.py', '--check'],
+        [PY, '-I', 'tools/make_security.py', '--check'],
         [PY, 'tools/blackout_check.py'] + (['--index'] if '--index' in argv else []),
     ]
     results = []

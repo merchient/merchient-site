@@ -17,12 +17,14 @@ AUDIT = os.path.join(P, 'AUDIT-changes.md')
 K4 = os.path.join(P, 'K4-site-cleanup.md')
 R3 = os.path.join(P, 'R3-site.md')
 R3A = os.path.join(P, 'R3-accounts.md')
+R5 = os.path.join(P, 'R5-site.md')
 K12V = os.path.join(CODE, 'merchient-emailkit', 'out', 'K12-verdict.md')
 TEN = os.path.join(CODE, 'merchient-qa', 'state', 'cleanup', 'r2-ten-changes.md')
 HQ = os.path.join(CODE, 'merchient-qa', 'state', 'cleanup', 'hard-questions.md')
 RES = os.path.join(CODE, 'merchient-research', 'out', '2026-12-05-r3', '01-anthropic-terms.md')
 ACC = os.path.join(CODE, 'merchient-accounts', 'out', 'cleanup')
 DS = os.path.join(ACC, 'data-sheet', 'cleanup-data-sheet.txt')
+SEC = os.path.join(ACC, 'security', 'security-plan.md')  # R5: the accounts lane's written security plan
 DSS = os.path.join(ACC, 'data-sheet', 'data-sheet-sources.md')
 AGR = os.path.join(ACC, 'agreement', 'cleanup-confidentiality-agreement.txt')
 AGRC = os.path.join(CODE, 'merchient-accounts', 'config', 'cleanup-agreement.json')
@@ -110,8 +112,10 @@ TRACE = {
          [(PLACES, 'records that a person deleted the files there'), (AGR, 'and confirms each place in writing')],
          [('Akhil deletes',), ('confirmed to the firm in writing',)]),
         ('Nothing deletes on its own.', 'source', [(TEN, 'Nothing deletes on its own')], [('Nothing deletes on its own',)]),
-        ("Not on the checklist yet: the answers from the AI service that our software saves on Akhil's computer.",
-         'not yet', [(HQ, 'is not on the checklist'), (DS, 'on the deletion checklist: not yet')], None),
+        ("The answers from the AI service that our software saves on Akhil's computer are on the checklist too; a practice "
+         "job that shows them deleted: not yet.", 'not yet',
+         [(DS, 'it is on the deletion checklist, and a practice job that shows it deleted: not yet'),
+          (PLACES, 'model_cache')], None),  # R5: the accounts lane's data sheet of 23:20
         ("The rules we learn about your client's payees, kept for the next job, stay unless you ask for those to go too.",
          'source', [(DESK, 'for the next job) stay in'), (DESK, 'If the firm asked for everything to go')], None),
         ('If your files were seen or taken by someone who should not have them, we tell you in writing within 72 hours '
@@ -123,7 +127,11 @@ TRACE = {
         ('We have no insurance yet: no E&O cover and no cyber cover.', 'not yet',
          [(R3, 'insurance (none yet, said plainly)'), (DS, 'no professional liability (E&O) or cyber cover yet')], None),
         ('We do not have a SOC 2 report yet either.', 'not yet', [(K12V, 'No SOC 2 or E&O yet: true')], None),
-        ('A written security plan: not yet.', 'not yet', [(DS, 'A written security plan: not yet.')], None),
+        ('Our written security plan, of 4 December 2026, is on our Security page.', 'source',
+         [(DS, 'A written security plan: ours, of 4 December 2026'), (SEC, '# Our written security plan'),
+          (R5, "From the accounts lane's written security plan when it exists")], None),  # R5
+        ('A line in it marked "to confirm" is Akhil\'s to confirm and is not a promise until he does.', 'source',
+         [(DS, 'A line in it marked "to confirm" is Akhil\'s to confirm and is not a promise until he does.')], None),
         ('Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.', 'not yet',
          [(DS, 'not yet confirmed in writing')], None),
         ('One person reads every result.', 'source', [(DS, 'one person reads every result')], [('one person reads every result',)]),
@@ -182,6 +190,6 @@ TRACE = {
         ('When you ask, we delete the copies on our checklist.', 'source',
          [(PLACES, 'prints them as a checklist'), (DS, 'within 7 days of a written request')],
          [('within 7 days of a written request',)]),
-        ('Your data names those places, what Anthropic keeps, and what is not on the checklist yet.', 'frame', None, None),
+        ('Your data names those places and what Anthropic keeps.', 'frame', None, None),
     ],
 }
