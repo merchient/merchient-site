@@ -57,7 +57,7 @@
     </ul>
 
     <h2>How we know the file stays on your computer</h2>
-    <p>This page loads its own files from merchient.com when it opens, and makes no request while you open a file, black it out and save the copy. Its security settings also tell the browser to refuse any fetch, upload or socket connection from the page's own scripts, and to load scripts, styles, fonts and images only from merchient.com. The PDF reader's background worker is given no address to fetch from. We tested this in Chrome: after the page had loaded, opening a PDF and a scan, blacking out a name and an account number and saving the copies made no request.</p>
+    <p>This page loads its own files from merchient.com when it opens, and makes no request while you open a file, black it out and save the copy. Its security settings also tell the browser to refuse any fetch, upload or socket connection from the page's own scripts, and to load scripts, styles, fonts and images only from merchient.com. The PDF reader's background worker is given no address to fetch from. The proof is part of this site's checks (<code>tools/blackout_check.py</code> in its repository): in Chrome, after the page has loaded, it opens a PDF and a scan, blacks out a name and an account number and saves the copies, and it fails if the page makes any request or if a covered word can still be found in a copy.</p>
   </div>
 </main>
 

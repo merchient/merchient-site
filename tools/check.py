@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Every check of the site, in one command (paste K4, AUDIT changes, 4 Dec 2026).
+
+    python3 tools/check.py            the checks on the files and on what a push publishes (git archive HEAD)
+    python3 tools/check.py --index    the blackout proof tests what is staged instead of HEAD
+
+Runs, in order, and exits 1 if any fails:
+  python3 build.py --check                  sitemap, footers, price and cap lines up to date
+  python3 -I tools/home_check.py            the home page, word for word
+  python3 -I tools/live_check.py            the published files and every live page
+  python3 -I tools/samples_check.py         the illustration's web page against its PDF
+  python3 tools/make_nda_pdf.py --check     the agreement's PDF up to date
+  python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
+"""
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+
+
+def main(argv):
+    steps = [
+        [PY, 'build.py', '--check'],
+        [PY, '-I', 'tools/home_check.py'],
+        [PY, '-I', 'tools/live_check.py'],
+        [PY, '-I', 'tools/samples_check.py'],
+        [PY, 'tools/make_nda_pdf.py', '--check'],
+        [PY, 'tools/blackout_check.py'] + (['--index'] if '--index' in argv else []),
+    ]
+    results = []
+    for cmd in steps:
+        print('== ' + ' '.join(['python3'] + cmd[1:]), flush=True)
+        r = subprocess.run(cmd, cwd=ROOT)
+        results.append((' '.join(cmd[1:]), r.returncode))
+    print('== summary')
+    for name, code in results:
+        print(('ok    ' if code == 0 else 'FAIL  ') + name)
+    return 1 if any(code for _n, code in results) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
