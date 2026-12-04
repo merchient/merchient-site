@@ -39,13 +39,16 @@ SOURCES = {
     ('three', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('H', 'T'))]),
     ('three', 'locked'): ('Locked set 1, run once', 'locked', [('k1_locked', ('T',))]),
     ('three', 'locked2'): ('Locked set 2, run once', 'locked', [('r2_locked', ('L',))]),
+    ('three', 'locked3'): ('Locked set 3, run once', 'locked', [('r3_locked', ('L',))]),  # R5: the third locked set
     ('full', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('C', 'H'))]),
     ('full', 'locked'): ('Locked set 1, run once', 'locked', [('k1_locked', ('C',))]),
     ('full', 'locked2'): ('Locked set 2, run once', 'locked', [('r2_locked', ('L',))]),
+    ('full', 'locked3'): ('Locked set 3, run once', 'locked', [('r3_locked', ('L',))]),
 }
 NAMES = {('three', 'practice'): 'The three-month practice set', ('three', 'locked'): 'Locked set 1 of the three-month test',
          ('three', 'locked2'): 'Locked set 2 of the three-month test', ('full', 'practice'): 'The full catch-up practice set',
-         ('full', 'locked'): 'Locked set 1 of the full catch-up', ('full', 'locked2'): 'Locked set 2 of the full catch-up'}
+         ('full', 'locked'): 'Locked set 1 of the full catch-up', ('full', 'locked2'): 'Locked set 2 of the full catch-up',
+         ('three', 'locked3'): 'Locked set 3 of the three-month test', ('full', 'locked3'): 'Locked set 3 of the full catch-up'}
 JOBS = {'three': 'The three-month test', 'full': 'The full catch-up'}
 COLUMNS = (  # (figure, column heading): R3, what a bookkeeper checks first leads (categories, questions), then the ties
     ('businesses', 'Made-up businesses'),
@@ -208,7 +211,11 @@ def cause_of_planted(ps):
             parts.append('%s%s of one made-up %s' % (what, on, where[0]))
         else:
             parts.append('%s%s across %d made-up businesses (%s)' % (what, on, len(where), ', '.join(where)))
-    return 'it missed ' + '; '.join(parts)
+    return 'it missed ' + (parts[0] if len(parts) == 1 else '; '.join(parts[:-1]) + '; and ' + parts[-1])
+
+
+def a_an(word):
+    return ('an ' if word[:1].lower() in 'aeiou' else 'a ') + word
 
 
 def notes(job, row):
@@ -241,12 +248,19 @@ def notes(job, row):
     false_bar = threshold('false fixes')
     if false_bar is not None and 100.0 * s('false_fixes') / s('lines') > false_bar:
         out.append('%s changed %d right lines wrongly, over our bar of %g%%.' % (name, s('false_fixes'), false_bar))
+    words, set_, sets = SOURCES[(job, row)]
+    if out and set_ == 'locked' and len(sets) == 1:  # R5: a locked set that misses a bar in one table but passes graded whole
+        sm = grade(sets[0][0])[0]['summary']
+        if sm.get('passed'):
+            out.append('Graded whole, as its grade file grades it (all %d made-up businesses, both tables together), %s met '
+                       'every bar, with %d of %d planted problems found (%s).' % (
+                           sm['packs'], words.split(',')[0].lower(), sm['found'], sm['planted'], pct(sm['found'], sm['planted'])))
     for p in ps:
         if p.get('status') != 'done':
             reason = stop_reason(p)
-            out.append('One of the %d made-up businesses in %s, a %s, was graded, but its job stopped%s. As a firm\'s '
+            out.append('One of the %d made-up businesses in %s, %s, was graded, but its job stopped%s. As a firm\'s '
                        'job it would have stopped without a report.' % (
-                           len(ps), name[0].lower() + name[1:], KINDS.get(p['kind'], p['kind'].replace('_', ' ')), reason))
+                           len(ps), name[0].lower() + name[1:], a_an(KINDS.get(p['kind'], p['kind'].replace('_', ' '))), reason))
     return out
 
 
@@ -280,8 +294,9 @@ def block(built):
              'the run is graded, and nothing in that run is changed or rerun afterwards. Not measured yet: a real firm\'s '
              'papers.</p>')
     L.append('      <p>Locked set 1 ran on the job as it stood on the morning of 4 December 2026. The practice rows and locked '
-             'set 2 ran on the job as the practice lane changed it later that day, and the job has changed again since, '
-             'that evening: these figures do not measure those changes yet.</p>')
+             'set 2 ran on the job as the practice lane changed it later that day. Locked set 3 ran that evening, on the '
+             'job as the practice lane had changed it again; the job has changed since, and these figures do not measure '
+             'those changes yet.</p>')  # R5: r3_locked ran from 19:04 IST; the practice lane's R4 changed the job after 20:12
     L.append('    </div>')
     L.append('    <h2>What we measure</h2>')
     L.append('    <ul>')
