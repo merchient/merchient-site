@@ -133,8 +133,6 @@ TRACE = {
         ('Our written security plan, of 4 December 2026, is on our Security page.', 'source',
          [(DS, 'A written security plan: ours, of 4 December 2026'), (SEC, '# Our written security plan'),
           (R5, "From the accounts lane's written security plan when it exists")], None),  # R5
-        ('A line in it marked "to confirm" is Akhil\'s to confirm and is not a promise until he does.', 'source',
-         [(DS, 'A line in it marked "to confirm" is Akhil\'s to confirm and is not a promise until he does.')], None),
         ('Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.', 'not yet',
          [(DS, 'not yet confirmed in writing')], None),
         ('One person reads every result.', 'source', [(DS, 'one person reads every result')], [('one person reads every result',)]),
