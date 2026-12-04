@@ -34,21 +34,39 @@ PAGE = os.path.join(ROOT, 'questions', 'index.html')
 BLOCK = re.compile(r'(<!-- questions -->)(.*?)(<!-- /questions -->)', re.S)
 COUNT = 12
 PASSING = {'true and shown', 'a promise we can keep', 'not a claim'}
-SAY = {  # question -> why its written answer is not used
-    7: "its written answer says machine time is 1 to 3 minutes for three months; /proof/ shows up to 3.1 minutes from "
-       "papers to a checked result (locked set 2), so the spoken answer, which gives no figure, is used",
-    10: "its written answer gives 99.83 to 100 percent of lines in the right category for our three-month tests and 83.6 "
-        "percent for a full year; /proof/ now shows 98.24% (practice) and 98.45% (locked set 2) for the three-month "
-        "test, so the spoken answer, which gives no figure, is used",
+SAY = {  # question -> why its written answer is not used (R5's evidence review, 4 Dec 2026, 23:20)
+    3: "its written answer says 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement (/nda/) now "
+       "says what Anthropic keeps under each of its terms, so the spoken answer, which does not say it, is used",
+    7: "its written answer says machine time is 1 to 3 minutes for three months; /proof/ shows up to 3.7 minutes from "
+       "papers to a checked result, so the spoken answer, which gives no figure, is used",
+    12: "its written answer promises 'the comparison page', which is made only when the firm sends its own finished "
+        "books, and no page of the site names it; the spoken answer says the firm checks us against its own books",
 }
 LEFT_OUT = {  # question -> why neither answer is used
+    5: "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it",
     9: "both answers say our confidentiality agreement still has blanks; the agreement on /nda/ (the accounts lane's, "
-       "R4) has none, so neither is true today. The content lane rewrites it and QA passes it before it comes in",
+       "R4) has none",
+    10: "its written answer gives category figures /proof/ no longer shows (99.83 to 100 percent; 83.6 percent), and "
+        "its spoken answer promises our categories next to the firm's, which needs the firm's own finished books",
+    13: "both answers say a practice result carried 5 to 14 questions; the practice lane's results carry 5 to 17",
+    14: "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it",
+    17: "both answers say a fixed number of days in the agreement and what Anthropic keeps are not there yet; the "
+        "agreement now says 7 days (section 7) and what Anthropic keeps (section 8)",
 }
+# The content lane rewrites these, QA passes them, and they come in again: python3 -I tools/make_questions.py.
+SHORT = 3  # QA's scan reads only sentences of 3 words or more (its scan.py, sentences()): a shorter one, such as "No.",
+           # states nothing by QA's rule and needs no verdict
 
 
 def norm(s):
     return ' '.join(s.replace('’', "'").split())
+
+
+def ok(sentence, vs):
+    """QA passed it, or it is too short for QA's scan to read."""
+    if len(re.findall(r'[A-Za-z]+', sentence)) < SHORT:
+        return not vs or set(vs) <= PASSING
+    return bool(vs) and set(vs) <= PASSING
 
 
 def split(text):
@@ -102,7 +120,7 @@ def choose(qs, v):
         version = 'Say' if q['n'] in SAY else 'Write'
         answer = q[version]
         sents = [[s, sorted(v.get(norm(s), []))] for s in split(answer)]
-        bad = [s for s, vs in sents if not vs or not set(vs) <= PASSING]
+        bad = [s for s, vs in sents if not ok(s, vs)]
         if bad:
             sys.exit('make_questions: question %d: no passing QA verdict for: %s' % (q['n'], ' | '.join(bad)))
         chosen.append({'n': q['n'], 'raised': q['raised'], 'question': q['question'], 'version': version,
@@ -154,7 +172,7 @@ def source_notes(snap):
     if os.path.exists(QA):
         v = verdicts()
         for q in snap['questions']:
-            bad = [s for s, _vs in q['sentences'] if not v.get(norm(s)) or not v[norm(s)] <= PASSING]
+            bad = [s for s, _vs in q['sentences'] if not ok(s, sorted(v.get(norm(s), [])))]
             if bad:
                 notes.append('QA\'s table no longer passes, in question %d: %s' % (q['n'], ' | '.join(bad)))
     if not notes:
@@ -177,7 +195,7 @@ def main(argv):
         for q in snap['questions']:
             if ' '.join(s for s, _v in q['sentences']) != q['answer']:
                 problems.append('question %d: its sentences are not its answer' % q['n'])
-            bad = [s for s, vs in q['sentences'] if not vs or not set(vs) <= PASSING]
+            bad = [s for s, vs in q['sentences'] if not ok(s, vs)]
             if bad:
                 problems.append('question %d: no passing QA verdict for: %s' % (q['n'], ' | '.join(bad)))
             if (q['version'] == 'Say') != (q['n'] in SAY):
