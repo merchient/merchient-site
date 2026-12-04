@@ -58,6 +58,7 @@ LIVE_FILES = {
     'blackout/pdfjs/pdf.min.mjs', 'blackout/pdfjs/pdf.worker.min.mjs', 'blackout/pdfjs/LICENSE', 'blackout/pdfjs/SOURCE.txt',
     # AUDIT changes: the blackout proof as a script, and every check in one command
     'tools/blackout_check.py', 'tools/blackout_check.js', 'tools/check.py',
+    'tools/make_sample.py',  # R2: the site's sample, from the practice lane's facts
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page

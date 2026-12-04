@@ -10,6 +10,8 @@ Runs, in order, and exits 1 if any fails:
   python3 -I tools/live_check.py            the published files and every live page
   python3 -I tools/samples_check.py         the sample's web page against its PDF
   python3 tools/make_nda_pdf.py --check     the agreement's PDF up to date
+  python3 tools/make_sample.py --check      the sample's PDF and page as the practice lane's facts give them
+                                            (skipped, with a note, where ~/code/merchient-practice is not present)
   python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
 """
 import os
@@ -27,6 +29,7 @@ def main(argv):
         [PY, '-I', 'tools/live_check.py'],
         [PY, '-I', 'tools/samples_check.py'],
         [PY, 'tools/make_nda_pdf.py', '--check'],
+        [PY, 'tools/make_sample.py', '--check'],
         [PY, 'tools/blackout_check.py'] + (['--index'] if '--index' in argv else []),
     ]
     results = []

@@ -49,12 +49,13 @@ EXPECTED = [
     'A catch-up client months behind takes the hours of several regular ones. We do the catch-up in 48 hours; you '
     'review it and bill it.',
     'What you send',
-    "The bank and card statements for each month behind, and your chart of accounts, with names covered. We do not "
-    "need the client's old books.",
+    "The bank and card statements for each month behind, and your chart of accounts, with names covered. If the client "
+    "has a payroll register or a card-processor payout report, send that too. For the test we do not need the client's "
+    "old books; for a full catch-up, send them if you have them: they help.",  # R2: K12's cut list
     'What comes back',
     'The books for those months: every month tied to the bank statement to the cent, or the difference shown and why. '
     'What the papers cannot settle comes back to you as a question, not a guess. The clock stops while we wait on you.',
-    'See a sample on two made-up businesses from our practice papers: a three-month test and a full catch-up.',
+    'See a two-page sample on two made-up businesses from our practice papers: a three-month test and a full catch-up.',
     'How you check us',
     'If you chose a client you already finished, compare ours with your own books.',
     'Our software does the first pass. Akhil Varma, our founder, checks every result before it goes back to you.',
