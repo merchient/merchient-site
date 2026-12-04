@@ -95,8 +95,8 @@ PRIVACY = ['Privacy', 'This site sets no cookies. It has no forms and no tracker
            'by Akhil. They are used only for that job, never sold, and deleted when you ask.',
            # AUDIT changes: every place a copy sits, and that deleting covers them all
            'Copies of documents you email also sit in our mailbox and in the inbox of Instantly, the service our emails '
-           'are sent through; documents sent through our handover link sit on its server. Deleting covers every one of '
-           'them. Your data',
+           'are sent through; once our handover link opens, documents sent through it sit on its server. Deleting covers '
+           'every one of them. Your data',
            'Contact: akhil@merchient.com']
 
 

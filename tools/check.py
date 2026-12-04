@@ -8,7 +8,7 @@ Runs, in order, and exits 1 if any fails:
   python3 build.py --check                  sitemap, footers, price and cap lines up to date
   python3 -I tools/home_check.py            the home page, word for word
   python3 -I tools/live_check.py            the published files and every live page
-  python3 -I tools/samples_check.py         the illustration's web page against its PDF
+  python3 -I tools/samples_check.py         the sample's web page against its PDF
   python3 tools/make_nda_pdf.py --check     the agreement's PDF up to date
   python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
 """

@@ -3,8 +3,8 @@
 
 Each sample is a PDF in samples/ (the download) and a web page built from the same content:
   samples/renewal-policy-check.pdf  ->  samples/renewal-policy-check/index.html
-  samples/month-end-close.pdf       ->  samples/year-cleanup/index.html (paste K4: the one-month example, until the
-                                       year sample exists; samples/month-end-close/ now sends visitors there)
+  samples/year-cleanup-sample.pdf   ->  samples/year-cleanup/index.html (K4b: the practice lane's catch-up sample;
+                                       samples/month-end-close/ sends visitors there)
 The PDFs come from ReportLab: their page text is in compressed content streams. This script reads them with the
 standard library only (ASCII85 and Flate, then the strings drawn by Tj), so it needs no PDF package.
 

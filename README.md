@@ -14,7 +14,7 @@ It is a static site: plain HTML pages and one stylesheet, with no forms, no cook
 - `nda/`: the mutual confidentiality agreement, a draft to be read by a lawyer before use, as a page and a one-page PDF (`nda/merchient-confidentiality-agreement-draft.pdf`), built from the page by `python3 tools/make_nda_pdf.py` (it needs ReportLab)
 - `consent/`: why a US tax preparer may need a client's written consent before tax return information goes outside the United States (section 7216), with sample wording; a draft to be read by a lawyer, not legal advice
 - `privacy/`: the privacy page
-- `samples/`: the catch-up sample from our practice papers (a made-up business): the PDF (`samples/year-cleanup-sample.pdf`, copied unchanged from the practice lane; page 1 the three-month test, page 2 a full catch-up), an index page, and the same text as a web page (`samples/year-cleanup/`). `robots.txt` asks search engines not to crawl the folder, its pages are noindex, and the sitemap leaves it out
+- `samples/`: the catch-up sample from our practice papers (two made-up businesses): the PDF (`samples/year-cleanup-sample.pdf`, copied unchanged from the practice lane; page 1 the three-month test, page 2 a full catch-up), an index page, and the same text as a web page (`samples/year-cleanup/`). `robots.txt` asks search engines not to crawl the folder, its pages are noindex, and the sitemap leaves it out
 - `accounting/`, `how-it-works/`, `founding/`: old addresses; each sends the visitor on to `/cleanup/`
 - `samples/month-end-close/`: an old address; it sends the visitor on to `/samples/year-cleanup/`
 - `privacy.html`, `terms.html`, `data-deletion.html`: old addresses that outside dashboards may still hold; each sends the visitor on to `/privacy/`
