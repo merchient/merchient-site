@@ -45,7 +45,7 @@ LIVE_FILES = {
     'fonts/Archivo-OFL.txt', 'fonts/Archivo-Narrow-OFL.txt',
     'fonts/archivo-latin-wght-normal.woff2', 'fonts/archivo-narrow-latin-700-normal.woff2',
     'tools/home_check.py', 'tools/live_check.py', 'tools/samples_check.py',
-    'index.html', '404.html', 'privacy/index.html', 'privacy.html', 'terms.html', 'data-deletion.html',
+    'index.html', '404.html', 'privacy/index.html', 'terms/index.html', 'privacy.html', 'terms.html', 'data-deletion.html',
     'samples/index.html', 'samples/year-cleanup-sample.pdf', 'samples/month-end-close/index.html',
     'accounting/index.html', 'how-it-works/index.html', 'your-data/index.html', 'founding/index.html',
     # AUDIT changes: /insurance/, the renewal sample (page, PDF, image) and the month-end page image are no longer
@@ -65,10 +65,10 @@ LIVE_FILES = {
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
 OLD = ('insurance/', 'founding/', 'renewal-policy-check', 'month-end-close')  # never linked from a footed page
-REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/privacy/', 'data-deletion.html': '/privacy/',
+REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/terms/', 'data-deletion.html': '/privacy/',
              'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/',
              'samples/month-end-close/index.html': '/samples/year-cleanup/', 'founding/index.html': '/cleanup/'}
-REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Catch-up and cleanup', '/samples/year-cleanup/': 'Catch-up sample'}
+REDIRECT_TEXT = {'/privacy/': 'Privacy', '/terms/': 'Terms', '/cleanup/': 'Catch-up and cleanup', '/samples/year-cleanup/': 'Catch-up sample'}
 EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; nothing is loaded from them
     'https://www.law.cornell.edu/uscode/text/26/7216',
     'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301',
