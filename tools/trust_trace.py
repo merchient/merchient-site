@@ -112,6 +112,9 @@ TRACE = {
          [(PLACES, 'records that a person deleted the files there'), (AGR, 'and confirms each place in writing')],
          [('Akhil deletes',), ('confirmed to the firm in writing',)]),
         ('Nothing deletes on its own.', 'source', [(TEN, 'Nothing deletes on its own')], [('Nothing deletes on its own',)]),
+        ("Anthropic's copy is deleted on Anthropic's terms, not by us.", 'source',
+         [(SEC, "Anthropic's copy is deleted on Anthropic's terms"), (AGR, "Where we cannot delete a copy ourselves (Anthropic's)")],
+         None),  # R5: the plan's section 6 and the agreement's section 7
         ("The answers from the AI service that our software saves on Akhil's computer are on the checklist too; a practice "
          "job that shows them deleted: not yet.", 'not yet',
          [(DS, 'it is on the deletion checklist, and a practice job that shows it deleted: not yet'),
@@ -190,6 +193,7 @@ TRACE = {
         ('When you ask, we delete the copies on our checklist.', 'source',
          [(PLACES, 'prints them as a checklist'), (DS, 'within 7 days of a written request')],
          [('within 7 days of a written request',)]),
-        ('Your data names those places and what Anthropic keeps.', 'frame', None, None),
+        ('Your data names those places, and section 8 of our confidentiality agreement says what Anthropic keeps.', 'source',
+         [(NDA, '8. What Anthropic keeps')], None),  # R5's review
     ],
 }

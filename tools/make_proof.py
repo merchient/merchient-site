@@ -32,7 +32,8 @@ BLOCK = re.compile(r'(<!-- proof -->)(.*?)(<!-- /proof -->)', re.S)
 # (job, set) -> [(run folder, pack id prefix)]: the latest graded runs on 4 Dec 2026
 # (job, row) -> (the row's words, the set in the grade file, [(run folder, pack id prefixes)]). R3: the latest rounds.
 # A practice row of the three-month test takes only the businesses sent statements alone (no books), as the test is
-# sold; the ones left out are named in one sentence. A locked set is shown whole: it is run once.
+# sold; the ones left out are named in one sentence. A locked set is run once; each table shows its part, and one
+# sentence after both tables gives every locked set graded whole, as its grade file grades it (R5).
 # A pack goes to the table its months behind say (its report.json's months_behind): the three-month test takes the
 # 3-month packs, the full catch-up the packs of 6 months or more, whatever the letter of their id (R3's review).
 SOURCES = {
@@ -142,7 +143,7 @@ def pct(a, b):
 def figures(job, set_):
     ps = packs(job, set_)
     s = lambda k: sum(p[k] for p in ps)  # noqa: E731
-    mins = sorted(p['wall_minutes'] for p in ps if p.get('wall_minutes') is not None)
+    mins = sorted(p['wall_minutes'] for p in ps if p.get('wall_minutes') is not None and p.get('status') == 'done')  # R5 review
     return {
         'businesses': '%d' % len(ps),
         'am': '%d of %d' % (s('am_ok'), s('am_total')),
@@ -201,16 +202,20 @@ def cause_of_planted(ps):
         for m in p['missed']:
             kind_ = m.split()[0]
             by_kind.setdefault(kind_, []).append((len(re.findall(r'(?:stmt|book):', m)),
-                                                  KINDS.get(p['kind'], p['kind'].replace('_', ' ') + ' business')))
+                                                  KINDS.get(p['kind'], p['kind'].replace('_', ' ') + ' business'), p['id']))
     parts = []
     for kind_, hits in by_kind.items():
-        what, lines = MISSED.get(kind_, kind_.replace('_', ' ')), sum(n for n, _b in hits)
-        where = [b for _n, b in hits]
+        what, lines = MISSED.get(kind_, kind_.replace('_', ' ')), sum(n for n, _b, _i in hits)
         on = ' on %d %s' % (lines, 'line' if lines == 1 else 'lines') if lines else ''
-        if len(where) == 1:
-            parts.append('%s%s of one made-up %s' % (what, on, where[0]))
-        else:
-            parts.append('%s%s across %d made-up businesses (%s)' % (what, on, len(where), ', '.join(where)))
+        biz = {}
+        for _n, b, i in hits:
+            biz.setdefault(i, b)
+        where = ('of one made-up %s' % list(biz.values())[0] if len(biz) == 1 else
+                 'across %d made-up businesses (%s)' % (len(biz), ', '.join(biz.values())))
+        if len(hits) == 1:
+            parts.append('%s%s %s' % (what, on, where))
+        else:  # R5 review: say the cases, so that lines are not read as misses
+            parts.append('%s, %d planted cases%s %s' % (what, len(hits), on, where))
     return 'it missed ' + (parts[0] if len(parts) == 1 else '; '.join(parts[:-1]) + '; and ' + parts[-1])
 
 
@@ -248,20 +253,72 @@ def notes(job, row):
     false_bar = threshold('false fixes')
     if false_bar is not None and 100.0 * s('false_fixes') / s('lines') > false_bar:
         out.append('%s changed %d right lines wrongly, over our bar of %g%%.' % (name, s('false_fixes'), false_bar))
-    words, set_, sets = SOURCES[(job, row)]
-    if out and set_ == 'locked' and len(sets) == 1:  # R5: a locked set that misses a bar in one table but passes graded whole
-        sm = grade(sets[0][0])[0]['summary']
-        if sm.get('passed'):
-            out.append('Graded whole, as its grade file grades it (all %d made-up businesses, both tables together), %s met '
-                       'every bar, with %d of %d planted problems found (%s).' % (
-                           sm['packs'], words.split(',')[0].lower(), sm['found'], sm['planted'], pct(sm['found'], sm['planted'])))
     for p in ps:
         if p.get('status') != 'done':
             reason = stop_reason(p)
-            out.append('One of the %d made-up businesses in %s, %s, was graded, but its job stopped%s. As a firm\'s '
+            after = ' after %.1f minutes' % p['wall_minutes'] if p.get('wall_minutes') is not None else ''
+            out.append('One of the %d made-up businesses in %s, %s, was graded, but its job stopped%s%s. As a firm\'s '
                        'job it would have stopped without a report.' % (
-                           len(ps), name[0].lower() + name[1:], a_an(KINDS.get(p['kind'], p['kind'].replace('_', ' '))), reason))
+                           len(ps), name[0].lower() + name[1:], a_an(KINDS.get(p['kind'], p['kind'].replace('_', ' '))),
+                           after, reason))
     return out
+
+
+def table_misses(job, row):
+    """The bars this row misses: its category bar, its bar for planted problems."""
+    ps = packs(job, row)
+    s = lambda k: sum(p[k] for p in ps)  # noqa: E731
+    out = []
+    if (100.0 * s('cat_right') / s('cat_total') < threshold('by count')
+            or 100.0 * s('cat_right_dollars') / s('cat_total_dollars') < threshold('by dollars')):
+        out.append('the category bar')
+    planted_bar = threshold('planted')
+    if planted_bar is not None and 100.0 * s('found') / s('planted') < planted_bar:
+        out.append('the bar for planted problems')
+    return out
+
+
+def whole_sets():
+    """R5 review: each locked set graded whole, as its grade file grades it (both tables together), and any job of it
+    that first stopped on a question and started again once the exam gave the firm's answer."""
+    parts, stops = [], []
+    for row in [r for j, r in SOURCES if j == 'three' and SOURCES[('three', r)][1] == 'locked']:
+        words, _set, sets = SOURCES[('three', row)]
+        if len(sets) != 1:
+            continue
+        run = sets[0][0]
+        sm = grade(run)[0]['summary']
+        name = words.split(',')[0].lower()
+        failed = [b for b, ok in sm['bar'] if not ok]
+        if not failed:
+            part = '%s (%d made-up businesses) met all %d, with %d of %d planted problems found (%s)' % (
+                name, sm['packs'], len(sm['bar']), sm['found'], sm['planted'], pct(sm['found'], sm['planted']))
+            alone = ['its %s part alone missed %s' % ({'three': 'three-month', 'full': 'full catch-up'}[j], ' and '.join(table_misses(j, row)))
+                     for j in ('three', 'full') if (j, row) in SOURCES and table_misses(j, row)]
+            if alone:
+                part += ', though ' + '; '.join(alone)
+        else:
+            part = '%s (%d made-up businesses) missed %d of our %d bars (%s)' % (
+                name, sm['packs'], len(failed), len(sm['bar']), '; '.join(failed))
+        parts.append(part)
+        first = []
+        for p in grade(run)[0]['packs']:
+            path = os.path.join(RESULTS, run, p['id'], 'first_stop.json')
+            if os.path.exists(path):
+                first.append((p, json.load(open(path, encoding='utf-8')).get('stopped_reason') or ''))
+        if first:
+            kinds = [a_an(KINDS.get(p['kind'], p['kind'].replace('_', ' '))) for p, _r in first]
+            why = ('about an account in the papers that is not in the firm\'s chart' if all(
+                r.startswith("an account in the papers is not in the firm's chart") for _p, r in first) else 'on a question')
+            stops.append('In %s, %d %s (%s) first stopped before any work began and asked the firm one question, %s; '
+                         'the exam gave the firm\'s answer and %s started again, as a firm\'s would: %s figures and '
+                         'minutes are from that second start.' % (
+                             name, len(first), 'job' if len(first) == 1 else 'jobs', ' and '.join(kinds), why,
+                             'it' if len(first) == 1 else 'each', 'its' if len(first) == 1 else 'their'))
+    out = []
+    if parts:
+        out.append('Graded whole, as each grade file grades it (both tables together): ' + '; '.join(parts) + '.')
+    return out + stops
 
 
 def stop_reason(p):
@@ -326,6 +383,8 @@ def block(built):
         for row in rows:
             for sentence in ([left_out(job, row)] if left_out(job, row) else []) + notes(job, row):
                 L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
+    for sentence in whole_sets():
+        L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
     L.append('    <p>The answer keys were corrected after practice runs, each time before any locked run, and only ever gained '
              'a fair alternative or a named month; no answer was removed. A lab that serves patients may be cost of goods '
              'sold, waste collection may be utilities, a salon\'s card sales may go to either of two revenue accounts, and '
