@@ -2,13 +2,14 @@
 
 The website of Merchient, the trade name of Orbline LLC: year-end cleanup for accounting firms. Contact: akhil@merchient.com.
 
-It is a static site: plain HTML pages and one stylesheet, with no forms, no cookies and no tracking.
+It is a static site: plain HTML pages and one stylesheet, with no forms, no cookies and no tracking. The only JavaScript is the blackout tool on `/blackout/`, which works inside the visitor's browser.
 
 ## Pages
 
 - `index.html`: the home page: the test offer, what a firm sends and gets back, how it checks us, what it costs, who we are
 - `cleanup/`: the cleanup step by step, for the test and for paid work, with the reconciliation table of the one-month example, and what we do not do
 - `test-us/`: the two steps of the test, and a one-page guide to blacking out names
+- `blackout/`: open a scan, drag black boxes over names and numbers, save a copy, all inside the browser (`blackout/blackout.js`); the page's policy allows no connection (`connect-src 'none'`) and it makes no request after loading
 - `your-data/`: who reads the files a firm sends, what to do before sending, and how to have them deleted
 - `nda/`: the mutual confidentiality agreement, a draft to be read by a lawyer before use, as a page and a one-page PDF (`nda/merchient-confidentiality-agreement-draft.pdf`), built from the page by `python3 tools/make_nda_pdf.py` (it needs ReportLab)
 - `consent/`: why a US tax preparer may need a client's written consent before tax return information goes outside the United States (section 7216), with sample wording; a draft to be read by a lawyer, not legal advice

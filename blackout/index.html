@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black out names in your browser · Merchient</title>
+<meta name="description" content="Open a statement, drag black boxes over names and account numbers, and save a copy. It all happens in your browser: the file never leaves your computer.">
+<link rel="canonical" href="https://merchient.com/blackout/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script type="module" src="blackout.js"></script>
+</head>
+<body>
+
+<!-- Paste K4 (4 Dec 2026), stage 4. The tool works inside the visitor's browser; the page's policy forbids any
+     connection from it (connect-src 'none'). The test that shows it makes no request after loading, and that the
+     words under a box are gone from the saved copy, is described in reports/2026-12-04-K4.md. -->
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">Merchient</a>
+  </div>
+</header>
+
+<main id="main" class="legal">
+  <div class="wrap narrow">
+    <p class="kicker">For accounting firms</p>
+    <h1>Black out names</h1>
+    <p class="lede">Open a statement, drag black boxes over names and account numbers, and save a copy. It all happens in your browser: the file never leaves your computer.</p>
+
+    <noscript><p class="offer">This tool needs JavaScript, which your browser has switched off. The rest of the site works without it.</p></noscript>
+
+    <section class="bo-tool" aria-label="The blackout tool">
+      <p><label for="bo-file"><strong>1. Open a file:</strong> a PNG or JPG scan.</label></p>
+      <p><input id="bo-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></p>
+      <p><strong>2. Drag a box</strong> over each name and number.</p>
+      <p class="bo-bar"><button type="button" class="btn btn-small" id="bo-undo" disabled>Undo the last box</button> <button type="button" class="btn btn-small" id="bo-clear" disabled>Remove all boxes</button> <button type="button" class="btn btn-small" id="bo-save" disabled>3. Save a blacked-out copy</button></p>
+      <p class="bo-status" id="bo-status" role="status" aria-live="polite"></p>
+      <div id="bo-pages"></div>
+    </section>
+
+    <h2>What the saved copy is</h2>
+    <ul>
+      <li>The page is saved as a picture, with the black boxes painted into it. The pixels under a box are replaced with black.</li>
+      <li>A PNG or JPG comes back as a PNG.</li>
+      <li>Open the saved copy and look at it before you send it. <a href="../test-us/#blackout">What to black out</a></li>
+    </ul>
+
+    <h2>How we know the file stays on your computer</h2>
+    <p>This page loads its own files from merchient.com when it opens, and makes no request after that. Its security settings also tell the browser to refuse any connection from the page's code.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.</p>
+    <nav class="footer-links" aria-label="Site"><a href="../cleanup/">The cleanup</a> <a href="../test-us/">Test us</a> <a href="./" aria-current="page">Black out names</a> <a href="../your-data/">Your data</a> <a href="../nda/">Confidentiality agreement</a> <a href="../consent/">Client consent</a> <a href="../samples/">Sample</a> <a href="../privacy/">Privacy</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

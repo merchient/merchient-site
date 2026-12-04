@@ -54,6 +54,7 @@ LIVE_FILES = {
     'cleanup/index.html', 'samples/year-cleanup/index.html',
     'test-us/index.html', 'your-data/index.html', 'consent/index.html', 'nda/index.html',
     'nda/merchient-confidentiality-agreement-draft.pdf', 'tools/make_nda_pdf.py',
+    'blackout/index.html', 'blackout/blackout.js',
 }
 KEPT = ('insurance/index.html', 'founding/index.html', 'samples/renewal-policy-check/index.html')
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the year-cleanup sample page
@@ -67,7 +68,7 @@ EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; 
     'https://www.irs.gov/irb/2013-03_IRB',
     'https://www.irs.gov/tax-professionals/section-7216-information-center')}
 DRAFT = 'Draft: to be read by a lawyer before use'
-SCRIPTED = {}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
+SCRIPTED = {'blackout/index.html': ('blackout/blackout.js',)}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
 ADDRESS = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.'
 RETIRED = ('Vera', 'rejected ad', 'Half', '$450', '$1,500', '$2,500', '$6,000', 'hello@merchient.com',
            'founding offer', 'insurance agenc', 'renewal', 'retainer', 'month-end close', 'Month-end close')

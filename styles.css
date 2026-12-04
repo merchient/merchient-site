@@ -676,3 +676,13 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 .sig-grid { display: grid; gap: 4px 28px; margin: 18px 0 8px; padding-top: 12px; border-top: 2px solid var(--ink); }
 .sig-grid p { margin: 0 0 8px; overflow-wrap: anywhere; }
 @media (min-width: 640px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
+/* K4 stage 4: the blackout tool (/blackout/). The canvases keep their pixel size and are shown scaled to the column. */
+.bo-tool { margin: 0 0 26px; padding: 14px 16px 4px; background: var(--label); border: 2px solid var(--ink); }
+.bo-tool input[type="file"] { max-width: 100%; font: 400 var(--t-s)/1.4 var(--sans); }
+.bo-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.bo-status { min-height: 1.5em; font-weight: 700; }
+.bo-page { margin: 0 0 18px; }
+.bo-canvas { display: block; width: 100%; height: auto; background: #ffffff; border: 2px solid var(--ink); cursor: crosshair; touch-action: none; }
+.bo-page figcaption { margin-top: 6px; color: var(--muted); font-size: var(--t-s); }
