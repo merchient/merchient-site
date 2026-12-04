@@ -31,7 +31,7 @@ PAGE = os.path.join(ROOT, 'watch', 'index.html')
 SAMPLE_PDF = os.path.join(ROOT, 'samples', 'year-cleanup-sample.pdf')
 BLOCK = re.compile(r'(<!-- walk -->)(.*?)(<!-- /walk -->)', re.S)
 # Ten lines that show the kinds of evidence the job uses: the client's note, a vendor's trade, check images, a transfer
-# paired on both sides, the payroll register, a sales tax payment. None names a person.
+# paired on both sides, the payroll service the note names, a tax authority's name on the line. None names a person.
 LINES = ('L00001', 'L00002', 'L00003', 'L00004', 'L00008', 'L00012', 'L00034', 'L00110', 'L00195', 'L00211')
 MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
 KINDS = {'statement': 'a bank or card statement', 'statement (2 accounts in one file)': 'a bank statement, two accounts in one file',
@@ -130,8 +130,9 @@ def block(d):
     # 3. Ten lines
     L.append('    <h2 id="lines">Step 3 of 6: ten lines, each with its category and why</h2>')
     L.append('    <p>Ten of the %s lines, chosen to show the kinds of evidence the job uses: the client\'s note, a vendor\'s '
-             'trade, check images, a transfer paired on both sides, the payroll register, a sales tax payment. For every '
-             'line, the ledger keeps the reason and the statement line it came from.</p>' % fig('lines2', len(ledger)))
+             'trade, check images, a transfer paired on both sides, the payroll service the note names, and a tax '
+             'authority\'s name on the line. For every line, the ledger keeps the reason and the statement line it came '
+             'from.</p>' % fig('lines2', len(ledger)))
     L.append('    <div class="rb-wrap">')
     L.append('      <table class="rb walk">')
     L.append('        <thead><tr><th scope="col">Date</th><th scope="col">The statement says</th><th scope="col">Amount</th>'
