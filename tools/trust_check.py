@@ -23,7 +23,7 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_SHEET_GLOB = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', '**', '*data*sheet*')
+DATA_SHEET_GLOB = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', '**', '*data*sheet*')  # the sheet, not its sources file
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from trust_trace import TRACE  # noqa: E402  (every sentence, its kind, its sources, its facts)
 
@@ -80,7 +80,8 @@ def norm(s):
 
 def data_sheet():
     found = [f for f in glob.glob(DATA_SHEET_GLOB, recursive=True)
-             if os.path.isfile(f) and os.path.splitext(f)[1].lower() in ('.md', '.txt', '.html') and '/.git/' not in f]
+             if os.path.isfile(f) and os.path.splitext(f)[1].lower() in ('.md', '.txt', '.html') and '/.git/' not in f
+             and 'sources' not in os.path.basename(f)]
     return max(found, key=os.path.getmtime) if found else None
 
 

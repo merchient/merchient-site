@@ -33,16 +33,19 @@ BLOCK = re.compile(r'(<!-- proof -->)(.*?)(<!-- /proof -->)', re.S)
 # (job, row) -> (the row's words, the set in the grade file, [(run folder, pack id prefixes)]). R3: the latest rounds.
 # A practice row of the three-month test takes only the businesses sent statements alone (no books), as the test is
 # sold; the ones left out are named in one sentence. A locked set is shown whole: it is run once.
+# A pack goes to the table its months behind say (its report.json's months_behind): the three-month test takes the
+# 3-month packs, the full catch-up the packs of 6 months or more, whatever the letter of their id (R3's review).
 SOURCES = {
     ('three', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('H', 'T'))]),
     ('three', 'locked'): ('Locked set 1, run once', 'locked', [('k1_locked', ('T',))]),
     ('three', 'locked2'): ('Locked set 2, run once', 'locked', [('r2_locked', ('L',))]),
-    ('full', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('C',))]),
-    ('full', 'locked'): ('Locked, run once', 'locked', [('k1_locked', ('C',))]),
+    ('full', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('C', 'H'))]),
+    ('full', 'locked'): ('Locked set 1, run once', 'locked', [('k1_locked', ('C',))]),
+    ('full', 'locked2'): ('Locked set 2, run once', 'locked', [('r2_locked', ('L',))]),
 }
 NAMES = {('three', 'practice'): 'The three-month practice set', ('three', 'locked'): 'Locked set 1 of the three-month test',
          ('three', 'locked2'): 'Locked set 2 of the three-month test', ('full', 'practice'): 'The full catch-up practice set',
-         ('full', 'locked'): 'The locked full catch-up'}
+         ('full', 'locked'): 'Locked set 1 of the full catch-up', ('full', 'locked2'): 'Locked set 2 of the full catch-up'}
 JOBS = {'three': 'The three-month test', 'full': 'The full catch-up'}
 COLUMNS = (  # (figure, column heading): R3, what a bookkeeper checks first leads (categories, questions), then the ties
     ('businesses', 'Made-up businesses'),
@@ -63,12 +66,25 @@ def grade(run):
     return json.loads(raw), path, raw
 
 
-def book_rows(run, pack_id):
+def report(run, pack_id):
     path = os.path.join(RESULTS, run, pack_id, 'report.json')
-    if not os.path.exists(path):
-        return 0
-    r = json.load(open(path, encoding='utf-8'))
+    return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+
+
+def book_rows(run, pack_id):
+    r = report(run, pack_id)
     return (r.get('before') or {}).get('book_rows', r.get('book_rows')) or 0
+
+
+def months(run, pack_id):
+    m = report(run, pack_id).get('months_behind')
+    if m is None:
+        sys.exit('make_proof: %s/%s/report.json gives no months_behind' % (run, pack_id))
+    return m
+
+
+def fits(job, run, pack_id):
+    return months(run, pack_id) == 3 if job == 'three' else months(run, pack_id) >= 6
 
 
 def all_packs(job, row):
@@ -78,7 +94,7 @@ def all_packs(job, row):
     for run, prefixes in runs:
         g, _p, _r = grade(run)
         for p in g['packs']:
-            if p['id'].startswith(prefixes) and p['set'] == set_:
+            if p['id'].startswith(prefixes) and p['set'] == set_ and fits(job, run, p['id']):
                 kept = not (job == 'three' and set_ == 'practice' and book_rows(run, p['id']))
                 out.append((run, p, kept))
     return out
@@ -93,14 +109,27 @@ def left_out(job, row):
     out = [p for _run, p, kept in all_packs(job, row) if not kept]
     if not out:
         return None
-    missed = [p for p in out if p['am_ok'] < p['am_total']]
-    tail = ''
-    if missed:
-        n = sum(p['am_total'] - p['am_ok'] for p in missed)
-        tail = '; one of them, a %s, left %d account-month%s neither tied nor named' % (
-            KINDS.get(missed[0]['kind'], missed[0]['kind'].replace('_', ' ')), n, '' if n == 1 else 's')
-    return ('The practice row counts only the businesses sent statements alone, as the test is sold: %d practice businesses that '
-            'also came with books are left out (%s)%s.' % (len(out), ', '.join(sorted(p['id'] for p in out)), tail))
+    tail = ''.join('; %s' % am_words(p, 'it') for p in out if p['am_ok'] < p['am_total'])
+    return ('The practice row counts only the three-month businesses sent statements alone, as the test is sold: %d practice '
+            'business%s that also came with books %s left out (%s)%s.' % (
+                len(out), '' if len(out) == 1 else 'es', 'is' if len(out) == 1 else 'are',
+                ', '.join(sorted(p['id'] for p in out)), tail))
+
+
+def am_words(p_or_ps, who):
+    """What a miss of account-months was: months we named where the answer key says they tie, or months neither tied
+    nor named (from the grade file's am_bad list)."""
+    ps = p_or_ps if isinstance(p_or_ps, list) else [p_or_ps]
+    bad = [b for p in ps for b in p.get('am_bad', [])]
+    named = sum(1 for b in bad if b.rstrip().endswith(': named'))
+    other = sum(p['am_total'] - p['am_ok'] for p in ps) - named
+    parts = []
+    if named:
+        parts.append('named %d account-month%s where the answer key says %s' % (
+            named, '' if named == 1 else 's', 'it ties' if named == 1 else 'they tie'))
+    if other:
+        parts.append('left %d account-month%s neither tied nor named' % (other, '' if other == 1 else 's'))
+    return '%s %s' % (who, ' and '.join(parts))
 
 
 def pct(a, b):
@@ -156,7 +185,7 @@ def cause_of_categories(ps, wrong_total):
             return 'sent to the firm as questions where its answer key says %s' % right
         return 'filed as %s where its answer key says %s' % (ours, right)
     parts = ['%d %s %s %s of one made-up %s, %s' % (
-        n, 'was' if n == 1 else 'were', payee, 'line' if n == 1 else 'lines', KINDS.get(kind, kind.replace('_', ' ') + ' business'), how(ours, right))
+        n, 'was a' if n == 1 else 'were', payee, 'line' if n == 1 else 'lines', KINDS.get(kind, kind.replace('_', ' ') + ' business'), how(ours, right))
         for (kind, payee, ours, right), n in groups.most_common(2)]
     return 'of its %d %s in the wrong category, %s' % (wrong_total, 'line' if wrong_total == 1 else 'lines',
                                                        ', and '.join(parts))
@@ -206,8 +235,7 @@ def notes(job, row):
         out.append('%s missed our bar for planted problems (%d of %d found, %s against %g%%): %s.' % (
             name, s('found'), s('planted'), pct(s('found'), s('planted')), planted_bar, cause_of_planted(ps)))
     if s('am_ok') < s('am_total'):
-        n = s('am_total') - s('am_ok')
-        out.append('%s left %d account-month%s neither tied nor named.' % (name, n, '' if n == 1 else 's'))
+        out.append('%s.' % am_words([p for p in ps if p['am_ok'] < p['am_total']], name))
     if s('guessed'):
         out.append('%s guessed %d answers that should have been questions.' % (name, s('guessed')))
     false_bar = threshold('false fixes')
@@ -234,7 +262,7 @@ def stop_reason(p):
 
 
 MISSED = {'personal_spending': 'personal spending', 'personal_as_expense': 'a personal purchase booked as business expense',
-          'vendor_1099': 'a 1099 vendor', 'vendor_refund': 'a vendor refund booked as income', 'chargeback': 'a chargeback',
+          'vendor_1099': 'a 1099 vendor', 'vendor_refund': 'a vendor refund in the wrong category', 'chargeback': 'a chargeback',
           'check_no_payee': 'a check with no payee'}
 
 
@@ -249,7 +277,11 @@ def block(built):
     L.append('    <div class="made-up">')
     L.append('      <p><strong>Every figure here comes from made-up businesses, built by our own generator.</strong> They are '
              'our practice papers, each with an answer key we wrote. A locked set is run once: its keys stay sealed until '
-             'the run is graded, and the job is not changed after it. Not measured yet: a real firm\'s papers.</p>')
+             'the run is graded, and nothing in that run is changed or rerun afterwards. Not measured yet: a real firm\'s '
+             'papers.</p>')
+    L.append('      <p>Locked set 1 ran on the job as it stood on the morning of 4 December 2026. The practice rows and locked '
+             'set 2 ran on the job as the practice lane changed it later that day, and the job has changed again since, '
+             'that evening: these figures do not measure those changes yet.</p>')
     L.append('    </div>')
     L.append('    <h2>What we measure</h2>')
     L.append('    <ul>')
@@ -279,9 +311,10 @@ def block(built):
         for row in rows:
             for sentence in ([left_out(job, row)] if left_out(job, row) else []) + notes(job, row):
                 L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
-    L.append('    <p>One correction was made to the answer keys after a practice run: a dental or medical lab may be cost of '
-             'goods sold, and waste collection may be utilities. The practice figures above use the corrected keys; the '
-             'locked keys were corrected before the locked sets were run.</p>')
+    L.append('    <p>The answer keys were corrected after practice runs, each time before any locked run, and only ever gained '
+             'a fair alternative or a named month; no answer was removed. A lab that serves patients may be cost of goods '
+             'sold, waste collection may be utilities, a salon\'s card sales may go to either of two revenue accounts, and '
+             'a month with no printed balance is named. 1099 vendors count only over the 2026 line.</p>')
     L.append('    <h2>What has not been measured yet</h2>')
     L.append('    <p>A real firm\'s papers. Every figure on this page comes from businesses our generator made up, with '
              'answer keys we wrote. Real statements may hold layouts, scans and mistakes these do not.</p>')
