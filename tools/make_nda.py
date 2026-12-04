@@ -112,17 +112,17 @@ class Words(HTMLParser):
             self.buf.append(data)
 
 
-def article_words(path=PAGE):
+def article_words(path=None):
     p = Words()
-    p.feed(open(path, encoding='utf-8').read())
+    p.feed(open(path or PAGE, encoding='utf-8').read())
     return ''.join(p.buf).split()
 
 
-def pdf_words(path=PDF):
+def pdf_words(path=None):
     """(the words the PDF draws, its page count), via the site's own reader."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import samples_check
-    pages = samples_check.pdf_pages(path)
+    pages = samples_check.pdf_pages(path or PDF)
     return ' '.join(t for p in pages for t in p).split(), len(pages)
 
 
