@@ -30,20 +30,27 @@ RESULTS = os.path.join(PRACTICE, 'delivery', 'results')
 PAGE = os.path.join(ROOT, 'proof', 'index.html')
 BLOCK = re.compile(r'(<!-- proof -->)(.*?)(<!-- /proof -->)', re.S)
 # (job, set) -> [(run folder, pack id prefix)]: the latest graded runs on 4 Dec 2026
+# (job, row) -> (the row's words, the set in the grade file, [(run folder, pack id prefixes)]). R3: the latest rounds.
+# A practice row of the three-month test takes only the businesses sent statements alone (no books), as the test is
+# sold; the ones left out are named in one sentence. A locked set is shown whole: it is run once.
 SOURCES = {
-    ('three', 'practice'): [('k1_three_month', 'T')],  # T02, T03: statements alone, as the test is sold (T01 had books)
-    ('three', 'locked'): [('k1_locked', 'T')],
-    ('full', 'practice'): [('k1_practice_r2', 'C')],
-    ('full', 'locked'): [('k1_locked', 'C')],
+    ('three', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('H', 'T'))]),
+    ('three', 'locked'): ('Locked set 1, run once', 'locked', [('k1_locked', ('T',))]),
+    ('three', 'locked2'): ('Locked set 2, run once', 'locked', [('r2_locked', ('L',))]),
+    ('full', 'practice'): ('Practice', 'practice', [('r2_practice_r3', ('C',))]),
+    ('full', 'locked'): ('Locked, run once', 'locked', [('k1_locked', ('C',))]),
 }
+NAMES = {('three', 'practice'): 'The three-month practice set', ('three', 'locked'): 'Locked set 1 of the three-month test',
+         ('three', 'locked2'): 'Locked set 2 of the three-month test', ('full', 'practice'): 'The full catch-up practice set',
+         ('full', 'locked'): 'The locked full catch-up'}
 JOBS = {'three': 'The three-month test', 'full': 'The full catch-up'}
-COLUMNS = (  # (figure, column heading)
+COLUMNS = (  # (figure, column heading): R3, what a bookkeeper checks first leads (categories, questions), then the ties
     ('businesses', 'Made-up businesses'),
-    ('am', 'Account-months tied, or the difference named'),
     ('cat', 'Lines in the right category'),
     ('dollars', 'Dollars in the right category'),
-    ('found', 'Planted problems found'),
     ('asked', 'Questions asked instead of guesses'),
+    ('am', 'Account-months tied, or the difference named'),
+    ('found', 'Planted problems found'),
     ('false', 'Right lines changed wrongly'),
     ('minutes', 'Minutes from papers to a checked result'),
 )
@@ -56,12 +63,44 @@ def grade(run):
     return json.loads(raw), path, raw
 
 
-def packs(job, set_):
+def book_rows(run, pack_id):
+    path = os.path.join(RESULTS, run, pack_id, 'report.json')
+    if not os.path.exists(path):
+        return 0
+    r = json.load(open(path, encoding='utf-8'))
+    return (r.get('before') or {}).get('book_rows', r.get('book_rows')) or 0
+
+
+def all_packs(job, row):
+    """[(run, pack, kept)]: kept is False for a practice pack of the three-month test that came with books."""
+    _words, set_, runs = SOURCES[(job, row)]
     out = []
-    for run, prefix in SOURCES[(job, set_)]:
+    for run, prefixes in runs:
         g, _p, _r = grade(run)
-        out += [p for p in g['packs'] if p['id'].startswith(prefix) and p['set'] == set_]
+        for p in g['packs']:
+            if p['id'].startswith(prefixes) and p['set'] == set_:
+                kept = not (job == 'three' and set_ == 'practice' and book_rows(run, p['id']))
+                out.append((run, p, kept))
     return out
+
+
+def packs(job, row):
+    return [p for _run, p, kept in all_packs(job, row) if kept]
+
+
+def left_out(job, row):
+    """One sentence on the practice packs left out of a three-month row because they came with books, if any."""
+    out = [p for _run, p, kept in all_packs(job, row) if not kept]
+    if not out:
+        return None
+    missed = [p for p in out if p['am_ok'] < p['am_total']]
+    tail = ''
+    if missed:
+        n = sum(p['am_total'] - p['am_ok'] for p in missed)
+        tail = '; one of them, a %s, left %d account-month%s neither tied nor named' % (
+            KINDS.get(missed[0]['kind'], missed[0]['kind'].replace('_', ' ')), n, '' if n == 1 else 's')
+    return ('This row counts only the businesses sent statements alone, as the test is sold: %d practice businesses that '
+            'also came with books are left out (%s)%s.' % (len(out), ', '.join(sorted(p['id'] for p in out)), tail))
 
 
 def pct(a, b):
@@ -103,14 +142,21 @@ def cause_of_categories(ps, wrong_total):
     groups = Counter()
     for p in ps:
         for w in p['cat_wrong']:
-            m = re.search(r"\d{4}-\d\d-\d\d (.+?): ours (.+?), right (.+)$", w)
+            m = re.search(r"(?:^|\s)\d{4}-\d\d-\d\d (.+?): ours (.+?), right (.+)$", w)  # not a date in a file name
             if m:
                 words_ = m.group(1).split()
-                while words_ and re.fullmatch(r'INV|#?\d+', words_[-1]):
-                    words_.pop()  # one payee, whatever invoice or payout number follows it
+                cut = next((i for i, w in enumerate(words_) if i and re.search(r'\d', w)), len(words_))
+                words_ = words_[:cut]  # one payee, whatever invoice, payout or account number follows it
+                while words_ and re.fullmatch(r'INV|CCD|PPD|#', words_[-1]):
+                    words_.pop()
                 groups[(p['kind'], ' '.join(words_), m.group(2), m.group(3).replace('/', ' or '))] += 1
-    parts = ['%d %s %s lines of one made-up %s, filed as %s where its answer key says %s' % (
-        n, 'was' if n == 1 else 'were', payee, KINDS.get(kind, kind.replace('_', ' ') + ' business'), ours, right)
+
+    def how(ours, right):
+        if ours == 'Ask the firm':
+            return 'sent to the firm as questions where its answer key says %s' % right
+        return 'filed as %s where its answer key says %s' % (ours, right)
+    parts = ['%d %s %s %s of one made-up %s, %s' % (
+        n, 'was' if n == 1 else 'were', payee, 'line' if n == 1 else 'lines', KINDS.get(kind, kind.replace('_', ' ') + ' business'), how(ours, right))
         for (kind, payee, ours, right), n in groups.most_common(2)]
     return 'of its %d %s in the wrong category, %s' % (wrong_total, 'line' if wrong_total == 1 else 'lines',
                                                        ', and '.join(parts))
@@ -118,35 +164,50 @@ def cause_of_categories(ps, wrong_total):
 
 def cause_of_planted(ps):
     """What was missed, from the grade file's list of missed planted problems."""
-    parts = []
+    by_kind = {}  # each kind of miss, in the order first met: [(lines, the business)]
     for p in ps:
         for m in p['missed']:
             kind_ = m.split()[0]
-            lines = len(re.findall(r'(?:stmt|book):', m))
-            parts.append('%s on %d %s of one made-up %s' % (
-                MISSED.get(kind_, kind_.replace('_', ' ')), lines, 'line' if lines == 1 else 'lines',
-                KINDS.get(p['kind'], p['kind'].replace('_', ' ') + ' business')))
+            by_kind.setdefault(kind_, []).append((len(re.findall(r'(?:stmt|book):', m)),
+                                                  KINDS.get(p['kind'], p['kind'].replace('_', ' ') + ' business')))
+    parts = []
+    for kind_, hits in by_kind.items():
+        what, lines = MISSED.get(kind_, kind_.replace('_', ' ')), sum(n for n, _b in hits)
+        where = [b for _n, b in hits]
+        on = ' on %d %s' % (lines, 'line' if lines == 1 else 'lines') if lines else ''
+        if len(where) == 1:
+            parts.append('%s%s of one made-up %s' % (what, on, where[0]))
+        else:
+            parts.append('%s%s across %d made-up businesses (%s)' % (what, on, len(where), ', '.join(where)))
     return 'it missed ' + '; '.join(parts)
 
 
-def notes(job, set_):
+def notes(job, row):
     """One sentence for each bar this row misses, with its cause, and one for each job that stopped."""
-    ps = packs(job, set_)
+    ps = packs(job, row)
     s = lambda k: sum(p[k] for p in ps)  # noqa: E731
-    name = '%s %s' % ('The locked' if set_ == 'locked' else 'The practice', JOBS[job][4:].lower())
+    name = NAMES[(job, row)]
     out = []
     by_count, by_dollars = threshold('by count'), threshold('by dollars')
     count_pct, dollar_pct = 100.0 * s('cat_right') / s('cat_total'), 100.0 * s('cat_right_dollars') / s('cat_total_dollars')
-    if count_pct < by_count or dollar_pct < by_dollars:
+    lines_, dollars_ = pct(s('cat_right'), s('cat_total')), pct(s('cat_right_dollars'), s('cat_total_dollars'))
+    cause = cause_of_categories(ps, s('cat_total') - s('cat_right')) if count_pct < by_count or dollar_pct < by_dollars else ''
+    if count_pct < by_count and dollar_pct < by_dollars:
         out.append('%s missed our category bar (%s of lines against %g%%, %s of dollars against %g%%): %s.' % (
-            name, pct(s('cat_right'), s('cat_total')), by_count, pct(s('cat_right_dollars'), s('cat_total_dollars')),
-            by_dollars, cause_of_categories(ps, s('cat_total') - s('cat_right'))))
+            name, lines_, by_count, dollars_, by_dollars, cause))
+    elif dollar_pct < by_dollars:
+        out.append('%s missed our category bar by dollars (%s of dollars against %g%%; by lines it met the bar, %s against '
+                   '%g%%): %s.' % (name, dollars_, by_dollars, lines_, by_count, cause))
+    elif count_pct < by_count:
+        out.append('%s missed our category bar by lines (%s of lines against %g%%; by dollars it met the bar, %s against '
+                   '%g%%): %s.' % (name, lines_, by_count, dollars_, by_dollars, cause))
     planted_bar = threshold('planted')
     if planted_bar is not None and 100.0 * s('found') / s('planted') < planted_bar:
         out.append('%s missed our bar for planted problems (%d of %d found, %s against %g%%): %s.' % (
             name, s('found'), s('planted'), pct(s('found'), s('planted')), planted_bar, cause_of_planted(ps)))
     if s('am_ok') < s('am_total'):
-        out.append('%s left %d account-months neither tied nor named.' % (name, s('am_total') - s('am_ok')))
+        n = s('am_total') - s('am_ok')
+        out.append('%s left %d account-month%s neither tied nor named.' % (name, n, '' if n == 1 else 's'))
     if s('guessed'):
         out.append('%s guessed %d answers that should have been questions.' % (name, s('guessed')))
     false_bar = threshold('false fixes')
@@ -162,23 +223,25 @@ def notes(job, set_):
 
 
 def stop_reason(p):
-    for run, _prefix in SOURCES[('full' if p['id'].startswith('C') else 'three', p['set'])]:
+    for run in sorted({run for _w, set_, runs in SOURCES.values() for run, _px in runs if set_ == p['set']}):
         path = os.path.join(RESULTS, run, p['id'], 'run_result.json')
         if os.path.exists(path):
             r = json.load(open(path, encoding='utf-8')).get('stopped_reason') or ''
             if 'reaches outside the folder' in r:
                 return ': its checker reached outside its own folder, which voids the run'
-            return ': %s' % r if r else ''
+            return ': %s' % r.split(':')[0].strip() if r else ''  # the reason's first clause; the detail is in the file
     return ''
 
 
 MISSED = {'personal_spending': 'personal spending', 'personal_as_expense': 'a personal purchase booked as business expense',
-          'vendor_1099': 'a 1099 vendor'}
+          'vendor_1099': 'a 1099 vendor', 'vendor_refund': 'a vendor refund booked as income', 'chargeback': 'a chargeback',
+          'check_no_payee': 'a check with no payee'}
 
 
 KINDS = {'medical': 'medical practice', 'dental': 'dental practice', 'property_manager': 'property manager',
          'agency': 'marketing agency', 'retail': 'shop', 'landscaper': 'landscaper', 'restaurant': 'restaurant',
-         'salon': 'salon'}
+         'salon': 'salon', 'auto_repair': 'auto repair shop', 'vet_clinic': 'veterinary clinic', 'contractor': 'contractor',
+         'online_shop': 'online shop', 'law': 'law office', 'trucker': 'trucking business'}
 
 
 def block(built):
@@ -190,10 +253,10 @@ def block(built):
     L.append('    </div>')
     L.append('    <h2>What we measure</h2>')
     L.append('    <ul>')
-    L.append('      <li><strong>Every account, every month:</strong> it ties to the bank statement to the cent, or the difference is named with its cause.</li>')
     L.append('      <li><strong>Categories:</strong> each line in the right category, counted by lines and by dollars.</li>')
-    L.append('      <li><strong>Planted problems:</strong> the mistakes the generator hid in the papers, such as duplicates, transfers booked as income or payroll booked net, found or missed.</li>')
     L.append('      <li><strong>Questions instead of guesses:</strong> lines nobody could settle from the papers, asked or guessed.</li>')
+    L.append('      <li><strong>Every account, every month:</strong> it ties to the bank statement to the cent, or the difference is named with its cause.</li>')
+    L.append('      <li><strong>Planted problems:</strong> the mistakes the generator hid in the papers, such as duplicates, transfers booked as income or payroll booked net, found or missed.</li>')
     L.append('      <li><strong>Also:</strong> right lines we changed wrongly, and minutes from the papers to a checked result.</li>')
     L.append('    </ul>')
     L.append('    <p>Our bar, as the grader states it: %s.</p>' % '; '.join(escape(b) for b in bars()))
@@ -204,26 +267,26 @@ def block(built):
         L.append('        <thead><tr><th scope="col">Set</th>%s</tr></thead>' % ''.join(
             '<th scope="col">%s</th>' % h for _k, h in COLUMNS))
         L.append('        <tbody>')
-        for set_ in ('practice', 'locked'):
-            f = figures(job, set_)
-            label = 'Practice' if set_ == 'practice' else 'Locked, run once'
-            cells = ''.join('<td data-label="%s" data-figure="%s.%s.%s">%s</td>' % (h, job, set_, k, escape(f[k]))
+        rows = [r for j, r in SOURCES if j == job]
+        for row in rows:
+            f = figures(job, row)
+            cells = ''.join('<td data-label="%s" data-figure="%s.%s.%s">%s</td>' % (h, job, row, k, escape(f[k]))
                             for k, h in COLUMNS)
-            L.append('          <tr><td data-label="Set">%s</td>%s</tr>' % (label, cells))
+            L.append('          <tr><td data-label="Set">%s</td>%s</tr>' % (SOURCES[(job, row)][0], cells))
         L.append('        </tbody>')
         L.append('      </table>')
         L.append('    </div>')
-        for set_ in ('practice', 'locked'):
-            for sentence in notes(job, set_):
+        for row in rows:
+            for sentence in ([left_out(job, row)] if left_out(job, row) else []) + notes(job, row):
                 L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
     L.append('    <p>One correction was made to the answer keys after a practice run: a dental or medical lab may be cost of '
              'goods sold, and waste collection may be utilities. The practice figures above use the corrected keys; the '
-             'locked keys were corrected before the locked set was run.</p>')
+             'locked keys were corrected before the locked sets were run.</p>')
     L.append('    <h2>What has not been measured yet</h2>')
     L.append('    <p>A real firm\'s papers. Every figure on this page comes from businesses our generator made up, with '
              'answer keys we wrote. Real statements may hold layouts, scans and mistakes these do not.</p>')
     L.append('    <h2>Where these figures come from</h2>')
-    files = sorted({run for v in SOURCES.values() for run, _p in v})
+    files = sorted({run for _w, _s, sets in SOURCES.values() for run, _p in sets})
     items = []
     for run in files:
         _g, path, raw = grade(run)
@@ -294,7 +357,7 @@ def main(argv):
     with open(PAGE, 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
     print('make_proof: wrote the figures of proof/index.html (built %s) from %d grade files' % (
-        built, len({run for v in SOURCES.values() for run, _p in v})))
+        built, len({run for _w, _s, sets in SOURCES.values() for run, _p in sets})))
     return 0
 
 
