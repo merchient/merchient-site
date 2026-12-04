@@ -16,7 +16,8 @@ Exits 0 only when every check holds; prints one line per check. For each sample:
   4. Outside the article, the page says the account is made up and that it is not advice, links to its PDF and to the
      samples index, and has no figure of its own (so no number on the page comes from anywhere but the PDF).
   5. The page is noindex, and has no script, form, iframe or outside address.
-And for samples/index.html: it links both web pages and both PDFs, says the accounts are made up, and is noindex.
+And for samples/index.html: it links the pages and PDFs in INDEX_LINKS and none in INDEX_NOT (paste K4 took the renewal
+sample out of the navigation), says the accounts are made up, and is noindex.
 
   python3 -I tools/samples_check.py           the checks
   python3 -I tools/samples_check.py --dump    print each PDF's words, the order the web page must follow
@@ -33,6 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLES = (('samples/renewal-policy-check.pdf', 'samples/renewal-policy-check/index.html', 'Not insurance advice.'),
            ('samples/month-end-close.pdf', 'samples/month-end-close/index.html', 'It is not advice.'))
 INDEX = 'samples/index.html'
+INDEX_LINKS = ('month-end-close/', 'month-end-close.pdf')  # paste K4: the accounting sample only
+INDEX_NOT = ('renewal-policy-check',)
 FIGURE = re.compile(r'[-+]?\$?\d[\d,]*(?:\.\d+)?%?')
 STREAM = re.compile(rb'/Filter \[ /ASCII85Decode /FlateDecode \] /Length (\d+)\s*>>\s*stream\r?\n')
 STRING = re.compile(rb'\(((?:\\.|[^\\)])*)\)\s*Tj')
@@ -234,9 +237,12 @@ def main(argv):
     raw, page = read_page(INDEX)
     text = ' '.join(''.join(page.outside).split())
     problems = []
-    for want in ('renewal-policy-check/', 'renewal-policy-check.pdf', 'month-end-close/', 'month-end-close.pdf'):
+    for want in INDEX_LINKS:
         if want not in page.links:
             problems.append('no link to ' + want)
+    for gone in INDEX_NOT:  # paste K4: the renewal sample is out of the navigation
+        if any(gone in link for link in page.links):
+            problems.append('links ' + gone)
     if 'made-up' not in text and 'made up' not in text:
         problems.append('does not say the accounts are made up')
     if meta_robots(page) != ['noindex']:
@@ -244,7 +250,8 @@ def main(argv):
     for t in ('script', 'form', 'iframe'):
         if t in page.tags:
             problems.append('<%s> found' % t)
-    check('%s: links both web pages and both PDFs, says made up, noindex, no script, form or iframe' % INDEX, problems)
+    check('%s: links %s and not %s; says made up, noindex, no script, form or iframe'
+          % (INDEX, ', '.join(INDEX_LINKS), ', '.join(INDEX_NOT)), problems)
 
     bad = 0
     for name, problems in results:

@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""The check for the live site after paste S3 (30 Nov 2026). Run: python3 -I tools/live_check.py
+"""The check for the live site (paste K4, 4 Dec 2026). Run: python3 -I tools/live_check.py
 
-Paste S3 retired every page of the old products; the site is the home page, /insurance/, /accounting/, /privacy/, the
-404 page and /samples/, and three redirect pages at old addresses. Paste site-d1203 added the samples' index and their
-web pages (tools/samples_check.py checks those against the PDFs). Exits 0 only when all seven checks hold; prints one
-line per check.
+Paste K4 made the site one message: year-end cleanup for accounting firms. The pages that carry the footer are listed
+in build.py (FOOTED), with the footer's links (NAV) and the sitemap (SITEMAP). /insurance/, /founding/ and the
+renewal sample keep their files but are out of the navigation (KEPT). Old addresses are redirect pages (REDIRECTS).
+Exits 0 only when every check holds; prints one line per check.
   1. The published files (git ls-files: what a push to main publishes) are exactly LIVE_FILES, no more and no fewer.
-  2. Every live page's footer is the one line with the address and, since paste site-d1203, five links: How it works,
-     Your data, The founding offer, Samples, Privacy (there is no Terms page).
-  3. No live page contains "Vera", "rejected ad", "Half", "$450", "$2,500", "$6,000" or "hello@merchient.com".
-  4. Every href and src on a live page resolves to a published file (or is mailto:akhil@merchient.com); the 404 page's
-     start at the site root, because GitHub Pages shows it at any depth. No script, form or iframe on any live page.
-  5. The 404 page says "There is no page at this address." and links to the home page, /insurance/, /accounting/ and
-     akhil@merchient.com, and is noindex.
-  6. The privacy page says what the paste lists, and nothing else.
-  7. privacy.html, terms.html and data-deletion.html (old addresses outside dashboards may hold) are redirect pages only:
-     noindex, a meta refresh to /privacy/, one plain link to /privacy/ and no other text; no retired word.
+  2. Every footed page's footer is the one line with the address and build.py's links, in order, each reaching its page.
+  3. No footed page or redirect page contains a retired word (the old offers) or a register word (an exclamation mark,
+     cheap, discount, guarantee, certified, trusted by).
+  4. Every href and src on a footed or kept page reaches a published file (or is mailto:akhil@merchient.com); the 404
+     page's start at the site root, because GitHub Pages shows it at any depth. No form or iframe anywhere; a script
+     only on the pages in SCRIPTED, and only from a published file of the site.
+  5. Out of the navigation: no footed page links to a kept page, and the sitemap lists no kept, redirect or sample page.
+  6. The 404 page says "There is no page at this address.", links to the home page, /cleanup/ and akhil@merchient.com,
+     and is noindex.
+  7. The privacy page says what it should, and nothing else.
+  8. Each redirect page is noindex, a meta refresh to its target, one plain link to it, and no other text.
+  9. /cleanup/'s table is the one-month example's reconciliation table: its cells, in order, are a run of words in
+     samples/month-end-close.pdf (read by tools/samples_check.py's reader), so every figure in it comes from the PDF.
 """
 import os
 import posixpath
@@ -26,42 +29,45 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools')]
+import build  # noqa: E402  (the lists of pages, the footer links)
+import samples_check  # noqa: E402  (the PDF reader)
+
 SITE = 'https://merchient.com'
 LIVE_FILES = {
     '.gitignore', '.nojekyll', 'CNAME', 'README.md', 'build.py', 'robots.txt', 'sitemap.xml', 'styles.css',
     'favicon.ico', 'favicon.svg', 'apple-touch-icon.png',
-    'index.html', '404.html', 'insurance/index.html', 'accounting/index.html', 'privacy/index.html',
     'fonts/Archivo-OFL.txt', 'fonts/Archivo-Narrow-OFL.txt',
     'fonts/archivo-latin-wght-normal.woff2', 'fonts/archivo-narrow-latin-700-normal.woff2',
-    'samples/renewal-policy-check.pdf', 'samples/renewal-policy-check-page-1.png',
+    'tools/home_check.py', 'tools/live_check.py', 'tools/samples_check.py',
+    'index.html', '404.html', 'privacy/index.html', 'privacy.html', 'terms.html', 'data-deletion.html',
+    'samples/index.html', 'samples/renewal-policy-check.pdf', 'samples/renewal-policy-check-page-1.png',
     'samples/month-end-close.pdf', 'samples/month-end-close-page-1.png',
-    'tools/home_check.py', 'tools/live_check.py', 'tools/nofree.py', 'tools/noforbidden.py',
-    'privacy.html', 'terms.html', 'data-deletion.html',
-    # paste site-d1203: the samples as web pages, their index, and their check
-    'samples/index.html', 'samples/renewal-policy-check/index.html', 'samples/month-end-close/index.html',
-    'tools/samples_check.py',
-    'how-it-works/index.html', 'your-data/index.html', 'founding/index.html',
+    'samples/renewal-policy-check/index.html', 'samples/month-end-close/index.html',
+    'insurance/index.html', 'accounting/index.html', 'how-it-works/index.html', 'your-data/index.html',
+    'founding/index.html',
+    # paste K4
+    'cleanup/index.html',
 }
-REDIRECTS = ('privacy.html', 'terms.html', 'data-deletion.html')  # each sends the visitor on to /privacy/
-PAGES = {  # each live page and the address it is served at
-    'index.html': '/', 'insurance/index.html': '/insurance/', 'accounting/index.html': '/accounting/',
-    'privacy/index.html': '/privacy/', '404.html': None,
-    'samples/index.html': '/samples/', 'samples/renewal-policy-check/index.html': '/samples/renewal-policy-check/',
-    'samples/month-end-close/index.html': '/samples/month-end-close/',
-    'how-it-works/index.html': '/how-it-works/', 'your-data/index.html': '/your-data/', 'founding/index.html': '/founding/',
-}
-FOOTER = ('Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA. '
-          'How it works Your data The founding offer Samples Privacy')  # site-d1203: five links
-FOOTER_TARGETS = ['how-it-works/index.html', 'your-data/index.html', 'founding/index.html', 'samples/index.html',
-                  'privacy/index.html']
-BANNED = ('Vera', 'rejected ad', 'Half', '$450', '$2,500', '$6,000', 'hello@merchient.com')
+KEPT = ('insurance/index.html', 'founding/index.html', 'samples/renewal-policy-check/index.html')
+OTHER = ('samples/month-end-close/index.html',)  # live, linked from the samples index; tools/samples_check.py checks it
+REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/privacy/', 'data-deletion.html': '/privacy/',
+             'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/'}
+REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Year-end cleanup'}
+SCRIPTED = {}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
+ADDRESS = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.'
+RETIRED = ('Vera', 'rejected ad', 'Half', '$450', '$1,500', '$2,500', '$6,000', 'hello@merchient.com',
+           'founding offer', 'insurance agenc', 'renewal', 'retainer', 'month-end close', 'Month-end close')
+REGISTER = ((re.compile(r'!'), 'an exclamation mark'), (re.compile(r'\bcheap', re.I), '"cheap"'),
+            (re.compile(r'\bdiscount', re.I), '"discount"'), (re.compile(r'\bguarantee', re.I), '"guarantee"'),
+            (re.compile(r'\bcertified\b', re.I), '"certified"'), (re.compile(r'\btrusted by\b', re.I), '"trusted by"'))
 NOT_FOUND = ['Page not found', 'There is no page at this address.', 'The home page',
-             'For insurance agencies: renewal policy checks', 'For accounting firms: month-end close',
-             'Or write to akhil@merchient.com.']
-NOT_FOUND_LINKS = ['/', '/insurance/', '/accounting/', 'mailto:akhil@merchient.com']
+             'Year-end cleanup for accounting firms', 'Or write to akhil@merchient.com.']
+NOT_FOUND_LINKS = ['/', '/cleanup/', 'mailto:akhil@merchient.com']
 PRIVACY = ['Privacy', 'This site sets no cookies. It has no forms and no trackers.',
            'If you email us, we use your address to answer you.',
-           'Documents sent to us for a job are used for that job only, are not shared, and are deleted when you ask.',
+           "Documents sent to us for a job are read by our software, which runs on Anthropic's Claude AI service, and "
+           'by Akhil. They are used only for that job, never sold, and deleted when you ask.',
            'Contact: akhil@merchient.com']
 
 
@@ -69,13 +75,21 @@ def collapse(s):
     return ' '.join(s.split())
 
 
+def served(rel):
+    """The address a page is served at; None for the 404 page (shown at any address)."""
+    if rel == '404.html':
+        return None
+    return '/' + rel[:-len('index.html')] if rel.endswith('index.html') else '/' + rel
+
+
 class Page(HTMLParser):
-    """Links (tag, attribute, value), metas, and the text of main and footer, joined as written."""
+    """Links (tag, attribute, value), metas, scripts, the text of main and footer and body, and table cells in main."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links, self.metas, self.main, self.footer, self.footer_links = [], [], [], [], []
-        self.part, self.skip = None, 0
+        self.links, self.metas, self.scripts = [], [], []
+        self.main, self.footer, self.footer_links, self.body, self.cells = [], [], [], [], []
+        self.part, self.skip, self.in_body, self.cell = None, 0, False, None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -86,50 +100,39 @@ class Page(HTMLParser):
                     self.footer_links.append(a[k])
         if tag == 'meta':
             self.metas.append(a)
+        if tag == 'script':
+            self.scripts.append(a)
+        if tag == 'body':
+            self.in_body = True
         if tag in ('main', 'footer'):
             self.part = tag
+        if tag in ('td', 'th') and self.part == 'main':
+            self.cell = []
         if tag in ('script', 'style', 'title'):
             self.skip += 1
 
     def handle_endtag(self, tag):
         if tag in ('main', 'footer'):
             self.part = None
+        if tag == 'body':
+            self.in_body = False
+        if tag in ('td', 'th') and self.cell is not None:
+            self.cells.append(collapse(''.join(self.cell)))
+            self.cell = None
         if tag in ('script', 'style', 'title') and self.skip:
             self.skip -= 1
 
     def handle_data(self, data):
         if self.skip:
             return
+        if self.in_body:
+            self.body.append(data)
+        if self.cell is not None:
+            self.cell.append(data)
         if self.part == 'main':
             self.main.append(data)
         elif self.part == 'footer':
             self.footer.append(data)
-
-
-class Body(HTMLParser):
-    """For the redirect pages: links, metas, and all text inside body."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.links, self.metas, self.text, self.inside = [], [], [], False
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        for k in ('href', 'src'):
-            if k in a:
-                self.links.append((tag, k, a[k]))
-        if tag == 'meta':
-            self.metas.append(a)
-        if tag == 'body':
-            self.inside = True
-
-    def handle_endtag(self, tag):
-        if tag == 'body':
-            self.inside = False
-
-    def handle_data(self, data):
-        if self.inside:
-            self.text.append(data)
 
 
 def read(rel):
@@ -165,55 +168,88 @@ def main():
         problems.append('git ls-files read nothing')
     check('files: git ls-files is exactly the %d live files' % len(LIVE_FILES), problems)
 
-    pages = {rel: read(rel) for rel in PAGES}
+    footed = {rel: read(rel) for rel in build.FOOTED}
+    kept = {rel: read(rel) for rel in KEPT + OTHER}
 
     # 2. the footer
+    want_text = collapse(ADDRESS + ' ' + ' '.join(label for _t, label in build.NAV))
+    want_links = [t + 'index.html' for t, _l in build.NAV]
     problems = []
-    for rel, (raw, page) in pages.items():
+    for rel, (raw, page) in footed.items():
         text = collapse(''.join(page.footer))
-        if text != FOOTER:
+        if text != want_text:
             problems.append('%s: footer reads %r' % (rel, text))
-        links = [target(PAGES[rel] or '/', v) for v in page.footer_links]
-        if links != FOOTER_TARGETS:
+        links = [target(served(rel) or '/', v) for v in page.footer_links]
+        if links != want_links:
             problems.append('%s: footer links %r' % (rel, page.footer_links))
-    check('footer: every live page has the one line with the address, and the links How it works, Your data, '
-          'The founding offer, Samples, Privacy', problems)
+    check('footer: all %d footed pages have the address line and the links %s'
+          % (len(footed), ', '.join(label for _t, label in build.NAV)), problems)
 
-    # 3. the retired words. site-d1203: the renewal sample's wind deductible is $2,500 (as in its PDF and the email);
-    # that page's text is pinned to the PDF by tools/samples_check.py, so "$2,500" is not the old setup price there.
+    # 3. retired words and the register
     problems = []
-    for rel, (raw, page) in pages.items():
-        for word in BANNED:
-            if word == '$2,500' and rel == 'samples/renewal-policy-check/index.html':
-                continue
+    redirect_raw = {}
+    for rel in REDIRECTS:
+        with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
+            redirect_raw[rel] = f.read()
+    for rel, raw in [(rel, raw) for rel, (raw, _p) in footed.items()] + list(redirect_raw.items()):
+        for word in RETIRED:
             if word in raw:
                 problems.append('%s contains %r' % (rel, word))
-    check('words: no live page contains ' + ', '.join('"%s"' % w for w in BANNED), problems)
+    for rel, (raw, page) in footed.items():
+        text = collapse(' '.join(page.body))
+        for rx, label in REGISTER:
+            for m in rx.finditer(text):
+                problems.append('%s: %s: ...%s...' % (rel, label, text[max(0, m.start() - 40):m.end() + 20]))
+    check('words: no footed or redirect page has a retired word (%d) or a register word (%d)'
+          % (len(RETIRED), len(REGISTER)), problems)
 
-    # 4. every link reaches a published file
+    # 4. every link reaches a published file; scripts only where listed
     problems, n = [], 0
-    for rel, (raw, page) in pages.items():
+    for rel, (raw, page) in list(footed.items()) + list(kept.items()):
         for tag, k, v in page.links:
             n += 1
             if v.startswith('mailto:'):
                 if v.split('?')[0] != 'mailto:akhil@merchient.com':
                     problems.append('%s: <%s %s="%s"> (another address)' % (rel, tag, k, v))
                 continue
-            if PAGES[rel] is None and not v.startswith('/'):
+            if served(rel) is None and not v.startswith('/'):
                 problems.append('%s: <%s %s="%s"> (the 404 page needs links from the site root)' % (rel, tag, k, v))
                 continue
-            t = target(PAGES[rel] or '/', v)
+            t = target(served(rel) or '/', v)
             if t not in tracked:
                 problems.append('%s: <%s %s="%s"> reaches %s, which is not published' % (rel, tag, k, v, t or 'outside the site'))
         low = raw.lower()
-        for t in ('<script', '<form', '<iframe'):
+        for t in ('<form', '<iframe'):
             if t in low:
                 problems.append('%s: %s found' % (rel, t))
-    check('links: all %d hrefs and srcs on the live pages reach a published file or akhil@; no script, form or iframe' % n,
-          problems)
+        allowed = SCRIPTED.get(rel, ())
+        for s in page.scripts:
+            src = target(served(rel) or '/', s.get('src') or '')
+            if not s.get('src') or src not in allowed:
+                problems.append('%s: a script that is not one of its listed files: %r' % (rel, s))
+        if not allowed and '<script' in low:
+            problems.append('%s: <script found' % rel)
+    check('links: all %d hrefs and srcs on the footed and kept pages reach a published file or akhil@; no form or iframe; '
+          'scripts only on %s' % (n, ', '.join(SCRIPTED) or 'no page'), problems)
 
-    # 5. the 404 page
-    raw, page = pages['404.html']
+    # 5. out of the navigation
+    problems = []
+    for rel, (raw, page) in footed.items():
+        for tag, k, v in page.links:
+            t = target(served(rel) or '/', v) if served(rel) else target('/', v)
+            if t in KEPT:
+                problems.append('%s links %s (%s), which is out of the navigation' % (rel, v, t))
+    with open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8') as f:
+        locs = re.findall(r'<loc>([^<]*)</loc>', f.read())
+    for loc in locs:
+        t = target('/', loc[len(SITE):] or '/')
+        if t in KEPT or t in REDIRECTS or (t or '').startswith('samples/'):
+            problems.append('the sitemap lists %s' % loc)
+    check('navigation: no footed page links %s; the sitemap lists none of them, no redirect and no sample'
+          % ', '.join(KEPT), problems)
+
+    # 6. the 404 page
+    raw, page = footed['404.html']
     problems = []
     text = collapse(''.join(page.main))
     if text != collapse(' '.join(NOT_FOUND)):
@@ -225,43 +261,51 @@ def main():
     robots = [(m.get('content') or '').lower() for m in page.metas if (m.get('name') or '').lower() == 'robots']
     if robots != ['noindex']:
         problems.append('robots meta is %r, not noindex' % robots)
-    check('404: "There is no page at this address.", links to /, /insurance/, /accounting/, akhil@merchient.com; noindex',
-          problems)
+    check('404: "There is no page at this address.", links to /, /cleanup/, akhil@merchient.com; noindex', problems)
 
-    # 6. the privacy page
-    raw, page = pages['privacy/index.html']
+    # 7. the privacy page
+    raw, page = footed['privacy/index.html']
     text = collapse(''.join(page.main))
-    check('privacy: the paste\'s four points and the contact, nothing else',
+    check('privacy: no cookies, forms or trackers; email to answer you; who reads job documents; contact; nothing else',
           [] if text == collapse(' '.join(PRIVACY)) else ['main text reads %r' % text])
 
-    # 7. the redirect pages at the old addresses
+    # 8. the redirect pages
     problems = []
-    for rel in REDIRECTS:
-        with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
-            raw = f.read()
-        page = Body()
+    for rel, to in REDIRECTS.items():
+        raw = redirect_raw[rel]
+        page = Page()
         page.feed(raw)
-        metas = page.metas
-        robots = [(m.get('content') or '').lower() for m in metas if (m.get('name') or '').lower() == 'robots']
-        refresh = [(m.get('content') or '').replace(' ', '') for m in metas
+        robots = [(m.get('content') or '').lower() for m in page.metas if (m.get('name') or '').lower() == 'robots']
+        refresh = [(m.get('content') or '').replace(' ', '') for m in page.metas
                    if (m.get('http-equiv') or '').lower() == 'refresh']
-        hrefs = [v for _t, k, v in page.links if k == 'href' and _t == 'a']
+        hrefs = [v for t, k, v in page.links if k == 'href' and t == 'a']
         if robots != ['noindex']:
             problems.append('%s: robots meta is %r' % (rel, robots))
-        if refresh != ['0;url=/privacy/']:
+        if refresh != ['0;url=' + to]:
             problems.append('%s: refresh is %r' % (rel, refresh))
-        if hrefs != ['/privacy/']:
+        if hrefs != [to]:
             problems.append('%s: links %r' % (rel, hrefs))
-        if collapse(''.join(page.text)) != 'Privacy':
-            problems.append('%s: body text reads %r' % (rel, collapse(''.join(page.text))))
+        if collapse(''.join(page.body)) != REDIRECT_TEXT[to]:
+            problems.append('%s: body text reads %r' % (rel, collapse(''.join(page.body))))
         for t in ('<script', '<form', '<iframe', '<img', '<link rel="stylesheet"'):
             if t in raw.lower():
                 problems.append('%s: %s found' % (rel, t))
-        for word in BANNED:
-            if word in raw:
-                problems.append('%s contains %r' % (rel, word))
-    check('redirects: %s each noindex, a refresh to /privacy/, one link to /privacy/, no other text' % ', '.join(REDIRECTS),
-          problems)
+    check('redirects: %s each noindex, a refresh and one link to its target, no other text'
+          % ', '.join('%s -> %s' % (k, v) for k, v in REDIRECTS.items()), problems)
+
+    # 9. /cleanup/'s table comes from the one-month example's PDF
+    raw, page = footed['cleanup/index.html']
+    body, _foot, _n = samples_check.pdf_text(os.path.join(ROOT, 'samples/month-end-close.pdf'))
+    run = ' '.join(page.cells).split()
+    pdf = ' '.join(body)
+    problems = []
+    if not run:
+        problems.append('no table cells found on /cleanup/')
+    elif ' %s ' % ' '.join(run) not in ' %s ' % pdf:
+        problems.append('the table cells are not a run of words in the PDF: %r' % ' '.join(run))
+    figures = samples_check.FIGURE.findall(' '.join(run))
+    check('cleanup: the table (%d cells, %d figures) is a run of words in samples/month-end-close.pdf'
+          % (len(page.cells), len(figures)), problems)
 
     bad = 0
     for name, problems in results:

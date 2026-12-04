@@ -1,56 +1,119 @@
 #!/usr/bin/env python3
-"""Builds the one generated file of merchient.com: sitemap.xml.
+"""Builds what is generated on merchient.com: sitemap.xml, the footer links on every live page, and the price line.
 
-Run it from this folder after adding or removing a page:
+Run it from this folder after adding or removing a page, or after setting the price:
 
-    python3 build.py            writes sitemap.xml
-    python3 build.py --check    changes nothing, and fails if sitemap.xml is out of date or a listed page is missing
+    python3 build.py            writes sitemap.xml, the footers and the price lines
+    python3 build.py --check    changes nothing, and fails if any of them is out of date or a listed page is missing
 
-The pages are hand-written. The sitemap lists the home page, /insurance/, /accounting/, /how-it-works/, /your-data/,
-/founding/ and /privacy/. /samples/ never goes in (robots.txt asks search engines not to crawl it, and its pages are
-noindex).
+The pages are hand-written. Paste K4 (4 Dec 2026) made the site one message: year-end cleanup for accounting firms.
+  SITEMAP  the pages search engines are told about. /samples/ never goes in (robots.txt asks search engines not to
+           crawl it, and its pages are noindex). /insurance/, /founding/ and the redirect pages are left out.
+  FOOTED   the live pages that carry the footer; build.py writes the same links (NAV) into each of them, relative to
+           the page (the 404 page's start at the site root, because GitHub Pages shows it at any depth).
+  PRICE_PER_MONTH_OF_BOOKS
+           the price after the free test, in dollars, for example '350'. Akhil sets it. While it is empty, the pages
+           show no price: the lines between <!-- price --> and <!-- /price --> are left empty.
 
-Paste S3 (30 Nov 2026) retired the old products' pages and everything this script used to build for them (the
-ingredient guides, the ad index, Winning Lines, the scan box, the founding places and the configurator).
-They are all in git at the tag pre-retire-2026-11-30, with the build that made them.
+Paste S3 (30 Nov 2026) retired the old products' pages and everything this script used to build for them. They are
+all in git at the tag pre-retire-2026-11-30, with the build that made them.
 """
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://merchient.com/'
-PAGES = ('', 'insurance/', 'accounting/', 'how-it-works/', 'your-data/', 'founding/', 'privacy/')
+
+PRICE_PER_MONTH_OF_BOOKS = ''  # Akhil's to set, in dollars ('350' or '1,200'); empty shows no price
+
+SITEMAP = ('', 'cleanup/', 'your-data/', 'privacy/')
+NAV = (('cleanup/', 'The cleanup'), ('your-data/', 'Your data'), ('samples/', 'Sample'), ('privacy/', 'Privacy'))
+FOOTED = ('index.html', 'cleanup/index.html', 'your-data/index.html', 'samples/index.html', 'privacy/index.html',
+          '404.html')
+PRICED = ('index.html', 'cleanup/index.html')
+
+NAV_RE = re.compile(r'<nav class="footer-links" aria-label="Site">.*?</nav>', re.S)
+PRICE_RE = re.compile(r'(<!-- price -->)(.*?)(<!-- /price -->)', re.S)
 
 
 def sitemap():
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + ''.join('  <url><loc>%s</loc></url>\n' % (SITE + p) for p in PAGES) + '</urlset>\n')
+            + ''.join('  <url><loc>%s</loc></url>\n' % (SITE + p) for p in SITEMAP) + '</urlset>\n')
+
+
+def footer_nav(rel):
+    """The footer's links for the page at rel, each relative to it (the 404 page's from the site root)."""
+    folder = '' if rel in ('index.html', '404.html') else rel[:-len('index.html')]
+    links = []
+    for target, label in NAV:
+        if target == folder:
+            links.append('<a href="./" aria-current="page">%s</a>' % label)
+        elif rel == '404.html':
+            links.append('<a href="/%s">%s</a>' % (target, label))
+        else:
+            links.append('<a href="%s%s">%s</a>' % ('../' * folder.count('/'), target, label))
+    return '<nav class="footer-links" aria-label="Site">%s</nav>' % ' '.join(links)
+
+
+def price_lines():
+    p = PRICE_PER_MONTH_OF_BOOKS.strip()
+    if not p:
+        return ''
+    if not re.fullmatch(r'\d{1,3}(?:,\d{3})*(?:\.\d\d)?', p):
+        sys.exit('build.py: PRICE_PER_MONTH_OF_BOOKS must be a dollar amount such as 350 or 1,200, not %r' % p)
+    return '\n    <p class="price-line">The price: $%s per month of books.</p>\n    ' % p
+
+
+def built(rel, text):
+    """The page as build.py writes it."""
+    if rel in FOOTED:
+        found = NAV_RE.findall(text)
+        if len(found) != 1:
+            sys.exit('build.py: %s needs exactly one <nav class="footer-links" aria-label="Site">, found %d'
+                     % (rel, len(found)))
+        text = NAV_RE.sub(lambda m: footer_nav(rel), text)
+    if rel in PRICED:
+        if len(PRICE_RE.findall(text)) != 1:
+            sys.exit('build.py: %s needs exactly one <!-- price --> ... <!-- /price --> pair' % rel)
+        text = PRICE_RE.sub(lambda m: m.group(1) + price_lines() + m.group(3), text)
+    return text
 
 
 def main():
     args = sys.argv[1:]
     if args not in ([], ['--check']):
         sys.exit('usage: python3 build.py [--check]')
-    missing = [p or '/' for p in PAGES if not os.path.isfile(os.path.join(ROOT, p, 'index.html'))]
+    missing = [p or '/' for p in SITEMAP if not os.path.isfile(os.path.join(ROOT, p, 'index.html'))]
+    missing += [rel for rel in set(FOOTED) | set(PRICED) if not os.path.isfile(os.path.join(ROOT, rel))]
+    missing += [t for t, _l in NAV if not os.path.isfile(os.path.join(ROOT, t, 'index.html'))]
     if missing:
-        sys.exit('build.py: the sitemap lists a page that does not exist: ' + ', '.join(missing))
-    path = os.path.join(ROOT, 'sitemap.xml')
-    want = sitemap()
-    try:
-        with open(path, encoding='utf-8') as f:
-            same = f.read() == want
-    except FileNotFoundError:
-        same = False
-    if args == ['--check']:
+        sys.exit('build.py: a listed page does not exist: ' + ', '.join(sorted(set(missing))))
+    wants = {'sitemap.xml': sitemap()}
+    for rel in sorted(set(FOOTED) | set(PRICED)):
+        with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
+            wants[rel] = built(rel, f.read())
+    stale = []
+    for rel, want in wants.items():
+        try:
+            with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
+                same = f.read() == want
+        except FileNotFoundError:
+            same = False
         if not same:
-            print('build.py --check: out of date: sitemap.xml')
+            stale.append(rel)
+    if args == ['--check']:
+        if stale:
+            print('build.py --check: out of date: ' + ', '.join(stale))
             sys.exit(1)
-        print('build.py --check: up to date (sitemap.xml lists %d pages)' % len(PAGES))
+        print('build.py --check: up to date (sitemap.xml lists %d pages; %d footers; price %s)'
+              % (len(SITEMAP), len(FOOTED), 'not set, so no price shows' if not PRICE_PER_MONTH_OF_BOOKS.strip()
+                 else '$' + PRICE_PER_MONTH_OF_BOOKS.strip()))
         return
-    if not same:
-        with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(want)
-    print('build.py: sitemap.xml lists %d pages; %d file written' % (len(PAGES), 0 if same else 1))
+    for rel in stale:
+        with open(os.path.join(ROOT, rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(wants[rel])
+    print('build.py: sitemap.xml lists %d pages; %d footers; %d file(s) written' % (len(SITEMAP), len(FOOTED), len(stale)))
 
 
 if __name__ == '__main__':

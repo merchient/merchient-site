@@ -662,3 +662,9 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 .legal .sample-list li { margin: 0; padding: 16px 0; border-top: 1px solid var(--ink); }
 .legal .sample-list h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--t-l); }
 .sample-list p { margin: 0 0 6px; }
+
+/* K4 (4 Dec 2026): the offer in the paste's words, the price line (written by build.py when a price is set), and a
+   caption over a table */
+.legal .offer { padding: 12px 14px; background: var(--label); border: 2px solid var(--ink); border-left-width: 8px; font-size: var(--t-l); font-weight: 700; line-height: 1.4; }
+.price-line { font-weight: 800; }
+.rb caption { margin: 0 0 8px; color: var(--muted); font-size: var(--t-s); text-align: left; caption-side: top; }

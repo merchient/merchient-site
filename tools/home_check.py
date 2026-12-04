@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""The check for the home page (site 54, paste S2, paste S3). Run: python3 -I tools/home_check.py
+"""The check for the home page (paste K4, 4 Dec 2026). Run: python3 -I tools/home_check.py
 
 Exits 0 only when all five checks hold; prints one line per check.
-  1. index.html carries the S2 text word for word, and nothing else, on its visible text; since paste S3 the footer is
-     the one line with the address and a link to Privacy.
-  2. Every href and src is one of the allowed few: /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts,
-     icons, insurance/, accounting/, privacy/, how-it-works/, your-data/, founding/ and samples/ (all present); none
-     points at any other page or page folder.
+  1. index.html carries the K4 text word for word, and nothing else, on its visible text (main and footer): the offer
+     in the paste's words, what you send, what comes back, how you check us, what it costs (with the price line only
+     when build.py's PRICE_PER_MONTH_OF_BOOKS is set), who we are, contact; then the footer.
+  2. Every href and src is one of the allowed few (the pages in ALLOWED, the canonical, mailto:akhil@merchient.com,
+     styles.css, fonts, icons), and each page in ALLOWED is linked; no link to /insurance/, /founding/, /accounting/,
+     /how-it-works/ or any other page of the repo.
   3. No script, form, img, svg, iframe, og:, twitter:, external URL; the CSP meta has no script-src.
-  4. sitemap.xml has exactly the seven <loc>s: the home page, /insurance/, /accounting/, /how-it-works/, /your-data/,
-     /founding/, /privacy/ (paste site-d1203 added the middle three).
+  4. sitemap.xml has exactly build.py's SITEMAP <loc>s, in order.
   5. sitemap.xml does not list /samples/ or example/ (robots.txt asks search engines not to crawl /samples/).
-Paste S3 (30 Nov 2026) retired the old product pages and removed the checks that tested only them: d/ and its template
-unchanged (old check 5), every old .html page still there (old check 6), and the checks on example/outbound/ (old
-checks 7, 9, 10, 11 and 12). tools/live_check.py checks the rest of the live site.
+The S2/S3/site-d1203 home page (insurance agencies and accounting firms, the founding offer) is in git history.
 """
 import os
 import re
@@ -21,39 +19,53 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://merchient.com/'
+sys.path.insert(0, ROOT)
+import build  # noqa: E402
 
-HEADING = 'For insurance agencies and accounting firms'
-EXPECTED = [  # paste S2's home page text, word for word (every fact from the paste's story list)
-    HEADING,
-    'We start with one job for each.',
-    'Insurance agencies: renewal policy checks. You send a renewal and the expiring policy. '
-    'Within 24 hours you get every difference with its page number.',
-    'Accounting firms: month-end close. You send one month of bank and card activity for one client. '
-    'Within 24 hours you get every transaction categorized and each account reconciled to its statement.',
-    'How we work',
-    'First job: no charge. One job on your own work, with the client name removed if you prefer. No contract.',
-    'The founding offer. We will choose two agencies and two accounting firms by 10 December 2026. No setup fee. '
-    'Nothing to pay until your own reviewer signs off. Then $1,500 a month, fixed for 12 months.',
-    'How we check our work',
-    'Software does the first pass on every job. Akhil Varma, our founder, checks every result before it goes back to you. '
-    'Nothing goes to your client, or to a carrier.',
-    'How it works · Your data · Samples on made-up accounts',  # paste site-d1203: links to the new pages
+SITE = 'https://merchient.com/'
+OFFER = ('Send one cleanup you already finished last year, names blacked out. We redo it blind within 48 hours, '
+         'reconciled to the bank statements to the cent. Compare ours with yours.')  # the paste's words
+TRUE_SENTENCE = ("Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil. "
+                 'They are used only for your job, never sold, and deleted when you ask.')  # the paste's words
+PRICE = build.PRICE_PER_MONTH_OF_BOOKS.strip()
+EXPECTED = [
+    'Year-end cleanup for accounting firms',
+    'When a client arrives with a year of messy books, we clean them and reconcile them to the bank statements to the '
+    'cent. Your reviewer approves every result.',
+    'Test us on work you already finished',
+    OFFER,
+    'The first file is free. We sign a confidentiality agreement before you send it.',
+    'What you send',
+    "The client's bank and card statements for the year, and the books as they reached you. For the test, black out "
+    'the names and keep your finished version.',
+    'What comes back',
+    'The books, reconciled to the bank statements to the cent. What the papers cannot settle comes back to you as a '
+    'question, not a guess.',
+    'See an example on a made-up client. It shows one month; the full-year sample is not ready yet.',
+    'How you check us',
+    'On the test, you compare ours with the cleanup you already finished.',
+    'Our software does the first pass. Akhil Varma, our founder, checks every result before it goes back to you.',
+    'Your reviewer approves every result. We do not prepare or file returns, and we do not give advice.',
+    'What it costs',
+    'The first file is free. After that, the price is per month of books.',
+] + (['The price: $%s per month of books.' % PRICE] if PRICE else []) + [
+    'Who we are',
+    'We are new. Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. Our founder, Akhil Varma, '
+    'works from India.',
+    TRUE_SENTENCE,
+    'The cleanup, step by step · Your data',
     'Contact',
     'Reply to the email you received, or write to akhil@merchient.com.',
-    # Paste S3 (30 Nov 2026): the footer line on every live page, and a link to Privacy (there is no Terms page).
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
-    'How it works Your data The founding offer Samples Privacy',  # paste site-d1203: the footer's five links
+    ' '.join(label for _t, label in build.NAV),
 ]
-FOOTER = EXPECTED[-2]
-NEW_PAGES = ('insurance/', 'accounting/', 'privacy/',  # paste S2: the two pages the home page links; S3: privacy/
-             'how-it-works/', 'your-data/', 'founding/', 'samples/')  # paste site-d1203
-SITEMAP = [SITE] + [SITE + p for p in ('insurance/', 'accounting/', 'how-it-works/', 'your-data/', 'founding/',
-                                       'privacy/')]  # paste site-d1203: three more pages
+ALLOWED = ('cleanup/', 'your-data/', 'samples/', 'privacy/')
+H2 = 7
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
-             'welcome', 'sample-report', 'sample-morning', 'vera-month', 'shopify', 'previews', 'weekly', 'd')
-ALLOWED_EXACT = {'/', './', SITE, 'mailto:akhil@merchient.com', 'styles.css'} | set(NEW_PAGES)
+             'welcome', 'sample-report', 'sample-morning', 'vera-month', 'shopify', 'previews', 'weekly', 'd',
+             'insurance', 'founding', 'accounting', 'how-it-works')
+ALLOWED_EXACT = {'/', './', SITE, 'mailto:akhil@merchient.com', 'styles.css'} | set(ALLOWED)
 ALLOWED_PATTERNS = (r'fonts/[A-Za-z0-9._-]+', r'favicon[A-Za-z0-9._-]*\.(?:ico|svg|png)', r'apple-touch-icon[A-Za-z0-9._-]*\.png')
 
 
@@ -123,23 +135,24 @@ def main():
     page.feed(raw)
 
     # 1. the text, word for word, in order, and nothing added
-    visible = collapse(''.join(page.body))  # S2: joined as written, so "akhil@merchient.com." keeps its full stop
+    visible = collapse(''.join(page.body))
     problems, at = [], 0
     for want in EXPECTED:
         i = visible.find(want, at)
         if i < 0:
-            problems.append('missing or out of order: ' + want[:50])
+            problems.append('missing or out of order: ' + want[:60])
         else:
             at = i + len(want)
     if visible != collapse(' '.join(EXPECTED)):
-        problems.append('the page text differs from the S2 text (something added, left out or reworded)')
+        problems.append('the page text differs from the K4 text (something added, left out or reworded)')
     if collapse(' '.join(page.header)) != 'Merchient':
         problems.append('the header is not the plain word "Merchient"')
     h1 = re.findall(r'<h1[ >]', raw)
     h2 = re.findall(r'<h2[ >]', raw)
-    if len(h1) != 1 or len(h2) != 3:
-        problems.append('want one h1 and three h2, found %d and %d' % (len(h1), len(h2)))
-    check('text: the S2 paragraphs, headings and footer line word for word, nothing added', problems)
+    if len(h1) != 1 or len(h2) != H2:
+        problems.append('want one h1 and %d h2, found %d and %d' % (H2, len(h1), len(h2)))
+    check('text: the K4 home page word for word (price line %s), nothing added'
+          % ('$' + PRICE if PRICE else 'absent: no price set'), problems)
 
     # 2. every href and src
     pages = repo_page_names()
@@ -148,17 +161,17 @@ def main():
         ok = v in ALLOWED_EXACT or any(re.fullmatch(p, v) for p in ALLOWED_PATTERNS)
         bare = v.split('#')[0].split('?')[0].lstrip('./').strip('/')
         old = bare in pages or (bare + '.html') in pages or bare.split('/')[0] in pages
-        if v.startswith('mailto:') or v in ('/', './', SITE) or v in NEW_PAGES:
+        if v.startswith('mailto:') or v in ('/', './', SITE) or v in ALLOWED:
             old = False
         if not ok or old:
             problems.append('<%s %s="%s">%s' % (tag, k, v, ' (a page of the repo)' if old else ''))
     if not page.links:
         problems.append('no links found (the parser read nothing)')
-    missing = [p for p in NEW_PAGES if p not in [v for _t, _k, v in page.links]]
+    missing = [p for p in ALLOWED if p not in [v for _t, _k, v in page.links]]
     if missing:
         problems.append('no link to %s' % ', '.join(missing))
     check('links: only /, ./, the canonical, mailto:akhil@merchient.com, styles.css, fonts, icons, and '
-          + ', '.join(NEW_PAGES) + ' (all present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
+          + ', '.join(ALLOWED) + ' (all present) (%d checked, %d other pages and folders barred)' % (len(page.links), len(pages)), problems)
 
     # 3. nothing else on the page
     problems = []
@@ -180,17 +193,14 @@ def main():
     check('page: no script, form, img, svg, iframe, og:, twitter:, external URL; the CSP has no script-src', problems)
 
     # 4. the sitemap
-    with open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8') as f:
-        locs = re.findall(r'<loc>([^<]*)</loc>', f.read())
-    check('sitemap: exactly the <loc>s ' + ', '.join(SITEMAP), [] if locs == SITEMAP else ['found %r' % locs])
-
-    # 5. the sitemap leaves out /samples/ and example/
+    want = [SITE + p for p in build.SITEMAP]
     with open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8') as f:
         sm = f.read()
-    problems = []
-    for word in ('samples', 'example'):
-        if word in sm:
-            problems.append('sitemap.xml mentions "%s"' % word)
+    locs = re.findall(r'<loc>([^<]*)</loc>', sm)
+    check('sitemap: exactly the <loc>s ' + ', '.join(want), [] if locs == want else ['found %r' % locs])
+
+    # 5. the sitemap leaves out /samples/ and example/
+    problems = ['sitemap.xml mentions "%s"' % w for w in ('samples', 'example') if w in sm]
     check('sitemap: does not list /samples/ (robots.txt asks search engines not to crawl it) or example/', problems)
 
     bad = 0
@@ -199,8 +209,7 @@ def main():
         for p in problems:
             print('        - ' + p)
         bad += bool(problems)
-    print('words in the page text (main and footer): %d; the S2 text: %d' % (
-        len(visible.split()), len(' '.join(EXPECTED).split())))
+    print('words in the page text (main and footer): %d' % len(visible.split()))
     sys.exit(1 if bad else 0)
 
 

@@ -1,26 +1,27 @@
 # merchient.com
 
-The website of Merchient, the trade name of Orbline LLC, for insurance agencies and accounting firms. Contact: akhil@merchient.com.
+The website of Merchient, the trade name of Orbline LLC: year-end cleanup for accounting firms. Contact: akhil@merchient.com.
 
-It is a static site: plain HTML pages and one stylesheet, with no JavaScript, no forms, no cookies and no tracking.
+It is a static site: plain HTML pages and one stylesheet, with no forms, no cookies and no tracking.
 
 ## Pages
 
-- `index.html`: the home page: who we serve now, with links to the two pages below
-- `insurance/`: renewal policy checks for insurance agencies, with page one of the sample shown as an image that links to the sample
-- `accounting/`: month-end close for accounting firms, with page one of the sample shown the same way
-- `how-it-works/`: the steps from what a firm sends to the result its own people approve, and what we do not do
-- `your-data/`: what happens to the files a firm sends
-- `founding/`: the founding offer, as the two pages above word it
+- `index.html`: the home page: the test offer, what a firm sends and gets back, how it checks us, what it costs, who we are
+- `cleanup/`: the cleanup step by step, for the test and for paid work, with the reconciliation table of the one-month example, and what we do not do
+- `your-data/`: who reads the files a firm sends, and how to have them deleted
 - `privacy/`: the privacy page
+- `samples/`: the sample PDFs and an image of page one of each; an index page; and each sample as a web page with the same content as its PDF, marked as a made-up account. `robots.txt` asks search engines not to crawl the folder, its pages are noindex, and the sitemap leaves it out. The index lists the accounting sample only
+- `insurance/`, `founding/` and the renewal sample: kept at their addresses, out of the navigation and the sitemap
+- `accounting/`, `how-it-works/`: old addresses; each sends the visitor on to `/cleanup/`
+- `privacy.html`, `terms.html`, `data-deletion.html`: old addresses that outside dashboards may still hold; each sends the visitor on to `/privacy/`
 - `404.html`: shown for every address with no page
-- `privacy.html`, `terms.html`, `data-deletion.html`: old addresses that outside dashboards may still hold; each sends the visitor on to `/privacy/` and asks search engines not to index it
-- `samples/`: the two sample PDFs and an image of page one of each; an index page; and each sample as a web page with the same content as its PDF (`samples/renewal-policy-check/`, `samples/month-end-close/`), marked as a made-up account. `robots.txt` asks search engines not to crawl the folder, its pages are noindex, and the sitemap leaves it out
 - `fonts/`: Archivo and Archivo Narrow, self-hosted, with their SIL Open Font License files
+
+Every redirect page asks search engines not to index it.
 
 ## How it is built
 
-The pages are written by hand. `python3 build.py` writes `sitemap.xml`, which lists the home page, `/insurance/`, `/accounting/`, `/how-it-works/`, `/your-data/`, `/founding/` and `/privacy/`; `python3 build.py --check` changes nothing and fails if it is out of date. `python3 -I tools/home_check.py` checks the home page, `python3 -I tools/live_check.py` checks the files that are published and every live page, `python3 -I tools/samples_check.py` checks that each sample's web page has its PDF's text word for word, and `tools/nofree.py` and `tools/noforbidden.py` check the words.
+The pages are written by hand. `python3 build.py` writes `sitemap.xml`, the footer links on every page that carries the footer, and the price line (from `PRICE_PER_MONTH_OF_BOOKS` at the top of `build.py`; while it is empty, no price shows). `python3 build.py --check` changes nothing and fails if any of them is out of date. `python3 -I tools/home_check.py` checks the home page, `python3 -I tools/live_check.py` checks the files that are published and every live page, and `python3 -I tools/samples_check.py` checks that each sample's web page has its PDF's text word for word.
 
 ## How it is published
 
