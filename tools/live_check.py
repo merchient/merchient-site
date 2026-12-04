@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""The check for the live site (paste K4, 4 Dec 2026). Run: python3 -I tools/live_check.py
+"""The check for the live site (paste K4 and the AUDIT changes, 4 Dec 2026). Run: python3 -I tools/live_check.py
 
-Paste K4 made the site one message: year-end cleanup for accounting firms. The pages that carry the footer are listed
-in build.py (FOOTED), with the footer's links (NAV) and the sitemap (SITEMAP). /insurance/, /founding/ and the
-renewal sample keep their files but are out of the navigation (KEPT). Old addresses are redirect pages (REDIRECTS).
+Paste K4 made the site one message, and the AUDIT changes put it in the firms' words: catch-up and cleanup for
+accounting firms, tested on three months of one client. The pages that carry the footer are listed in build.py
+(FOOTED), with the footer's links (NAV) and the sitemap (SITEMAP). Nothing of the old offer is served or linked (OLD);
+old addresses are redirect pages (REDIRECTS).
 Exits 0 only when every check holds; prints one line per check.
   1. The published files (git ls-files: what a push to main publishes) are exactly LIVE_FILES, no more and no fewer.
   2. Every footed page's footer is the one line with the address and build.py's links, in order, each reaching its page.
@@ -45,11 +46,10 @@ LIVE_FILES = {
     'fonts/archivo-latin-wght-normal.woff2', 'fonts/archivo-narrow-latin-700-normal.woff2',
     'tools/home_check.py', 'tools/live_check.py', 'tools/samples_check.py',
     'index.html', '404.html', 'privacy/index.html', 'privacy.html', 'terms.html', 'data-deletion.html',
-    'samples/index.html', 'samples/renewal-policy-check.pdf', 'samples/renewal-policy-check-page-1.png',
-    'samples/month-end-close.pdf', 'samples/month-end-close-page-1.png',
-    'samples/renewal-policy-check/index.html', 'samples/month-end-close/index.html',
-    'insurance/index.html', 'accounting/index.html', 'how-it-works/index.html', 'your-data/index.html',
-    'founding/index.html',
+    'samples/index.html', 'samples/month-end-close.pdf', 'samples/month-end-close/index.html',
+    'accounting/index.html', 'how-it-works/index.html', 'your-data/index.html', 'founding/index.html',
+    # AUDIT changes: /insurance/, the renewal sample (page, PDF, image) and the month-end page image are no longer
+    # published; /founding/ is a redirect page
     # paste K4
     'cleanup/index.html', 'samples/year-cleanup/index.html',
     'test-us/index.html', 'your-data/index.html', 'consent/index.html', 'nda/index.html',
@@ -57,12 +57,13 @@ LIVE_FILES = {
     'blackout/index.html', 'blackout/blackout.js', 'blackout/blackout-pdf.js',
     'blackout/pdfjs/pdf.min.mjs', 'blackout/pdfjs/pdf.worker.min.mjs', 'blackout/pdfjs/LICENSE', 'blackout/pdfjs/SOURCE.txt',
 }
-KEPT = ('insurance/index.html', 'founding/index.html', 'samples/renewal-policy-check/index.html')
-OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the year-cleanup sample page
+KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
+OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
+OLD = ('insurance/', 'founding/', 'renewal-policy-check', 'month-end-close-page-1')  # never linked from a footed page
 REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/privacy/', 'data-deletion.html': '/privacy/',
              'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/',
-             'samples/month-end-close/index.html': '/samples/year-cleanup/'}
-REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Year-end cleanup', '/samples/year-cleanup/': 'Year-end cleanup sample'}
+             'samples/month-end-close/index.html': '/samples/year-cleanup/', 'founding/index.html': '/cleanup/'}
+REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Catch-up and cleanup', '/samples/year-cleanup/': 'One-month illustration'}
 EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; nothing is loaded from them
     'https://www.law.cornell.edu/uscode/text/26/7216',
     'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301',
@@ -76,17 +77,24 @@ PINNED = {  # PDF.js 6.5.438 from the npm registry, unchanged (blackout/pdfjs/SO
     'blackout/pdfjs/LICENSE': '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594'}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
 ADDRESS = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.'
 RETIRED = ('Vera', 'rejected ad', 'Half', '$450', '$1,500', '$2,500', '$6,000', 'hello@merchient.com',
-           'founding offer', 'insurance agenc', 'renewal', 'retainer', 'month-end close', 'Month-end close')
+           'founding offer', 'insurance agenc', 'renewal', 'retainer', 'month-end close', 'Month-end close',
+           # AUDIT changes and K12: the firms' words, the three-month test, no old offer, no comparison of prices
+           'year-end', 'Year-end', 'year of messy', 'year of undone', 'per month of books', 'finished last year',
+           'as they reached you', '24 hours', 'no risk', 'not selling', 'a third of', 'Founding', '2-page example')
 REGISTER = ((re.compile(r'!'), 'an exclamation mark'), (re.compile(r'\bcheap', re.I), '"cheap"'),
             (re.compile(r'\bdiscount', re.I), '"discount"'), (re.compile(r'\bguarantee', re.I), '"guarantee"'),
             (re.compile(r'\bcertified\b', re.I), '"certified"'), (re.compile(r'\btrusted by\b', re.I), '"trusted by"'))
 NOT_FOUND = ['Page not found', 'There is no page at this address.', 'The home page',
-             'Year-end cleanup for accounting firms', 'Or write to akhil@merchient.com.']
+             'Catch-up and cleanup for accounting firms', 'Or write to akhil@merchient.com.']
 NOT_FOUND_LINKS = ['/', '/cleanup/', 'mailto:akhil@merchient.com']
 PRIVACY = ['Privacy', 'This site sets no cookies. It has no forms and no trackers.',
            'If you email us, we use your address to answer you.',
            "Documents sent to us for a job are read by our software, which runs on Anthropic's Claude AI service, and "
            'by Akhil. They are used only for that job, never sold, and deleted when you ask.',
+           # AUDIT changes: every place a copy sits, and that deleting covers them all
+           'Copies of documents you email also sit in our mailbox and in the inbox of Instantly, the service our emails '
+           'are sent through; documents sent through our handover link sit on its server. Deleting covers every one of '
+           'them. Your data',
            'Contact: akhil@merchient.com']
 
 
@@ -212,8 +220,8 @@ def main():
             redirect_raw[rel] = f.read()
     for rel, raw in [(rel, raw) for rel, (raw, _p) in footed.items()] + list(redirect_raw.items()):
         for word in RETIRED:
-            if word in raw and not (rel == 'samples/year-cleanup/index.html' and word == 'month-end close'):
-                problems.append('%s contains %r' % (rel, word))  # K4: that page says the example is a month-end close
+            if word in raw:
+                problems.append('%s contains %r' % (rel, word))
     for rel, (raw, page) in footed.items():
         text = collapse(' '.join(page.body))
         for rx, label in REGISTER:
@@ -258,7 +266,7 @@ def main():
     for rel, (raw, page) in footed.items():
         for tag, k, v in page.links:
             t = target(served(rel) or '/', v) if served(rel) else target('/', v)
-            if t in KEPT:
+            if t in KEPT or any(o in v for o in OLD):
                 problems.append('%s links %s (%s), which is out of the navigation' % (rel, v, t))
     with open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8') as f:
         locs = re.findall(r'<loc>([^<]*)</loc>', f.read())
@@ -266,8 +274,8 @@ def main():
         t = target('/', loc[len(SITE):] or '/')
         if t in KEPT or t in REDIRECTS or (t or '').startswith('samples/'):
             problems.append('the sitemap lists %s' % loc)
-    check('navigation: no footed page links %s; the sitemap lists none of them, no redirect and no sample'
-          % ', '.join(KEPT), problems)
+    check('navigation: no footed page links the old offer (%s); the sitemap lists no redirect and no sample'
+          % ', '.join(KEPT + OLD), problems)
 
     # 6. the 404 page
     raw, page = footed['404.html']

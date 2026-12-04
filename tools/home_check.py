@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""The check for the home page (paste K4, 4 Dec 2026). Run: python3 -I tools/home_check.py
+"""The check for the home page (paste K4 and the AUDIT changes, 4 Dec 2026). Run: python3 -I tools/home_check.py
 
 Exits 0 only when all five checks hold; prints one line per check.
-  1. index.html carries the K4 text word for word, and nothing else, on its visible text (main and footer): the offer
-     in the paste's words, what you send, what comes back, how you check us, what it costs (with the price line only
-     when build.py's PRICE_PER_MONTH_OF_BOOKS is set), who we are, contact; then the footer.
+  1. index.html carries the text word for word, and nothing else, on its visible text (main and footer): the
+     three-month test, the two kinds of firm, what you send, what comes back, how you check us, what it costs (the price
+     line only when build.py's PRICE_PER_MONTH_BEHIND is set, the cap line only when WEEKLY_CAP is), who we are,
+     contact; then the footer.
   2. Every href and src is one of the allowed few (the pages in ALLOWED, the canonical, mailto:akhil@merchient.com,
      styles.css, fonts, icons), and each page in ALLOWED is linked; no link to /insurance/, /founding/, /accounting/,
      /how-it-works/ or any other page of the repo.
@@ -23,45 +24,55 @@ sys.path.insert(0, ROOT)
 import build  # noqa: E402
 
 SITE = 'https://merchient.com/'
-OFFER = ('Send one cleanup you already finished last year, names blacked out. We redo it blind within 48 hours, '
-         'reconciled to the bank statements to the cent. Compare ours with yours.')  # the paste's words
+OFFER = ('Test us at no charge on 3 months of one client, from the bank and card statements and your chart of accounts, '
+         'names covered. The result comes back within 48 hours.')  # the AUDIT changes' three-month test
+TIES = 'every month ties to the bank statement to the cent, or we show the difference and why'  # AUDIT 6, K12
 TRUE_SENTENCE = ("Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil. "
                  'They are used only for your job, never sold, and deleted when you ask.')  # the paste's words
-PRICE = build.PRICE_PER_MONTH_OF_BOOKS.strip()
+PRICE = build.PRICE_PER_MONTH_BEHIND.strip()
+CAP = build.WEEKLY_CAP.strip()
 EXPECTED = [
-    'Year-end cleanup for accounting firms',
-    'When a client arrives with a year of messy books, we clean them and reconcile them to the bank statements. '
-    'Your reviewer approves every result.',
-    'Test us on work you already finished',
+    'Catch-up in 48 hours, not weeks',
+    'We are a new service that does catch-up work for small accounting firms. When a client comes in months behind, '
+    + TIES + '. Your reviewer approves every result.',
+    'Test us at no charge',
     OFFER,
-    'The first file is free. We sign a confidentiality agreement before you send it.',
+    'Choose the client: one whose catch-up you already finished, to check us against your own books, or one that is '
+    'waiting, to save time now. We sign a confidentiality agreement first.',
+] + (['We take up to %s %s a week, tests included, so that Akhil reads every result himself.'
+      % (CAP, 'job' if CAP == '1' else 'jobs')] if CAP else []) + [
     'How the test works · Black out names in your browser',
+    'If you prepare returns',
+    'A client who comes in months behind holds up the return until the books are caught up. We catch them up in 48 '
+    'hours, so the return can go ahead.',
+    'If bookkeeping is your main service',
+    'A catch-up client months behind takes the hours of several regular ones. We do the catch-up in 48 hours; you '
+    'review it and bill it.',
     'What you send',
-    "The client's bank and card statements for the year, and the books as they reached you. For the test, black out "
-    'the names and keep your finished version.',
+    "The bank and card statements for each month behind, and your chart of accounts, with names covered. We do not "
+    "need the client's old books.",
     'What comes back',
-    'The books, reconciled to the bank statements. What the papers cannot settle comes back to you as a '
-    'question, not a guess.',
-    'See an example on a made-up client. It shows one month; the full-year sample is not ready yet.',
+    'The books for those months: every month tied to the bank statement to the cent, or the difference shown and why. '
+    'What the papers cannot settle comes back to you as a question, not a guess. The clock stops while we wait on you.',
+    'See a one-month illustration on an invented client. Our catch-up sample is not ready yet.',
     'How you check us',
-    'On the test, you compare ours with the cleanup you already finished.',
+    'If you chose a client you already finished, compare ours with your own books.',
     'Our software does the first pass. Akhil Varma, our founder, checks every result before it goes back to you.',
     'Your reviewer approves every result. We do not prepare or file returns, and we do not give advice.',
     'What it costs',
-    'The first file is free. After that, the price is per month of books.',
-] + (['The price: $%s per month of books.' % PRICE] if PRICE else []) + [
+    'The test is at no charge. After it, the catch-up is a flat price per month behind.',
+] + (['The price: $%s per month behind.' % PRICE] if PRICE else []) + [
     'Who we are',
-    'We are new. Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. Our founder, Akhil Varma, '
-    'works from India.',
+    'Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. Our founder, Akhil Varma, works from India.',
     TRUE_SENTENCE,
-    'The cleanup, step by step · Your data · Client consent for work outside the US',
+    'The catch-up, step by step · Your data · Client consent for work outside the US',
     'Contact',
     'Reply to the email you received, or write to akhil@merchient.com.',
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),
 ]
 ALLOWED = ('cleanup/', 'test-us/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/')
-H2 = 7
+H2 = 9
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
              'welcome', 'sample-report', 'sample-morning', 'vera-month', 'shopify', 'previews', 'weekly', 'd',
@@ -152,8 +163,8 @@ def main():
     h2 = re.findall(r'<h2[ >]', raw)
     if len(h1) != 1 or len(h2) != H2:
         problems.append('want one h1 and %d h2, found %d and %d' % (H2, len(h1), len(h2)))
-    check('text: the K4 home page word for word (price line %s), nothing added'
-          % ('$' + PRICE if PRICE else 'absent: no price set'), problems)
+    check('text: the home page (K4 with the AUDIT changes) word for word (price line %s; cap line %s), nothing added'
+          % ('$' + PRICE if PRICE else 'absent: no price set', CAP or 'absent: no cap set'), problems)
 
     # 2. every href and src
     pages = repo_page_names()

@@ -32,9 +32,9 @@ from collections import Counter
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLES = (('samples/renewal-policy-check.pdf', 'samples/renewal-policy-check/index.html', 'Not insurance advice.'),
-           # paste K4: until paste K1's year sample exists, the year-cleanup page is the one-month example
-           ('samples/month-end-close.pdf', 'samples/year-cleanup/index.html', 'It is not advice.'))
+SAMPLES = (  # AUDIT changes: the renewal sample is no longer published; until the practice lane's catch-up sample
+           # exists, the year-cleanup page is a one-month illustration
+           ('samples/month-end-close.pdf', 'samples/year-cleanup/index.html', 'It is not advice.'),)
 INDEX = 'samples/index.html'
 INDEX_LINKS = ('year-cleanup/', 'month-end-close.pdf')  # paste K4: the accounting sample only
 INDEX_NOT = ('renewal-policy-check', 'month-end-close/')

@@ -687,3 +687,5 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 .bo-canvas { display: block; width: 100%; height: auto; background: #ffffff; border: 2px solid var(--ink); cursor: crosshair; touch-action: none; }
 .bo-page figcaption { margin-top: 6px; color: var(--muted); font-size: var(--t-s); }
 @media (max-width: 720px) { .rb caption { display: block; } }
+/* K4b: the weekly cap line (written by build.py when WEEKLY_CAP is set) */
+.cap-line { font-weight: 800; }
