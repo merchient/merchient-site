@@ -4,7 +4,7 @@
     python3 -I tools/kinds_check.py
 
 /tax-firms/ and /bookkeeping-firms/ say the offer in the words of tonight's emails for that kind of firm. Every
-sentence and heading of each page's <main> must be one of:
+sentence and heading of each page's <main>, and every sentence of its meta description, must be one of:
   - a sentence of that kind's emails, as QUOTES holds it (the emails' {{companyName}} reads "your firm" on the page);
   - a sentence or heading already on another page of this site (build.py's FOOTED pages, less these two), word for
     word, so it says nothing the site does not already say;
@@ -18,6 +18,7 @@ import glob
 import os
 import re
 import sys
+from html import unescape
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +27,7 @@ import build  # noqa: E402  (FOOTED, KINDS)
 
 EMAILS = os.path.join(os.path.expanduser('~'), 'code', 'merchient-emailkit', 'out', 'campaign', 'cleanup')
 PAGES = {'tax-firms/index.html': 'tax', 'bookkeeping-firms/index.html': 'books'}
-# The emails' sentences each page uses, as the page has them; QA's gate of 4 Dec 2026, 22:52, passed every one.
+# The emails' sentences each page uses, as the page has them; QA's K12 gate of 4 Dec 2026 passed every one.
 QUOTES = {
     'tax': [  # tax/step-1a.txt, tax/step-1b.txt
         'Catch-up clients before the return',  # step 1a's subject
@@ -86,12 +87,18 @@ def norm(s):
     return ' '.join(s.replace('’', "'").split())
 
 
-def units(rel):
-    """Each heading, and each sentence of every other block, of a page's <main>."""
+def units(rel, description=False):
+    """Each heading, and each sentence of every other block, of a page's <main>; with description, also each sentence
+    of its meta description (the words a search result shows)."""
+    text = open(os.path.join(ROOT, rel), encoding='utf-8').read()
     p = Blocks()
-    p.feed(open(os.path.join(ROOT, rel), encoding='utf-8').read())
+    p.feed(text)
+    blocks = list(p.blocks)
+    m = re.search(r'<meta name="description" content="([^"]*)">', text)
+    if description and m:
+        blocks.append(unescape(m.group(1)))
     out = []
-    for block in p.blocks:
+    for block in blocks:
         out += [norm(s) for s in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])', block) if s.strip()]
     return out
 
@@ -105,7 +112,7 @@ def email_note(kind):
     if not gone:
         return None
     return ('kinds_check note: %d sentence(s) of the %s page are no longer in the email kit\'s %s emails (it changed them): '
-            '%s. The page keeps the words QA passed at 22:52 on 4 Dec 2026; take the new ones and run the evidence review.'
+            '%s. The page keeps the words QA\'s K12 gate passed on 4 Dec 2026; take the new ones and run the evidence review.'
             % (len(gone), kind, kind, ' | '.join(gone)))
 
 
@@ -116,7 +123,7 @@ def main():
             others.update(units(rel))
     problems, counts, notes = [], [], []
     for rel, kind in PAGES.items():
-        have = units(rel)
+        have = units(rel, description=True)
         quotes = [norm(q) for q in QUOTES[kind]]
         frame = [norm(f) for f in FRAME[rel]]
         n = {'email': 0, 'site': 0, 'frame': 0}
