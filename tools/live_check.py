@@ -98,7 +98,8 @@ NOT_FOUND_LINKS = ['/', '/cleanup/', 'mailto:akhil@merchient.com']
 PRIVACY = ['Privacy', 'This site sets no cookies. It has no forms and no trackers.',
            'If you email us, we use your address to answer you.',
            "Documents sent to us for a job are read by our software, which runs on Anthropic's Claude AI service, and "
-           'by Akhil. They are used only for that job, never sold, and deleted when you ask.',
+           'by Akhil. They are never sold, and deleted when you ask.',
+           build.TERMS[build.terms_case()],  # R4: the one sentence on Anthropic's terms
            # AUDIT changes: every place a copy sits, and that deleting covers them all
            'Copies of documents you email also sit in our mailbox and in the inbox of Instantly, the service our emails '
            'are sent through; once our handover link opens, documents sent through it sit on its server. Deleting covers '

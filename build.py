@@ -47,6 +47,25 @@ FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index
           'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', 'watch/index.html', '404.html')
 PRICED = ('index.html', 'cleanup/index.html', 'terms/index.html')
 CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'terms/index.html')
+# R4, stage 2: which of Anthropic's terms a firm's files run under, said once and the same on every page that speaks of
+# them, from the accounts lane's setting (config/cleanup-agreement.json "anthropic_terms": open, personal or commercial;
+# read only). The facts per case are the research lane's reading of Anthropic's pages of 4 Dec 2026, in the words of the
+# accounts lane's agreement, section 8. "Used only for your job" is said only in the case that makes it true.
+TERMS_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', 'config', 'cleanup-agreement.json')
+TERMED = ('index.html', 'cleanup/index.html', 'privacy/index.html', 'your-data/index.html', 'terms/index.html')
+TERMS = {
+    'open': "Which of Anthropic's terms your files run under, its personal-plan terms with model training off or its "
+            "commercial terms, is not decided yet, and we tell you in writing which one before you send any file.",
+    'personal': "Your files run under Anthropic's personal-plan terms with model training off: as read on 4 December 2026, "
+                "Anthropic does not train its models on what we send unless its safety systems flag a session, keeps it "
+                "30 days (up to 2 years if a session is flagged, and longer only for the law, a dispute or misuse), and "
+                "signs no data processing agreement.",
+    'commercial': "Your files run under Anthropic's commercial terms: as read on 4 December 2026, Anthropic may not train "
+                  "its models on what we send, handles it as our processor under a data processing addendum, and deletes "
+                  "it within 30 days (up to 2 years if a session is flagged, and longer only for the law, a dispute or "
+                  "misuse), so your files are used only for your job.",
+}
+TERMS_RE = re.compile(r'(<!-- terms -->)(.*?)(<!-- /terms -->)', re.S)
 
 NAV_RE = re.compile(r'<nav class="footer-links" aria-label="Site">.*?</nav>', re.S)
 PRICE_RE = re.compile(r'(<!-- price -->)(.*?)(<!-- /price -->)', re.S)
@@ -106,6 +125,20 @@ def price_lines():
             % p)
 
 
+def terms_case():
+    """open, personal or commercial: the accounts lane's setting; open where its file is not on this computer."""
+    if not os.path.exists(TERMS_CONFIG):
+        return 'open'
+    case = json.load(open(TERMS_CONFIG, encoding='utf-8')).get('anthropic_terms') or 'open'
+    if case not in TERMS:
+        sys.exit('build.py: anthropic_terms is %r in %s, not open, personal or commercial' % (case, TERMS_CONFIG))
+    return case
+
+
+def terms_lines():
+    return '<p class="terms-line">%s</p>' % TERMS[terms_case()]
+
+
 def cap_lines():
     c = CAP
     if not c:
@@ -128,6 +161,10 @@ def built(rel, text):
         if len(PRICE_RE.findall(text)) != 1:
             sys.exit('build.py: %s needs exactly one <!-- price --> ... <!-- /price --> pair' % rel)
         text = PRICE_RE.sub(lambda m: m.group(1) + price_lines() + m.group(3), text)
+    if rel in TERMED:
+        if len(TERMS_RE.findall(text)) != 1:
+            sys.exit('build.py: %s needs exactly one <!-- terms --> ... <!-- /terms --> pair' % rel)
+        text = TERMS_RE.sub(lambda m: m.group(1) + terms_lines() + m.group(3), text)
     if rel in CAPPED:
         if not CAP_RE.findall(text):
             sys.exit('build.py: %s needs at least one <!-- cap --> ... <!-- /cap --> pair' % rel)
@@ -142,12 +179,12 @@ def main():
     if args not in ([], ['--check']):
         sys.exit('usage: python3 build.py [--check]')
     missing = [p or '/' for p in SITEMAP if not os.path.isfile(os.path.join(ROOT, p, 'index.html'))]
-    missing += [rel for rel in set(FOOTED) | set(PRICED) | set(CAPPED) if not os.path.isfile(os.path.join(ROOT, rel))]
+    missing += [rel for rel in set(FOOTED) | set(PRICED) | set(CAPPED) | set(TERMED) if not os.path.isfile(os.path.join(ROOT, rel))]
     missing += [t for t, _l in NAV if not os.path.isfile(os.path.join(ROOT, t, 'index.html'))]
     if missing:
         sys.exit('build.py: a listed page does not exist: ' + ', '.join(sorted(set(missing))))
     wants = {'sitemap.xml': sitemap()}
-    for rel in sorted(set(FOOTED) | set(PRICED) | set(CAPPED)):
+    for rel in sorted(set(FOOTED) | set(PRICED) | set(CAPPED) | set(TERMED)):
         with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
             wants[rel] = built(rel, f.read())
     stale = []

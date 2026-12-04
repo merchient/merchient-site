@@ -28,9 +28,9 @@ OFFER = ('Test us at no charge on 3 months of one client, from the bank and card
          'names covered. The result comes back within 48 hours.')  # the AUDIT changes' three-month test
 TIES = 'every month ties to the bank statement to the cent, or we show the difference and why'  # AUDIT 6, K12
 TRUE_SENTENCE = ("Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil. "
-                 'They are used only for your job, never sold, and deleted when you ask.')  # the paste's words
-PRICE = build.PRICE_PER_MONTH_BEHIND.strip()
-CAP = build.WEEKLY_CAP.strip()
+                 'They are never sold, and deleted when you ask.')  # the paste's words, less "used only for your job" (R4)
+PRICE, CAP = build.config()  # R3/R4: Akhil's price config
+TERMS_LINE = build.TERMS[build.terms_case()]  # R4: the one sentence on Anthropic's terms
 EXPECTED = [
     'Catch-up in 48 hours, not weeks',
     'We are a new service that does catch-up work for small accounting firms. When a client comes in months behind, '
@@ -63,10 +63,11 @@ EXPECTED = [
     'Your reviewer approves every result. We do not prepare or file returns, and we do not give advice.',
     'What it costs',
     'The test is at no charge. After it, the catch-up is a flat price per month behind.',
-] + (['The price: $%s per month behind.' % PRICE] if PRICE else []) + [
+] + (['The price: $%s per month behind. The three-month test is at no charge.' % PRICE] if PRICE else []) + [
     'Who we are',
     'Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. Our founder, Akhil Varma, works from India.',
     TRUE_SENTENCE,
+    TERMS_LINE,
     'When you email files, copies also sit in our mailbox and in the inbox of Instantly, the service our emails are '
     'sent through; once our handover link opens, files sent through it sit on its server. Deleting covers every one of '
     "them. What Anthropic's service keeps is set by Anthropic's terms, not by us.",  # K4b reviews 5 and 6

@@ -43,6 +43,17 @@ WYOMING = [(HOME, FOOTER), (R3A, 'Orbline LLC is a Wyoming company')]
 NO_CLIENT = [(K12V, 'Nothing goes to your client: holds while no lane writes to a client')]
 DRAFT = [(AGRC, '"lawyer_read_on": null')]
 
+# R4: the one sentence on Anthropic's terms, as build.py writes it from the accounts lane's setting.
+import sys  # noqa: E402
+sys.path.insert(0, ROOT)
+import build  # noqa: E402
+CASE = build.terms_case()
+TERMS_ROW = (build.TERMS[CASE], 'source',
+             [(AGRC, '"anthropic_terms": "%s"' % CASE)] + (
+                 [(DS, 'not yet decided; the firm has it in writing before it sends any file')] if CASE == 'open' else
+                 [(AGR, "Anthropic's published terms, as we read them on 4 December 2026")]),
+             {'open': [('not yet decided',)], 'personal': [('30 days',)], 'commercial': [('data processing addendum',)]}[CASE])
+
 TRACE = {
     'your-data/index.html': [
         ('Where the files you send us sit, who reads them, what Anthropic keeps, how your files are deleted, what we do '
@@ -78,36 +89,10 @@ TRACE = {
          "job's folder, so deleting the job deletes it.", 'source',
          [(RUNNER, '--no-session-persistence'), (RUNNER, 'so that deleting the run folder deletes them'),
           (DSS, 'the job keeps no session transcript')], [('no session transcript',), ("job's folder",)]),
-        ("This is from Anthropic's published terms, as read on 4 December 2026.", 'source',
-         [(RES, 'Read 4 Dec 2026, 18:45 to 18:48 IST'), (AGR, "Anthropic's published terms, as we read them on 4 December 2026")],
-         [('4 December 2026',)]),
-        ('It is not legal advice.', 'source', [(RES, 'This is a reading of public pages, not legal advice.')], None),
-        ("Today our software uses a Claude login on Akhil's computer, a personal-plan account, not an API key.", 'source',
-         [(RES, "using this Mac's existing Claude login: no API key")], [('personal-plan',)]),
-        ("Which terms your work runs under is not decided yet: that account's, or Anthropic's commercial terms.",
-         'not yet', [(DS, 'not yet decided; the firm has it in writing before it sends any file'),
-                     (AGR, 'This is the one point of this agreement still open')], None),
-        ('Before you send any file, we tell you in writing which one, and that model training is turned off.', 'source',
-         [(AGR, 'Before the Firm sends any file, we tell it in writing which one, and that model training is'),
-          (DS, 'The firm has it in writing before it sends any file')], [('before it sends any file',)]),
-        ('Send nothing until you have that in writing.', 'source',
-         [(DS, 'the firm has it in writing before it sends any file')], None),
-        ('On a personal-plan account with model training off, Anthropic does not train its models on what we send unless '
-         'its safety systems flag a session.', 'source',
-         [(AGR, 'Anthropic does not train its models on what we send'), (RES, 'Even if you opt out, we will use Materials for model training when')],
-         [('no training on what we send unless its safety systems flag a session',)]),
-        ('It keeps what we send for 30 days, up to 2 years if a session is flagged, and longer only for the law, a '
-         'dispute or misuse.', 'source',
-         [(AGR, 'keeps it 30 days (up to 2 years if a session is flagged'), (AGR, 'longer only for the law, a dispute or misuse'),
-          (RES, 'as required by law, to resolve disputes, or as necessary to combat violations')],
-         [('30 days',), ('2 years if flagged',)]),
-        ('There is no data processing agreement.', 'source', [(RES, 'has no data processing agreement and no zero retention')],
-         [('no data processing agreement',)]),
-        ('Under its commercial terms, Anthropic may not train its models on what we send, handles it as our processor '
-         'under a data processing addendum, and deletes it within 30 days, up to 2 years if a session is flagged.',
-         'source', [(AGR, 'Anthropic may not train its models on what we send, handles it as our'),
-                    (AGR, 'deletes it within 30 days (up to 2 years if a session is')],
-         [('data processing addendum',), ('deleted within 30 days',)]),
+        TERMS_ROW,
+        ('Section 8 of our confidentiality agreement says what Anthropic keeps under each of its terms, from its published '
+         'terms as read on 4 December 2026.', 'source',
+         [(AGR, "Anthropic's published terms, as we read them on 4 December 2026"), (NDA, '8. What Anthropic keeps')], None),
         ('To ask us to delete your files, write to akhil@merchient.com and say which files or which job.', 'source',
          [(K4, 'how to ask for deletion'), (DS, 'akhil@merchient.com')], [('akhil@merchient.com',)]),
         ('We delete your files within 7 days of your written request, and in any case 30 days after the result goes '
@@ -190,6 +175,7 @@ TRACE = {
         ('Client consent.', 'frame', None, None),
         ('We never connect to a bank.', 'source', NO_BANK, None),
         ('We work from the statements you send.', 'source', NO_BANK, None),
+        TERMS_ROW,
         ("Our software sends your files to Anthropic's Claude AI service, which keeps them on its own terms.", 'source',
          [(AUDIT, "read by our software, which runs on Anthropic's Claude AI service"), (DS, "Anthropic's published terms")],
          [('Anthropic',)]),
