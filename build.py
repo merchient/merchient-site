@@ -12,17 +12,21 @@ firms' words, the three-month test).
            crawl it, and its pages are noindex). /insurance/, /founding/ and the redirect pages are left out.
   FOOTED   the live pages that carry the footer; build.py writes the same links (NAV) into each of them, relative to
            the page (the 404 page's start at the site root, because GitHub Pages shows it at any depth).
-  PRICE_PER_MONTH_BEHIND
-           the price of the catch-up after the test, per month behind, in dollars, for example '120'. Akhil sets it.
-           While it is empty, the pages show no number: the lines between <!-- price --> and <!-- /price --> stay empty
-           (AUDIT changes, 4 Dec 2026: no number until the price config holds one).
-  WEEKLY_CAP
-           how many jobs (tests included) Akhil takes a week, so that he reads every result himself. While it is
-           empty, the lines between <!-- cap --> and <!-- /cap --> stay empty.
+  The price and the weekly cap come from Akhil's one price config (R3, 4 Dec 2026):
+           ~/code/merchient-accounts/config/cleanup-prices.json, "per_client_month" (dollars per month behind) and
+           "weekly_cap", which he sets with  bin/accounts price set ...  (read only here). While the price is empty,
+           the pages show no number: the lines between <!-- price --> and <!-- /price --> stay empty (AUDIT changes:
+           no number until the price config holds one). When it holds one, they say "The price: $N per month behind.
+           The three-month test is at no charge." While the cap is empty, the <!-- cap --> lines stay empty.
+  PRICE_PER_MONTH_BEHIND, WEEKLY_CAP
+           used only where that file is not on this computer. Where both are set and differ, build.py stops.
+  --check  fails if a page is out of date, except that a price or cap the config holds and the pages do not show yet
+           is a note ("build note: ..."): leaving a number out is never wrong, showing an old one is.
 
 Paste S3 (30 Nov 2026) retired the old products' pages and everything this script used to build for them. They are
 all in git at the tag pre-retire-2026-11-30, with the build that made them.
 """
+import json
 import os
 import re
 import sys
@@ -32,6 +36,7 @@ SITE = 'https://merchient.com/'
 
 PRICE_PER_MONTH_BEHIND = ''  # Akhil's to set, in dollars per month behind ('120' or '1,200'); empty shows no number
 WEEKLY_CAP = ''  # Akhil's to set, a whole number of jobs a week ('5'); empty shows nothing
+PRICE_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', 'config', 'cleanup-prices.json')
 
 SITEMAP = ('', 'cleanup/', 'test-us/', 'proof/', 'blackout/', 'your-data/', 'nda/', 'consent/', 'privacy/', 'terms/')
 NAV = (('cleanup/', 'Catch-up and cleanup'), ('test-us/', 'Test us'), ('proof/', 'How we check our work'), ('blackout/', 'Black out names'), ('your-data/', 'Your data'),
@@ -41,7 +46,7 @@ FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index
           'consent/index.html', 'samples/index.html',
           'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', '404.html')
 PRICED = ('index.html', 'cleanup/index.html', 'terms/index.html')
-CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html')
+CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'terms/index.html')
 
 NAV_RE = re.compile(r'<nav class="footer-links" aria-label="Site">.*?</nav>', re.S)
 PRICE_RE = re.compile(r'(<!-- price -->)(.*?)(<!-- /price -->)', re.S)
@@ -67,21 +72,46 @@ def footer_nav(rel):
     return '<nav class="footer-links" aria-label="Site">%s</nav>' % ' '.join(links)
 
 
+def dollars(v):
+    """'150.00' or 150 -> '150'; '1200.5' -> '1,200.50'."""
+    n = float(str(v).replace(',', ''))
+    return '{:,.0f}'.format(n) if n == int(n) else '{:,.2f}'.format(n)
+
+
+def config():
+    """(price, cap) as the pages should show them: from Akhil's price config, else from the constants above."""
+    local = (PRICE_PER_MONTH_BEHIND.strip(), WEEKLY_CAP.strip())
+    if not os.path.exists(PRICE_CONFIG):
+        return local
+    c = json.load(open(PRICE_CONFIG, encoding='utf-8'))
+    p = dollars(c['per_client_month']) if c.get('per_client_month') not in (None, '') else ''
+    cap = str(c['weekly_cap']) if c.get('weekly_cap') not in (None, '') else ''
+    for name, mine, theirs in (('PRICE_PER_MONTH_BEHIND', local[0], p), ('WEEKLY_CAP', local[1], cap)):
+        if mine and mine.replace(',', '') != theirs.replace(',', ''):
+            sys.exit('build.py: %s is %r here but %r in %s: empty it here, the config is the one place' % (
+                name, mine, theirs, PRICE_CONFIG))
+    return p, cap
+
+
+PRICE, CAP = None, None
+
+
 def price_lines():
-    p = PRICE_PER_MONTH_BEHIND.strip()
+    p = PRICE
     if not p:
         return ''
     if not re.fullmatch(r'\d{1,3}(?:,\d{3})*(?:\.\d\d)?', p):
-        sys.exit('build.py: PRICE_PER_MONTH_BEHIND must be a dollar amount such as 120 or 1,200, not %r' % p)
-    return '\n    <p class="price-line">The price: $%s per month behind.</p>\n    ' % p
+        sys.exit('build.py: the price per month behind must be a dollar amount such as 120 or 1,200, not %r' % p)
+    return ('\n    <p class="price-line">The price: $%s per month behind. The three-month test is at no charge.</p>\n    '
+            % p)
 
 
 def cap_lines():
-    c = WEEKLY_CAP.strip()
+    c = CAP
     if not c:
         return ''
     if not re.fullmatch(r'[1-9]\d{0,2}', c):
-        sys.exit('build.py: WEEKLY_CAP must be a whole number of jobs such as 5, not %r' % c)
+        sys.exit('build.py: the weekly cap must be a whole number of jobs such as 5, not %r' % c)
     return ('\n    <p class="cap-line">We take up to %s %s a week, tests included, so that Akhil reads every result '
             'himself.</p>\n    ' % (c, 'job' if c == '1' else 'jobs'))
 
@@ -106,6 +136,8 @@ def built(rel, text):
 
 
 def main():
+    global PRICE, CAP
+    PRICE, CAP = config()
     args = sys.argv[1:]
     if args not in ([], ['--check']):
         sys.exit('usage: python3 build.py [--check]')
@@ -128,12 +160,25 @@ def main():
         if not same:
             stale.append(rel)
     if args == ['--check']:
+        notes = []
+        if stale and (PRICE or CAP):  # a number the config holds that the pages do not show yet: a note, not a stop
+            PRICE, CAP = '', ''
+            bare = {rel: built(rel, open(os.path.join(ROOT, rel), encoding='utf-8').read()) for rel in stale
+                    if rel != 'sitemap.xml'}
+            behind = [rel for rel in stale if rel in bare and open(os.path.join(ROOT, rel), encoding='utf-8').read() == bare[rel]]
+            stale = [rel for rel in stale if rel not in behind]
+            if behind:
+                notes.append('build note: the price config holds a price or a weekly cap that %s do not show yet; '
+                             'run python3 build.py to show it' % ', '.join(behind))
+            PRICE, CAP = config()
+        for n in notes:
+            print(n)
         if stale:
             print('build.py --check: out of date: ' + ', '.join(stale))
             sys.exit(1)
         print('build.py --check: up to date (sitemap.xml lists %d pages; %d footers; price %s; weekly cap %s)'
-              % (len(SITEMAP), len(FOOTED), 'not set, so no number shows' if not PRICE_PER_MONTH_BEHIND.strip()
-                 else '$' + PRICE_PER_MONTH_BEHIND.strip(), 'not set' if not WEEKLY_CAP.strip() else WEEKLY_CAP.strip()))
+              % (len(SITEMAP), len(FOOTED), 'not set, so no number shows' if not PRICE else '$' + PRICE,
+                 'not set' if not CAP else CAP))
         return
     for rel in stale:
         with open(os.path.join(ROOT, rel), 'w', encoding='utf-8', newline='\n') as f:

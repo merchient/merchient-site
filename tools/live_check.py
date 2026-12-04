@@ -62,6 +62,7 @@ LIVE_FILES = {
     'proof/index.html', 'tools/make_proof.py',  # R2: /proof/, its figures read from the practice lane's grade files
     'tools/prepush.py',  # R2: the one command before every push
     'tools/trust_check.py',  # R3: every sentence of the trust pages traced
+    'tools/trust_trace.py',  # R3: the trace itself
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
