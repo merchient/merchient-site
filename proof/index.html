@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we check our own work · Merchient</title>
+<meta name="description" content="What we measure on every catch-up, and the latest figures from our practice papers: made-up businesses built by our own generator, with a locked set run once. Not measured yet: a real firm's papers.">
+<link rel="canonical" href="https://merchient.com/proof/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<!-- Paste R2 (4 Dec 2026), stage 2. Everything between the proof markers is written by tools/make_proof.py from the
+     practice lane's grade files; no figure is typed. python3 -I tools/make_proof.py --check reads each figure on this
+     page and recomputes it from the grade file it names. -->
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">Merchient</a>
+  </div>
+</header>
+
+<main id="main" class="legal">
+  <div class="wrap wide">
+    <p class="kicker">For accounting firms</p>
+    <h1>How we check our own work</h1>
+    <p class="lede">Before we touch a firm's papers, we measure our work on businesses we made up, with answer keys. These are the latest figures, read by a script from the grade files, never typed. The three-month test comes first, because it is what a firm gets first.</p>
+    <!-- proof -->
+    <div class="made-up">
+      <p><strong>Every figure here comes from made-up businesses, built by our own generator.</strong> They are our practice papers, each with an answer key we wrote. A locked set is run once: its keys stay sealed until the run is graded, and the job is not changed after it. Not measured yet: a real firm's papers.</p>
+    </div>
+    <h2>What we measure</h2>
+    <ul>
+      <li><strong>Every account, every month:</strong> it ties to the bank statement to the cent, or the difference is named with its cause.</li>
+      <li><strong>Categories:</strong> each line in the right category, counted by lines and by dollars.</li>
+      <li><strong>Planted problems:</strong> the mistakes the generator hid in the papers, such as duplicates, transfers booked as income or payroll booked net, found or missed.</li>
+      <li><strong>Questions instead of guesses:</strong> lines nobody could settle from the papers, asked or guessed.</li>
+      <li><strong>Also:</strong> right lines we changed wrongly, and minutes from the papers to a checked result.</li>
+    </ul>
+    <p>Our bar, as the grader states it: every account-month reconciled or named exactly; categories &gt;= 98% by count; categories &gt;= 99.5% by dollars; planted items found &gt;= 95%; false fixes &lt;= 0.5% of lines; zero must-ask items guessed.</p>
+    <h2>The three-month test</h2>
+    <div class="rb-wrap">
+      <table class="rb proof">
+        <thead><tr><th scope="col">Set</th><th scope="col">Made-up businesses</th><th scope="col">Account-months tied, or the difference named</th><th scope="col">Lines in the right category</th><th scope="col">Dollars in the right category</th><th scope="col">Planted problems found</th><th scope="col">Questions asked instead of guesses</th><th scope="col">Right lines changed wrongly</th><th scope="col">Minutes from papers to a checked result</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Set">Practice</td><td data-label="Made-up businesses" data-figure="three.practice.businesses">3</td><td data-label="Account-months tied, or the difference named" data-figure="three.practice.am">21 of 21</td><td data-label="Lines in the right category" data-figure="three.practice.cat">99.94% (1663 of 1664)</td><td data-label="Dollars in the right category" data-figure="three.practice.dollars">99.99%</td><td data-label="Planted problems found" data-figure="three.practice.found">38 of 38</td><td data-label="Questions asked instead of guesses" data-figure="three.practice.asked">26 of 26 asked; 0 guessed</td><td data-label="Right lines changed wrongly" data-figure="three.practice.false">0 of 1664 lines</td><td data-label="Minutes from papers to a checked result" data-figure="three.practice.minutes">1.5 to 2.0</td></tr>
+          <tr><td data-label="Set">Locked, run once</td><td data-label="Made-up businesses" data-figure="three.locked.businesses">1</td><td data-label="Account-months tied, or the difference named" data-figure="three.locked.am">9 of 9</td><td data-label="Lines in the right category" data-figure="three.locked.cat">99.83% (589 of 590)</td><td data-label="Dollars in the right category" data-figure="three.locked.dollars">99.94%</td><td data-label="Planted problems found" data-figure="three.locked.found">10 of 11</td><td data-label="Questions asked instead of guesses" data-figure="three.locked.asked">6 of 6 asked; 0 guessed</td><td data-label="Right lines changed wrongly" data-figure="three.locked.false">0 of 590 lines</td><td data-label="Minutes from papers to a checked result" data-figure="three.locked.minutes">2.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>The full catch-up</h2>
+    <div class="rb-wrap">
+      <table class="rb proof">
+        <thead><tr><th scope="col">Set</th><th scope="col">Made-up businesses</th><th scope="col">Account-months tied, or the difference named</th><th scope="col">Lines in the right category</th><th scope="col">Dollars in the right category</th><th scope="col">Planted problems found</th><th scope="col">Questions asked instead of guesses</th><th scope="col">Right lines changed wrongly</th><th scope="col">Minutes from papers to a checked result</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Set">Practice</td><td data-label="Made-up businesses" data-figure="full.practice.businesses">10</td><td data-label="Account-months tied, or the difference named" data-figure="full.practice.am">384 of 384</td><td data-label="Lines in the right category" data-figure="full.practice.cat">99.98% (16362 of 16365)</td><td data-label="Dollars in the right category" data-figure="full.practice.dollars">99.99%</td><td data-label="Planted problems found" data-figure="full.practice.found">194 of 197</td><td data-label="Questions asked instead of guesses" data-figure="full.practice.asked">60 of 60 asked; 0 guessed</td><td data-label="Right lines changed wrongly" data-figure="full.practice.false">0 of 16365 lines</td><td data-label="Minutes from papers to a checked result" data-figure="full.practice.minutes">1.4 to 2.9</td></tr>
+          <tr><td data-label="Set">Locked, run once</td><td data-label="Made-up businesses" data-figure="full.locked.businesses">5</td><td data-label="Account-months tied, or the difference named" data-figure="full.locked.am">192 of 192</td><td data-label="Lines in the right category" data-figure="full.locked.cat">97.73% (6380 of 6528)</td><td data-label="Dollars in the right category" data-figure="full.locked.dollars">98.92%</td><td data-label="Planted problems found" data-figure="full.locked.found">97 of 99</td><td data-label="Questions asked instead of guesses" data-figure="full.locked.asked">56 of 56 asked; 0 guessed</td><td data-label="Right lines changed wrongly" data-figure="full.locked.false">6 of 6528 lines</td><td data-label="Minutes from papers to a checked result" data-figure="full.locked.minutes">1.8 to 2.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="proof-miss">The locked full catch-up missed our category bar (97.73% of lines against 98%, 98.92% of dollars against 99.5%): of its 148 lines in the wrong category, 134 were SQUARELINE PAYOUT lines of one made-up landscaper, filed as Sales where its answer key says Service revenue, and 12 were ACH DEBIT STERILEWAVE WASTE SERVICES lines of one made-up medical practice, filed as Cleaning and janitorial where its answer key says Repairs and maintenance or Utilities.</p>
+    <h2>What has not been measured yet</h2>
+    <p>A real firm's papers. Every figure on this page comes from businesses our generator made up, with answer keys we wrote. Real statements may hold layouts, scans and mistakes these do not.</p>
+    <h2>Where these figures come from</h2>
+    <p class="proof-built">Built on 04 Dec 2026 10:14 IST by <code>tools/make_proof.py</code>, from the practice lane's own grade files, read as they were:</p>
+    <ul class="proof-files">
+      <li><code>delivery/results/k1_locked/grade.json</code>, written 04 Dec 2026 09:04 IST, sha256 fc41ba5e5c7ac5f8</li>
+      <li><code>delivery/results/k1_practice_r2/grade.json</code>, written 04 Dec 2026 08:47 IST, sha256 3607393fb5088ad1</li>
+      <li><code>delivery/results/k1_three_month/grade.json</code>, written 04 Dec 2026 08:47 IST, sha256 1b886f183bec2025</li>
+    </ul>
+    <!-- /proof -->
+    <p><a href="../samples/year-cleanup/">A two-page sample on two made-up businesses</a> · <a href="../test-us/">Test us at no charge on 3 months of one client</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.</p>
+    <nav class="footer-links" aria-label="Site"><a href="../cleanup/">Catch-up and cleanup</a> <a href="../test-us/">Test us</a> <a href="./" aria-current="page">How we check our work</a> <a href="../blackout/">Black out names</a> <a href="../your-data/">Your data</a> <a href="../nda/">Confidentiality agreement</a> <a href="../consent/">Client consent</a> <a href="../samples/">Sample</a> <a href="../privacy/">Privacy</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

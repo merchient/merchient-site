@@ -696,3 +696,9 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 @media (max-width: 720px) {
   .rb.ties td[data-label]:not(:first-child) { display: inline-block; margin-right: 14px; }
 }
+/* R2: /proof/ (the figures from the practice lane's grade files) */
+.rb.proof { font-size: var(--t-xs); }
+.rb.proof thead th { font-size: .62rem; }
+.proof-miss { padding: 10px 12px; border-left: 6px solid var(--accent); background: var(--label); font-weight: 700; }
+.proof-built, .proof-files { color: var(--muted); font-size: var(--t-s); }
+.proof-files code, .proof-built code { font-size: .92em; overflow-wrap: anywhere; }

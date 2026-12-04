@@ -59,6 +59,7 @@ LIVE_FILES = {
     # AUDIT changes: the blackout proof as a script, and every check in one command
     'tools/blackout_check.py', 'tools/blackout_check.js', 'tools/check.py',
     'tools/make_sample.py',  # R2: the site's sample, from the practice lane's facts
+    'proof/index.html', 'tools/make_proof.py',  # R2: /proof/, its figures read from the practice lane's grade files
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page

@@ -58,6 +58,7 @@ EXPECTED = [
     'See a two-page sample on two made-up businesses from our practice papers: a three-month test and a full catch-up.',
     'How you check us',
     'If you chose a client you already finished, compare ours with your own books.',
+    'How we check our own work: what we measure, and the latest figures from our practice papers.',  # R2 /proof/
     'Our software does the first pass. Akhil Varma, our founder, checks every result before it goes back to you.',
     'Your reviewer approves every result. We do not prepare or file returns, and we do not give advice.',
     'What it costs',
@@ -75,7 +76,7 @@ EXPECTED = [
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),
 ]
-ALLOWED = ('cleanup/', 'test-us/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/')
+ALLOWED = ('cleanup/', 'test-us/', 'proof/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/')
 H2 = 9
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
