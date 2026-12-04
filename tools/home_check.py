@@ -79,7 +79,7 @@ EXPECTED = [
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),
 ]
-ALLOWED = ('cleanup/', 'tax-firms/', 'bookkeeping-firms/', 'test-us/', 'proof/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/', 'terms/')  # R3: terms; R5: the two kinds of firm
+ALLOWED = ('cleanup/', 'tax-firms/', 'bookkeeping-firms/', 'test-us/', 'proof/', 'questions/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/', 'terms/')  # R3: terms; R5: the two kinds of firm
 H2 = 9
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',

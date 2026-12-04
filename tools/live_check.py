@@ -65,6 +65,7 @@ LIVE_FILES = {
     'tools/trust_trace.py',  # R3: the trace itself
     'watch/index.html', 'tools/make_job_walk.py',  # R3b: watch one job, step by step
     'tax-firms/index.html', 'bookkeeping-firms/index.html', 'tools/kinds_check.py',  # R5: a page for each kind of firm
+    'questions/index.html', 'tools/make_questions.py', 'tools/questions.json',  # R5: the hard questions
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
