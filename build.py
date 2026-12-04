@@ -38,21 +38,23 @@ PRICE_PER_MONTH_BEHIND = ''  # Akhil's to set, in dollars per month behind ('120
 WEEKLY_CAP = ''  # Akhil's to set, a whole number of jobs a week ('5'); empty shows nothing
 PRICE_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', 'config', 'cleanup-prices.json')
 
-SITEMAP = ('', 'cleanup/', 'test-us/', 'watch/', 'proof/', 'blackout/', 'your-data/', 'nda/', 'consent/', 'privacy/', 'terms/')
+SITEMAP = ('', 'cleanup/', 'tax-firms/', 'bookkeeping-firms/', 'test-us/', 'watch/', 'proof/', 'blackout/', 'your-data/', 'nda/', 'consent/', 'privacy/', 'terms/')
 NAV = (('cleanup/', 'Catch-up and cleanup'), ('test-us/', 'Test us'), ('proof/', 'How we check our work'), ('blackout/', 'Black out names'), ('your-data/', 'Your data'),
        ('nda/', 'Confidentiality agreement'), ('consent/', 'Client consent'), ('samples/', 'Sample'), ('privacy/', 'Privacy'), ('terms/', 'Terms'))
 FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index.html', 'blackout/index.html', 'your-data/index.html',
           'nda/index.html',
           'consent/index.html', 'samples/index.html',
-          'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', 'watch/index.html', '404.html')
-PRICED = ('index.html', 'cleanup/index.html', 'terms/index.html')
-CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'terms/index.html')
+          'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', 'watch/index.html', '404.html',
+          'tax-firms/index.html', 'bookkeeping-firms/index.html')  # R5, stage 2: a page for each kind of firm
+KINDS = ('tax-firms/index.html', 'bookkeeping-firms/index.html')  # R5, stage 2
+PRICED = ('index.html', 'cleanup/index.html', 'terms/index.html') + KINDS
+CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'terms/index.html') + KINDS
 # R4, stage 2: which of Anthropic's terms a firm's files run under, said once and the same on every page that speaks of
 # them, from the accounts lane's setting (config/cleanup-agreement.json "anthropic_terms": open, personal or commercial;
 # read only). The facts per case are the research lane's reading of Anthropic's pages of 4 Dec 2026, in the words of the
 # accounts lane's agreement, section 8. "Used only for your job" is said only in the case that makes it true.
 TERMS_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', 'config', 'cleanup-agreement.json')
-TERMED = ('index.html', 'cleanup/index.html', 'privacy/index.html', 'your-data/index.html', 'terms/index.html')
+TERMED = ('index.html', 'cleanup/index.html', 'privacy/index.html', 'your-data/index.html', 'terms/index.html') + KINDS
 TERMS = {
     'open': "Which of Anthropic's terms your files run under, its personal-plan terms with model training off or its "
             "commercial terms, is not decided yet, and we tell you in writing which one before you send any file.",

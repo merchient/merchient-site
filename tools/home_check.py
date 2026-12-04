@@ -45,9 +45,11 @@ EXPECTED = [
     'If you prepare returns',
     'A client who comes in months behind holds up the return until the books are caught up. We catch them up in 48 '
     'hours, so the return can go ahead.',
+    'More for firms that prepare returns',  # R5, stage 2
     'If bookkeeping is your main service',
     'A catch-up client months behind takes the hours of several regular ones. We do the catch-up in 48 hours; you '
     'review it and bill it.',
+    'More for bookkeeping firms',  # R5, stage 2
     'What you send',
     "The bank and card statements for each month behind, and your chart of accounts, with names covered. If the client "
     "has a payroll register or a card-processor payout report, send that too. For the test we do not need the client's "
@@ -77,7 +79,7 @@ EXPECTED = [
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),
 ]
-ALLOWED = ('cleanup/', 'test-us/', 'proof/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/', 'terms/')  # R3: terms
+ALLOWED = ('cleanup/', 'tax-firms/', 'bookkeeping-firms/', 'test-us/', 'proof/', 'blackout/', 'nda/', 'your-data/', 'consent/', 'samples/year-cleanup/', 'samples/', 'privacy/', 'terms/')  # R3: terms; R5: the two kinds of firm
 H2 = 9
 OLD_NAMES = ('rescue', 'claims-watch', 'pricing', 'agencies', 'founder', 'method', 'cases', 'ingredients', 'index',
              'winning-lines', 'scan', 'start', 'connect', 'findings', 'privacy', 'terms', 'security', 'data-deletion',
