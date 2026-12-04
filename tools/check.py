@@ -22,6 +22,8 @@ Runs, in order, and exits 1 if any fails:
                                             sentence; reads only this folder (a change in the content lane's file is a note)
   python3 -I tools/make_security.py --check /security/: every sentence is the accounts lane's security plan, word for word,
                                             every "not yet" of the plan is on it, no "to confirm" line is (a newer plan is a note)
+  python3 -I tools/phone_check.py           every page fits a phone (viewport, zoom, tables that stack, nothing behind a
+                                            second tap) and nothing tracks (R5)
   python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
 """
 import os
@@ -46,6 +48,7 @@ def main(argv):
         [PY, '-I', 'tools/kinds_check.py'],
         [PY, '-I', 'tools/make_questions.py', '--check'],
         [PY, '-I', 'tools/make_security.py', '--check'],
+        [PY, '-I', 'tools/phone_check.py'],
         [PY, 'tools/blackout_check.py'] + (['--index'] if '--index' in argv else []),
     ]
     results = []
