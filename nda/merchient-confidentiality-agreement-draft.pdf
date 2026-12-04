@@ -43,7 +43,7 @@ endobj
 endobj
 8 0 obj
 <<
-/Length 5657
+/Length 5692
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -86,58 +86,58 @@ BT 1 0 0 1 0 40 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (2. What is confidential.) Tj /F1
 Q
 Q
 q
-1 0 0 1 52.8 516.6 cm
+1 0 0 1 52.8 504.2 cm
 q
-BT 1 0 0 1 0 40 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (3. How the receiver treats it.) Tj /F1 9.6 Tf ( The receiver uses it only for the purpose in section 1, protects it with at least reasonable) Tj T* (care and no less care than its own confidential information, and shares it only with the people and services that need it) Tj T* (for that purpose. For Merchient, these are Akhil Varma and the software Merchient uses, which runs on Anthropic's) Tj T* (Claude AI service. The receiver is responsible for what they do with it. Merchient never sells the Firm's information.) Tj T* ET
+BT 1 0 0 1 0 52.4 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (3. How the receiver treats it.) Tj /F1 9.6 Tf ( The receiver uses it only for the purpose in section 1, protects it with at least reasonable) Tj T* (care and no less care than its own confidential information, and shares it only with the people and services that need it) Tj T* (for that purpose. For Merchient, the people and services that read it are Akhil Varma and the software Merchient uses,) Tj T* (which runs on Anthropic's Claude AI service. The receiver is responsible for what they do with it. Merchient never sells) Tj T* (the Firm's information.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 474.4 cm
+1 0 0 1 52.8 462 cm
 q
 BT 1 0 0 1 0 27.6 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (4. The Firm's clients.) Tj /F1 9.6 Tf ( The Firm decides what to send and blacks out what Merchient does not need. Akhil Varma) Tj T* (works from India, so what the Firm sends is read outside the United States. The Firm is responsible for any consent its) Tj T* (clients must give first, such as consent under section 7216 of the Internal Revenue Code.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 444.6 cm
+1 0 0 1 52.8 432.2 cm
 q
 BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (5. If the law requires it.) Tj /F1 9.6 Tf ( The receiver may disclose what a law or a court order requires it to disclose, after telling the) Tj T* (sender, where the law allows, so that the sender can object.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 414.8 cm
+1 0 0 1 52.8 402.4 cm
 q
 BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (6. Deleting it.) Tj /F1 9.6 Tf ( When the sender asks, the receiver deletes or returns the sender's information within ____ days and) Tj T* (confirms this in writing.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 385 cm
+1 0 0 1 52.8 372.6 cm
 q
 BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (7. How long.) Tj /F1 9.6 Tf ( This agreement lasts ____ years from its start. The duties in sections 3 to 6 continue for ____ years after) Tj T* (it ends.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 355.2 cm
+1 0 0 1 52.8 342.8 cm
 q
 BT 1 0 0 1 0 15.2 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (8. Nothing else.) Tj /F1 9.6 Tf ( This agreement gives no licence to the other's information and does not oblige either of us to do) Tj T* (business. Changes must be in writing, signed by both.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 337.8 cm
+1 0 0 1 52.8 325.4 cm
 q
 BT 1 0 0 1 0 2.8 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (9. Remedies.) Tj /F1 9.6 Tf ( Money may not be enough to make up for a breach, so the sender may also ask a court to stop it.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 320.4 cm
+1 0 0 1 52.8 308 cm
 q
 BT 1 0 0 1 0 2.8 Tm 12.4 TL /F2 9.6 Tf 0 0 0 rg (10. Law.) Tj /F1 9.6 Tf ( The laws of ____________ govern this agreement.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 52.8 307.4 cm
+1 0 0 1 52.8 295 cm
 Q
 q
-1 0 0 1 50.4 179.4 cm
+1 0 0 1 50.4 167 cm
 q
 0 0 0 rg
 BT /F1 10 Tf 12 TL ET
@@ -259,5 +259,5 @@ trailer
 /Size 9
 >>
 startxref
-6701
+6736
 %%EOF

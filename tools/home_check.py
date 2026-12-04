@@ -30,8 +30,8 @@ TRUE_SENTENCE = ("Your files are read by our software, which runs on Anthropic's
 PRICE = build.PRICE_PER_MONTH_OF_BOOKS.strip()
 EXPECTED = [
     'Year-end cleanup for accounting firms',
-    'When a client arrives with a year of messy books, we clean them and reconcile them to the bank statements to the '
-    'cent. Your reviewer approves every result.',
+    'When a client arrives with a year of messy books, we clean them and reconcile them to the bank statements. '
+    'Your reviewer approves every result.',
     'Test us on work you already finished',
     OFFER,
     'The first file is free. We sign a confidentiality agreement before you send it.',
@@ -40,7 +40,7 @@ EXPECTED = [
     "The client's bank and card statements for the year, and the books as they reached you. For the test, black out "
     'the names and keep your finished version.',
     'What comes back',
-    'The books, reconciled to the bank statements to the cent. What the papers cannot settle comes back to you as a '
+    'The books, reconciled to the bank statements. What the papers cannot settle comes back to you as a '
     'question, not a guess.',
     'See an example on a made-up client. It shows one month; the full-year sample is not ready yet.',
     'How you check us',

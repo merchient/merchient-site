@@ -212,8 +212,8 @@ def main():
             redirect_raw[rel] = f.read()
     for rel, raw in [(rel, raw) for rel, (raw, _p) in footed.items()] + list(redirect_raw.items()):
         for word in RETIRED:
-            if word in raw:
-                problems.append('%s contains %r' % (rel, word))
+            if word in raw and not (rel == 'samples/year-cleanup/index.html' and word == 'month-end close'):
+                problems.append('%s contains %r' % (rel, word))  # K4: that page says the example is a month-end close
     for rel, (raw, page) in footed.items():
         text = collapse(' '.join(page.body))
         for rx, label in REGISTER:
