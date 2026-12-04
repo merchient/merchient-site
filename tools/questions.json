@@ -3,7 +3,7 @@
  "source_sha256": "d5c3ddd4a84cc59c13de8b37cb3b1e6ecedd91e335ff775ed1106fc98a64104d",
  "source_written": "04 Dec 2026 11:33",
  "qa_table": "merchient-qa/state/cleanup/judged.tsv",
- "qa_read": "04 Dec 2026 23:22",
+ "qa_read": "04 Dec 2026 23:27",
  "questions": [
   {
    "n": 1,
@@ -346,30 +346,30 @@
    "n": 18,
    "raised": 84,
    "question": "Has any real firm used this? Can we call one? Do you have a client list?",
-   "version": "Write",
-   "why": null,
-   "answer": "No. We are a new service that does catch-up work for small firms, and no real firm's files have been through it yet; every result so far is on made-up businesses. References and a client list: we do not have that yet. That is why the test is at no charge, on your own client, against your own books.",
+   "version": "Say",
+   "why": "its written answer ends 'on your own client, against your own books', which holds only for a client whose catch-up the firm already finished; the spoken answer says to choose that client to check us",
+   "answer": "No. We're a new service, and no real firm's files have been through it yet. References: we do not have that yet. So test us on a bookkeeping-only client you already finished, and check us against your own books.",
    "sentences": [
     [
      "No.",
      []
     ],
     [
-     "We are a new service that does catch-up work for small firms, and no real firm's files have been through it yet; every result so far is on made-up businesses.",
+     "We're a new service, and no real firm's files have been through it yet.",
      [
       "a promise we can keep"
      ]
     ],
     [
-     "References and a client list: we do not have that yet.",
+     "References: we do not have that yet.",
      [
       "a promise we can keep"
      ]
     ],
     [
-     "That is why the test is at no charge, on your own client, against your own books.",
+     "So test us on a bookkeeping-only client you already finished, and check us against your own books.",
      [
-      "true and shown"
+      "a promise we can keep"
      ]
     ]
    ]
@@ -379,7 +379,7 @@
   {
    "n": 5,
    "question": "Who sees our clients' files, and where do they sit?",
-   "reason": "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it"
+   "reason": "both answers say what Anthropic keeps is not known yet ('What Anthropic keeps: we do not have that yet'; 'What Anthropic keeps, and how long: we do not have that yet'); section 8 of our agreement now says it under each of Anthropic's terms"
   },
   {
    "n": 9,
@@ -389,7 +389,7 @@
   {
    "n": 10,
    "question": "How right are the categories, not just the ties?",
-   "reason": "its written answer gives category figures /proof/ no longer shows (99.83 to 100 percent; 83.6 percent), and its spoken answer promises our categories next to the firm's, which needs the firm's own finished books"
+   "reason": "its written answer gives a three-month range (99.83 to 100 percent of lines) that /proof/'s three-month sets (98.24 to 99.83 percent) no longer support, and a full-year figure (83.6 percent) /proof/ does not show; and its spoken answer promises our categories next to the firm's, which needs the firm's own finished books"
   },
   {
    "n": 13,
@@ -399,7 +399,7 @@
   {
    "n": 14,
    "question": "Why do client files go through your cold-email tool? Can we use only an upload link?",
-   "reason": "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it"
+   "reason": "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it under each of Anthropic's terms"
   },
   {
    "n": 17,

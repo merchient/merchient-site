@@ -41,15 +41,21 @@ SAY = {  # question -> why its written answer is not used (R5's evidence review,
        "papers to a checked result, so the spoken answer, which gives no figure, is used",
     12: "its written answer promises 'the comparison page', which is made only when the firm sends its own finished "
         "books, and no page of the site names it; the spoken answer says the firm checks us against its own books",
+    18: "its written answer ends 'on your own client, against your own books', which holds only for a client whose "
+        "catch-up the firm already finished; the spoken answer says to choose that client to check us",
 }
 LEFT_OUT = {  # question -> why neither answer is used
-    5: "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it",
+    5: "both answers say what Anthropic keeps is not known yet ('What Anthropic keeps: we do not have that yet'; 'What "
+       "Anthropic keeps, and how long: we do not have that yet'); section 8 of our agreement now says it under each of "
+       "Anthropic's terms",
     9: "both answers say our confidentiality agreement still has blanks; the agreement on /nda/ (the accounts lane's, "
        "R4) has none",
-    10: "its written answer gives category figures /proof/ no longer shows (99.83 to 100 percent; 83.6 percent), and "
-        "its spoken answer promises our categories next to the firm's, which needs the firm's own finished books",
+    10: "its written answer gives a three-month range (99.83 to 100 percent of lines) that /proof/'s three-month sets "
+        "(98.24 to 99.83 percent) no longer support, and a full-year figure (83.6 percent) /proof/ does not show; and its "
+        "spoken answer promises our categories next to the firm's, which needs the firm's own finished books",
     13: "both answers say a practice result carried 5 to 14 questions; the practice lane's results carry 5 to 17",
-    14: "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it",
+    14: "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it "
+        "under each of Anthropic's terms",
     17: "both answers say a fixed number of days in the agreement and what Anthropic keeps are not there yet; the "
         "agreement now says 7 days (section 7) and what Anthropic keeps (section 8)",
 }
