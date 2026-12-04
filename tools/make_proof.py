@@ -99,7 +99,7 @@ def left_out(job, row):
         n = sum(p['am_total'] - p['am_ok'] for p in missed)
         tail = '; one of them, a %s, left %d account-month%s neither tied nor named' % (
             KINDS.get(missed[0]['kind'], missed[0]['kind'].replace('_', ' ')), n, '' if n == 1 else 's')
-    return ('This row counts only the businesses sent statements alone, as the test is sold: %d practice businesses that '
+    return ('The practice row counts only the businesses sent statements alone, as the test is sold: %d practice businesses that '
             'also came with books are left out (%s)%s.' % (len(out), ', '.join(sorted(p['id'] for p in out)), tail))
 
 
