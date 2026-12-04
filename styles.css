@@ -689,3 +689,10 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 @media (max-width: 720px) { .rb caption { display: block; } }
 /* K4b: the weekly cap line (written by build.py when WEEKLY_CAP is set) */
 .cap-line { font-weight: 800; }
+/* K4b: the practice lane's sample on /samples/year-cleanup/: its made-up line and the break between its two pages */
+.doc-note { font-style: italic; }
+.doc-break { margin: 30px 0 18px; border: 0; border-top: 2px dashed var(--ink); }
+.legal .sample-doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+@media (max-width: 720px) {
+  .rb.ties td[data-label]:not(:first-child) { display: inline-block; margin-right: 14px; }
+}

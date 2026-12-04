@@ -18,8 +18,8 @@ Exits 0 only when every check holds; prints one line per check.
      and is noindex.
   7. The privacy page says what it should, and nothing else.
   8. Each redirect page is noindex, a meta refresh to its target, one plain link to it, and no other text.
-  9. /cleanup/'s table is the one-month example's reconciliation table: its cells, in order, are a run of words in
-     samples/month-end-close.pdf (read by tools/samples_check.py's reader), so every figure in it comes from the PDF.
+  9. /cleanup/'s table is the sample's page-1 table: its cells, in order, are a run of words in
+     samples/year-cleanup-sample.pdf (read by tools/samples_check.py's plain reader), so every cell comes from the PDF.
  10. The drafts for a lawyer: /nda/ and nda/merchient-confidentiality-agreement-draft.pdf say the same words in the same
      order (tools/make_nda_pdf.py's reader), the PDF is one page, and both start "Draft: to be read by a lawyer before
      use"; /consent/ starts with that line and "This is not legal advice." Links out of the site only to the official
@@ -46,7 +46,7 @@ LIVE_FILES = {
     'fonts/archivo-latin-wght-normal.woff2', 'fonts/archivo-narrow-latin-700-normal.woff2',
     'tools/home_check.py', 'tools/live_check.py', 'tools/samples_check.py',
     'index.html', '404.html', 'privacy/index.html', 'privacy.html', 'terms.html', 'data-deletion.html',
-    'samples/index.html', 'samples/month-end-close.pdf', 'samples/month-end-close/index.html',
+    'samples/index.html', 'samples/year-cleanup-sample.pdf', 'samples/month-end-close/index.html',
     'accounting/index.html', 'how-it-works/index.html', 'your-data/index.html', 'founding/index.html',
     # AUDIT changes: /insurance/, the renewal sample (page, PDF, image) and the month-end page image are no longer
     # published; /founding/ is a redirect page
@@ -61,11 +61,11 @@ LIVE_FILES = {
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
-OLD = ('insurance/', 'founding/', 'renewal-policy-check', 'month-end-close-page-1')  # never linked from a footed page
+OLD = ('insurance/', 'founding/', 'renewal-policy-check', 'month-end-close')  # never linked from a footed page
 REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/privacy/', 'data-deletion.html': '/privacy/',
              'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/',
              'samples/month-end-close/index.html': '/samples/year-cleanup/', 'founding/index.html': '/cleanup/'}
-REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Catch-up and cleanup', '/samples/year-cleanup/': 'One-month illustration'}
+REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Catch-up and cleanup', '/samples/year-cleanup/': 'Catch-up sample'}
 EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; nothing is loaded from them
     'https://www.law.cornell.edu/uscode/text/26/7216',
     'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301',
@@ -326,7 +326,7 @@ def main():
 
     # 9. /cleanup/'s table comes from the one-month example's PDF
     raw, page = footed['cleanup/index.html']
-    body, _foot, _n = samples_check.pdf_text(os.path.join(ROOT, 'samples/month-end-close.pdf'))
+    body, _foot, _n = samples_check.pdf_text_plain(os.path.join(ROOT, 'samples/year-cleanup-sample.pdf'))
     run = ' '.join(page.cells).split()
     pdf = ' '.join(body)
     problems = []
@@ -335,7 +335,7 @@ def main():
     elif ' %s ' % ' '.join(run) not in ' %s ' % pdf:
         problems.append('the table cells are not a run of words in the PDF: %r' % ' '.join(run))
     figures = samples_check.FIGURE.findall(' '.join(run))
-    check('cleanup: the table (%d cells, %d figures) is a run of words in samples/month-end-close.pdf'
+    check('cleanup: the table (%d cells, %d figures) is a run of words in samples/year-cleanup-sample.pdf'
           % (len(page.cells), len(figures)), problems)
 
     # 10. the drafts for a lawyer: the agreement's page and PDF say the same words on one page; both drafts say so

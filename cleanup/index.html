@@ -19,9 +19,8 @@
 <body>
 
 <!-- Paste K4, changed by Akhil's AUDIT changes (4 Dec 2026): the page the emails link to. The test is three months of one
-     client from statements and the chart of accounts. The table is the one-month illustration's
-     (samples/month-end-close.pdf, page 1), checked figure by figure by tools/live_check.py; the practice lane's catch-up
-     sample is not built yet (reports/2026-12-04-K4.md, NOT VERIFIED). -->
+     client from statements and the chart of accounts. The table is the practice lane's sample's (page 1,
+     samples/year-cleanup-sample.pdf), checked cell by cell against the PDF by tools/live_check.py. -->
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -60,21 +59,22 @@
     </ol>
     <p>The test is at no charge. After it, the catch-up is a flat price per month behind.</p>
     <!-- price --><!-- /price -->
+    <!-- cap --><!-- /cap -->
 
-    <h2>What comes back: a one-month illustration</h2>
-    <p>Our catch-up sample is not ready yet. Until it is, here is a one-month illustration on an invented client, a made-up dental practice: each account tied to its statement for November 2026. It is not a result of our catch-up work.</p>
+    <h2>What comes back: a sample</h2>
+    <p>A sample on a made-up business from our practice papers: three months behind, from the bank and card statements alone. Each account, each month, against the bank statement:</p>
     <div class="rb-wrap">
-      <table class="rb">
-        <caption>One-month illustration, invented client: each account tied to its statement</caption>
-        <thead><tr><th scope="col">Account</th><th scope="col" class="num">Transactions</th><th scope="col" class="num">Opening balance</th><th scope="col" class="num">Book balance, 30 Nov</th><th scope="col" class="num">Statement, 30 Nov</th><th scope="col" class="num">Difference</th></tr></thead>
+      <table class="rb ties">
+        <caption>Sample, made-up business: each month against the bank statement</caption>
+        <thead><tr><th scope="col">Account</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th></tr></thead>
         <tbody>
-          <tr><td data-label="Account">Operating account</td><td data-label="Transactions" class="num">57</td><td data-label="Opening balance" class="num">$48,210.55</td><td data-label="Book balance, 30 Nov" class="num">$69,140.34</td><td data-label="Statement, 30 Nov" class="num">$69,140.34</td><td data-label="Difference" class="num diff">$0.00</td></tr>
-          <tr><td data-label="Account">Payroll account</td><td data-label="Transactions" class="num">9</td><td data-label="Opening balance" class="num">$1,204.16</td><td data-label="Book balance, 30 Nov" class="num">$2,037.60</td><td data-label="Statement, 30 Nov" class="num">$2,037.60</td><td data-label="Difference" class="num diff">$0.00</td></tr>
-          <tr><td data-label="Account">Business credit card</td><td data-label="Transactions" class="num">146</td><td data-label="Opening balance" class="num">-$2,817.30</td><td data-label="Book balance, 30 Nov" class="num">-$10,070.07</td><td data-label="Statement, 30 Nov" class="num">-$10,070.07</td><td data-label="Difference" class="num diff">$0.00</td></tr>
+          <tr><td data-label="Account">Savings 1409</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
+          <tr><td data-label="Account">Operating checking 2582</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
+          <tr><td data-label="Account">Business credit card 3170</td><td data-label="Jan">ties</td><td data-label="Feb">ties</td><td data-label="Mar">ties</td></tr>
         </tbody>
       </table>
     </div>
-    <p><a href="../samples/year-cleanup/">The whole illustration</a>: what was found, the entries proposed and the questions for the client.</p>
+    <p><a href="../samples/year-cleanup/">The whole sample</a>: what the firm sent, what we fixed, the questions we would ask, how we checked it and how long it took, and a full catch-up of 12 months.</p>
 
     <h2>What we do not do</h2>
     <ul>
@@ -95,7 +95,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.</p>
-    <nav class="footer-links" aria-label="Site"><a href="./" aria-current="page">Catch-up and cleanup</a> <a href="../test-us/">Test us</a> <a href="../blackout/">Black out names</a> <a href="../your-data/">Your data</a> <a href="../nda/">Confidentiality agreement</a> <a href="../consent/">Client consent</a> <a href="../samples/">Illustration</a> <a href="../privacy/">Privacy</a></nav>
+    <nav class="footer-links" aria-label="Site"><a href="./" aria-current="page">Catch-up and cleanup</a> <a href="../test-us/">Test us</a> <a href="../blackout/">Black out names</a> <a href="../your-data/">Your data</a> <a href="../nda/">Confidentiality agreement</a> <a href="../consent/">Client consent</a> <a href="../samples/">Sample</a> <a href="../privacy/">Privacy</a></nav>
   </div>
 </footer>
 

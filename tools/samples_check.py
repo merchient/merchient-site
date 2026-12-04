@@ -32,12 +32,13 @@ from collections import Counter
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLES = (  # AUDIT changes: the renewal sample is no longer published; until the practice lane's catch-up sample
-           # exists, the year-cleanup page is a one-month illustration
-           ('samples/month-end-close.pdf', 'samples/year-cleanup/index.html', 'It is not advice.'),)
+SAMPLES = (  # K4b: the practice lane's catch-up sample (page 1 the three-month test, page 2 a full catch-up), copied
+           # unchanged from ~/code/merchient-practice/delivery/samples/year-cleanup-sample.pdf; read 'plain' (every
+           # string in drawing order, the bullet character dropped, no footer line)
+           ('samples/year-cleanup-sample.pdf', 'samples/year-cleanup/index.html', 'It is not advice.', 'plain'),)
 INDEX = 'samples/index.html'
-INDEX_LINKS = ('year-cleanup/', 'month-end-close.pdf')  # paste K4: the accounting sample only
-INDEX_NOT = ('renewal-policy-check', 'month-end-close/')
+INDEX_LINKS = ('year-cleanup/', 'year-cleanup-sample.pdf')  # K4b: the catch-up sample only
+INDEX_NOT = ('renewal-policy-check', 'month-end-close')
 FIGURE = re.compile(r'[-+]?\$?\d[\d,]*(?:\.\d+)?%?')
 STREAM = re.compile(rb'/Filter \[ /ASCII85Decode /FlateDecode \] /Length (\d+)\s*>>\s*stream\r?\n')
 STRING = re.compile(rb'\(((?:\\.|[^\\)])*)\)\s*Tj')
@@ -75,6 +76,13 @@ def pdf_pages(path):
         text = zlib.decompress(base64.a85decode(data))
         pages.append([unescape(s) for s in STRING.findall(text)])
     return pages
+
+
+def pdf_text_plain(path):
+    """(words of all pages in drawing order, None, page count): for PDFs with no footer line (the practice lane's
+    sample). The bullet character ReportLab draws before a list item (\\x7f in its encoding) is not a word."""
+    pages = pdf_pages(path)
+    return words(' '.join(t.replace('\x7f', ' ') for page in pages for t in page)), None, len(pages)
 
 
 def words(text):
@@ -183,12 +191,12 @@ def meta_robots(p):
 
 def main(argv):
     if '--dump' in argv:
-        for pdf, _page, _n in SAMPLES:
-            body, foot, n = pdf_text(os.path.join(ROOT, pdf))
+        for pdf, _page, _n, mode in SAMPLES:
+            body, foot, n = (pdf_text_plain if mode == 'plain' else pdf_text)(os.path.join(ROOT, pdf))
             print('#### %s: %d pages, %d words; footer: %s' % (pdf, n, len(body), foot))
             for i, p in enumerate(pdf_pages(os.path.join(ROOT, pdf)), 1):
                 print('-- page %d' % i)
-                for s in p[2:]:
+                for s in (p if mode == 'plain' else p[2:]):
                     print('   ' + s)
         return 0
 
@@ -197,15 +205,18 @@ def main(argv):
     def check(name, problems):
         results.append((name, problems))
 
-    for pdf, rel, advice in SAMPLES:
-        body, foot, n = pdf_text(os.path.join(ROOT, pdf))
+    for pdf, rel, advice, mode in SAMPLES:
+        body, foot, n = (pdf_text_plain if mode == 'plain' else pdf_text)(os.path.join(ROOT, pdf))
         raw, page = read_page(rel)
         doc = words(''.join(page.doc))
         check('%s: the article is %s word for word (%d words, %d pages)' % (rel, pdf, len(body), n),
               [] if doc == body else [first_difference(body, doc)])
         got = ' '.join(''.join(page.foot).split())
-        check('%s: the doc-foot is the PDF footer: "%s"' % (rel, foot),
-              [] if got == foot else ['doc-foot reads %r' % got])
+        if foot is None:
+            check('%s: no doc-foot, as the PDF has no footer line' % rel, [] if not got else ['doc-foot reads %r' % got])
+        else:
+            check('%s: the doc-foot is the PDF footer: "%s"' % (rel, foot),
+                  [] if got == foot else ['doc-foot reads %r' % got])
         a, b = Counter(FIGURE.findall(' '.join(body))), Counter(FIGURE.findall(' '.join(doc)))
         check('%s: the same %d figures (%d distinct) as the PDF, each the same number of times'
               % (rel, sum(a.values()), len(a)),

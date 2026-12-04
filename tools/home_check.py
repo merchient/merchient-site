@@ -54,7 +54,7 @@ EXPECTED = [
     'What comes back',
     'The books for those months: every month tied to the bank statement to the cent, or the difference shown and why. '
     'What the papers cannot settle comes back to you as a question, not a guess. The clock stops while we wait on you.',
-    'See a one-month illustration on an invented client. Our catch-up sample is not ready yet.',
+    'See a sample on a made-up business from our practice papers: a three-month test and a full catch-up.',
     'How you check us',
     'If you chose a client you already finished, compare ours with your own books.',
     'Our software does the first pass. Akhil Varma, our founder, checks every result before it goes back to you.',
@@ -65,6 +65,8 @@ EXPECTED = [
     'Who we are',
     'Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. Our founder, Akhil Varma, works from India.',
     TRUE_SENTENCE,
+    'When you email files, copies also sit in our mailbox and in the inbox of Instantly, the service our emails are '
+    'sent through; when you use our handover link, on its server. Deleting covers every one of them.',  # K4b review
     'The catch-up, step by step · Your data · Client consent for work outside the US',
     'Contact',
     'Reply to the email you received, or write to akhil@merchient.com.',

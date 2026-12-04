@@ -35,7 +35,7 @@ WEEKLY_CAP = ''  # Akhil's to set, a whole number of jobs a week ('5'); empty sh
 
 SITEMAP = ('', 'cleanup/', 'test-us/', 'blackout/', 'your-data/', 'nda/', 'consent/', 'privacy/')
 NAV = (('cleanup/', 'Catch-up and cleanup'), ('test-us/', 'Test us'), ('blackout/', 'Black out names'), ('your-data/', 'Your data'),
-       ('nda/', 'Confidentiality agreement'), ('consent/', 'Client consent'), ('samples/', 'Illustration'), ('privacy/', 'Privacy'))
+       ('nda/', 'Confidentiality agreement'), ('consent/', 'Client consent'), ('samples/', 'Sample'), ('privacy/', 'Privacy'))
 FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'blackout/index.html', 'your-data/index.html',
           'nda/index.html',
           'consent/index.html', 'samples/index.html',
@@ -99,8 +99,8 @@ def built(rel, text):
             sys.exit('build.py: %s needs exactly one <!-- price --> ... <!-- /price --> pair' % rel)
         text = PRICE_RE.sub(lambda m: m.group(1) + price_lines() + m.group(3), text)
     if rel in CAPPED:
-        if len(CAP_RE.findall(text)) != 1:
-            sys.exit('build.py: %s needs exactly one <!-- cap --> ... <!-- /cap --> pair' % rel)
+        if not CAP_RE.findall(text):
+            sys.exit('build.py: %s needs at least one <!-- cap --> ... <!-- /cap --> pair' % rel)
         text = CAP_RE.sub(lambda m: m.group(1) + cap_lines() + m.group(3), text)
     return text
 
