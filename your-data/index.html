@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your data · Merchient</title>
-<meta name="description" content="Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil. They are used only for your job, never sold, and deleted when you ask, from every place a copy sits.">
+<meta name="description" content="Where your files sit and who reads them, how every copy is deleted and how you are told, and what we do not have yet: what Anthropic keeps in writing, a breach clause, insurance, a backup person.">
 <link rel="canonical" href="https://merchient.com/your-data/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2eee3" media="(prefers-color-scheme: light)">
@@ -18,8 +18,9 @@
 </head>
 <body>
 
-<!-- Paste K4 (4 Dec 2026), stage 3. The sentence on who reads the files is the paste's, word for word. Nothing here
-     promises a certification, an audit or a storage location; where files are kept has no source, so it is left out. -->
+<!-- Paste R3 (4 Dec 2026), stage 2: around QA's readers' questions, in the paste's order. Every sentence is traced to
+     a file, or says "not yet", by tools/trust_check.py (TRACE); it also compares the promises with the accounts lane's
+     data sheet once that exists. -->
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -30,35 +31,45 @@
 <main id="main" class="legal">
   <div class="wrap narrow">
     <h1>Your data</h1>
-    <p class="lede">What happens to the files you send us, and who reads them.</p>
+    <p class="lede">Where the files you send us sit, who reads them, how every copy is deleted, and what we do not have yet.</p>
 
-    <h2>Who reads your files</h2>
-    <p>Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil. They are used only for your job, never sold, and deleted when you ask.</p>
+    <h2>Where your files sit, and who reads them</h2>
+    <p>Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil. We use them only for your job and never sell them.</p>
     <p>Akhil Varma, our founder, works from India. Merchient is the trade name of Orbline LLC, registered in Wyoming, USA. So the files you send are read outside the United States.</p>
-
-    <h2>Where copies of your files sit</h2>
     <ul>
       <li><strong>When you email them:</strong> in our mailbox (akhil@merchient.com), and in the inbox of Instantly, the service our emails to firms are sent through, where replies and their attachments also arrive.</li>
       <li><strong>Once our handover link opens, and you use it:</strong> on its server (api.merchient.com, a Google Cloud machine).</li>
       <li><strong>While we work on them:</strong> on Akhil's computer, where our software reads them, and with Anthropic's Claude AI service, which our software sends them to for reading.</li>
     </ul>
+    <p>Akhil's computer has no Time Machine backup, so no backup copy of your files sits there.</p>
+
+    <h2>What Anthropic keeps</h2>
+    <p>What Anthropic keeps of your files, and whether it trains its models on them, is set by Anthropic's terms and our account's settings. We do not have that in writing yet, so we cannot tell you yet.</p>
+
+    <h2>How every copy is deleted</h2>
+    <p>Your files are deleted when you ask. To ask, write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a> and say which files or which job.</p>
+    <p>Deleting covers every copy we hold: in our mailbox, in Instantly's inbox, on the handover link's server and on Akhil's computer. A person deletes each one by hand, from a checklist of those places. Nothing deletes on its own.</p>
+    <p>When every place on the checklist is confirmed, we email you one line: the date, and every place your files were kept.</p>
+    <p>The most days we take is not in writing yet: our confidentiality agreement does not set it yet.</p>
+
+    <h2>If something goes wrong</h2>
+    <p>If your files were seen or taken by someone who should not have them, how soon we tell you is not in writing yet: our confidentiality agreement has no such clause yet.</p>
+
+    <h2>Insurance</h2>
+    <p>We have no insurance yet: no E&amp;O cover and no cyber cover. We do not have a SOC 2 report yet either.</p>
+
+    <h2>If Akhil is away</h2>
+    <p>If Akhil is away, new jobs pause until he is back. There is no backup person yet.</p>
 
     <h2>Before you send anything</h2>
     <ul>
       <li>We sign a confidentiality agreement with your firm first. <a href="../nda/">Read our draft agreement</a>.</li>
-      <li>The test is three months of one client's bank and card statements and your chart of accounts, with names covered. <a href="../test-us/#blackout">How to cover names</a>.</li>
       <li>If a file holds a tax client's information, US rules may require that client's written consent before it goes to someone outside the United States. <a href="../consent/">Client consent</a>.</li>
+      <li>Covering names is one precaution, not the whole answer. <a href="../test-us/#blackout">How to cover names</a>.</li>
     </ul>
 
-    <h2>What we ask for</h2>
-    <p>Only the documents for the job. Nothing goes to your client from us.</p>
-
-    <h2>Deleting your files</h2>
-    <p>Your files are deleted when you ask. Deleting covers every copy we hold: in our mailbox, in Instantly's inbox, on the handover link's server and on Akhil's computer. What Anthropic's service keeps is set by Anthropic's terms, not by us.</p>
-    <p>To ask, write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a> and say which files or which job.</p>
-
-    <h2>What we do not have yet</h2>
-    <p>We do not have a SOC 2 report or E&amp;O cover yet.</p>
+    <h2>What we work from</h2>
+    <p>We never connect to a bank. We work from the statements you send. Nothing goes to your client from us.</p>
 
     <h2>This website</h2>
     <p>This site sets no cookies. It has no forms and no trackers. See <a href="../privacy/">Privacy</a>.</p>

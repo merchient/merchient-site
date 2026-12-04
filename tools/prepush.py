@@ -182,9 +182,10 @@ def main(argv):
     summary = r.stdout[r.stdout.rfind('== summary'):].splitlines()[1:]
     failed = [l for l in summary if not l.startswith('ok')]
     print('   %d of %d checks pass.' % (len(summary) - len(failed), len(summary)))
-    for l in r.stdout.splitlines():  # a note from a check (for now: the practice lane has a newer sample); never a stop
-        if l.startswith('make_sample note:'):
-            print('   Note: ' + l[len('make_sample note:'):].strip())
+    for l in r.stdout.splitlines():  # a check's note (a newer sample, a changed source, no data sheet yet); never a stop
+        m = re.match(r'(\w+) note: (.*)', l)
+        if m:
+            print('   Note (%s): %s' % (m.group(1), m.group(2)))
     if r.returncode != 0 or failed:
         for l in failed:
             print('   ' + l)
