@@ -15,6 +15,7 @@ Runs, in order, and exits 1 if any fails:
   python3 -I tools/make_proof.py --check    every figure on /proof/ recomputed from the grade file it names (the same)
   python3 -I tools/trust_check.py           every sentence of /your-data/ and /terms/ traced to a file or "not yet";
                                             their promises against the accounts lane's data sheet once it exists
+  python3 -I tools/make_job_walk.py --check every figure on /watch/ recomputed from the sample's run; the run is the sample's
   python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
 """
 import os
@@ -35,6 +36,7 @@ def main(argv):
         [PY, '-I', 'tools/make_sample.py', '--check'],
         [PY, '-I', 'tools/make_proof.py', '--check'],
         [PY, '-I', 'tools/trust_check.py'],
+        [PY, '-I', 'tools/make_job_walk.py', '--check'],
         [PY, 'tools/blackout_check.py'] + (['--index'] if '--index' in argv else []),
     ]
     results = []

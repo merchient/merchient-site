@@ -63,6 +63,7 @@ LIVE_FILES = {
     'tools/prepush.py',  # R2: the one command before every push
     'tools/trust_check.py',  # R3: every sentence of the trust pages traced
     'tools/trust_trace.py',  # R3: the trace itself
+    'watch/index.html', 'tools/make_job_walk.py',  # R3b: watch one job, step by step
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page

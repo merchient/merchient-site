@@ -38,13 +38,13 @@ PRICE_PER_MONTH_BEHIND = ''  # Akhil's to set, in dollars per month behind ('120
 WEEKLY_CAP = ''  # Akhil's to set, a whole number of jobs a week ('5'); empty shows nothing
 PRICE_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', 'config', 'cleanup-prices.json')
 
-SITEMAP = ('', 'cleanup/', 'test-us/', 'proof/', 'blackout/', 'your-data/', 'nda/', 'consent/', 'privacy/', 'terms/')
+SITEMAP = ('', 'cleanup/', 'test-us/', 'watch/', 'proof/', 'blackout/', 'your-data/', 'nda/', 'consent/', 'privacy/', 'terms/')
 NAV = (('cleanup/', 'Catch-up and cleanup'), ('test-us/', 'Test us'), ('proof/', 'How we check our work'), ('blackout/', 'Black out names'), ('your-data/', 'Your data'),
        ('nda/', 'Confidentiality agreement'), ('consent/', 'Client consent'), ('samples/', 'Sample'), ('privacy/', 'Privacy'), ('terms/', 'Terms'))
 FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index.html', 'blackout/index.html', 'your-data/index.html',
           'nda/index.html',
           'consent/index.html', 'samples/index.html',
-          'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', '404.html')
+          'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', 'watch/index.html', '404.html')
 PRICED = ('index.html', 'cleanup/index.html', 'terms/index.html')
 CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'terms/index.html')
 
