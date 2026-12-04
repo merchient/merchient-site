@@ -10,7 +10,8 @@ Nothing on the page is typed: every figure is a sum over the packs of one set in
 (~/code/merchient-practice/delivery/results/<run>/grade.json, read only). SOURCES says which packs of which run feed
 which row; when the practice lane grades a newer run, point SOURCES at it and run this again. The bar (the thresholds) is
 read from the grade files' own "bar" lines. If the locked full catch-up misses a category bar, the page says so in one
-sentence, with the cause taken from the grade file's list of wrong lines (the largest groups of one payee filed one way).
+sentence, with the cause taken from the grade file's list of wrong lines (the largest groups of one payee filed one way);
+so does every other bar a row misses, and every job that stopped (its reason read from the run's run_result.json).
 The page carries its build date and the files it read, each with its sha256 and when it was written.
 """
 import hashlib
@@ -30,7 +31,7 @@ PAGE = os.path.join(ROOT, 'proof', 'index.html')
 BLOCK = re.compile(r'(<!-- proof -->)(.*?)(<!-- /proof -->)', re.S)
 # (job, set) -> [(run folder, pack id prefix)]: the latest graded runs on 4 Dec 2026
 SOURCES = {
-    ('three', 'practice'): [('k1_three_month', 'T'), ('k1_practice_r2', 'T')],
+    ('three', 'practice'): [('k1_three_month', 'T')],  # T02, T03: statements alone, as the test is sold (T01 had books)
     ('three', 'locked'): [('k1_locked', 'T')],
     ('full', 'practice'): [('k1_practice_r2', 'C')],
     ('full', 'locked'): [('k1_locked', 'C')],
@@ -97,14 +98,8 @@ def threshold(label_part):
     return None
 
 
-def miss_sentence():
-    """One sentence when the locked full catch-up misses a category bar, with its cause from the wrong lines."""
-    ps = packs('full', 'locked')
-    right, total = sum(p['cat_right'] for p in ps), sum(p['cat_total'] for p in ps)
-    rd, td = sum(p['cat_right_dollars'] for p in ps), sum(p['cat_total_dollars'] for p in ps)
-    by_count, by_dollars = threshold('by count'), threshold('by dollars')
-    if by_count is None or (100.0 * right / total >= by_count and 100.0 * rd / td >= by_dollars):
-        return None
+def cause_of_categories(ps, wrong_total):
+    """The two largest groups of one payee filed one way, from the grade file's list of wrong lines."""
     groups = Counter()
     for p in ps:
         for w in p['cat_wrong']:
@@ -114,13 +109,71 @@ def miss_sentence():
                 while words_ and re.fullmatch(r'INV|#?\d+', words_[-1]):
                     words_.pop()  # one payee, whatever invoice or payout number follows it
                 groups[(p['kind'], ' '.join(words_), m.group(2), m.group(3).replace('/', ' or '))] += 1
-    top = groups.most_common(2)
-    causes = ['%d were %s lines of one made-up %s, filed as %s where its answer key says %s' % (
-        n, payee, KINDS.get(kind, kind.replace('_', ' ') + ' business'), ours, right)
-        for (kind, payee, ours, right), n in top]
-    return ('The locked full catch-up missed our category bar (%s of lines against %g%%, %s of dollars against %g%%): '
-            'of its %d lines in the wrong category, %s.' % (pct(right, total), by_count, pct(rd, td), by_dollars,
-                                                            total - right, ', and '.join(causes)))
+    parts = ['%d %s %s lines of one made-up %s, filed as %s where its answer key says %s' % (
+        n, 'was' if n == 1 else 'were', payee, KINDS.get(kind, kind.replace('_', ' ') + ' business'), ours, right)
+        for (kind, payee, ours, right), n in groups.most_common(2)]
+    return 'of its %d %s in the wrong category, %s' % (wrong_total, 'line' if wrong_total == 1 else 'lines',
+                                                       ', and '.join(parts))
+
+
+def cause_of_planted(ps):
+    """What was missed, from the grade file's list of missed planted problems."""
+    parts = []
+    for p in ps:
+        for m in p['missed']:
+            kind_ = m.split()[0]
+            lines = len(re.findall(r'(?:stmt|book):', m))
+            parts.append('%s on %d %s of one made-up %s' % (
+                MISSED.get(kind_, kind_.replace('_', ' ')), lines, 'line' if lines == 1 else 'lines',
+                KINDS.get(p['kind'], p['kind'].replace('_', ' ') + ' business')))
+    return 'it missed ' + '; '.join(parts)
+
+
+def notes(job, set_):
+    """One sentence for each bar this row misses, with its cause, and one for each job that stopped."""
+    ps = packs(job, set_)
+    s = lambda k: sum(p[k] for p in ps)  # noqa: E731
+    name = '%s %s' % ('The locked' if set_ == 'locked' else 'The practice', JOBS[job][4:].lower())
+    out = []
+    by_count, by_dollars = threshold('by count'), threshold('by dollars')
+    count_pct, dollar_pct = 100.0 * s('cat_right') / s('cat_total'), 100.0 * s('cat_right_dollars') / s('cat_total_dollars')
+    if count_pct < by_count or dollar_pct < by_dollars:
+        out.append('%s missed our category bar (%s of lines against %g%%, %s of dollars against %g%%): %s.' % (
+            name, pct(s('cat_right'), s('cat_total')), by_count, pct(s('cat_right_dollars'), s('cat_total_dollars')),
+            by_dollars, cause_of_categories(ps, s('cat_total') - s('cat_right'))))
+    planted_bar = threshold('planted')
+    if planted_bar is not None and 100.0 * s('found') / s('planted') < planted_bar:
+        out.append('%s missed our bar for planted problems (%d of %d found, %s against %g%%): %s.' % (
+            name, s('found'), s('planted'), pct(s('found'), s('planted')), planted_bar, cause_of_planted(ps)))
+    if s('am_ok') < s('am_total'):
+        out.append('%s left %d account-months neither tied nor named.' % (name, s('am_total') - s('am_ok')))
+    if s('guessed'):
+        out.append('%s guessed %d answers that should have been questions.' % (name, s('guessed')))
+    false_bar = threshold('false fixes')
+    if false_bar is not None and 100.0 * s('false_fixes') / s('lines') > false_bar:
+        out.append('%s changed %d right lines wrongly, over our bar of %g%%.' % (name, s('false_fixes'), false_bar))
+    for p in ps:
+        if p.get('status') != 'done':
+            reason = stop_reason(p)
+            out.append('One of the %d made-up businesses in %s, a %s, was graded, but its job stopped%s. As a firm\'s '
+                       'job it would have stopped without a report.' % (
+                           len(ps), name[0].lower() + name[1:], KINDS.get(p['kind'], p['kind'].replace('_', ' ')), reason))
+    return out
+
+
+def stop_reason(p):
+    for run, _prefix in SOURCES[('full' if p['id'].startswith('C') else 'three', p['set'])]:
+        path = os.path.join(RESULTS, run, p['id'], 'run_result.json')
+        if os.path.exists(path):
+            r = json.load(open(path, encoding='utf-8')).get('stopped_reason') or ''
+            if 'reaches outside the folder' in r:
+                return ': its checker reached outside its own folder, which voids the run'
+            return ': %s' % r if r else ''
+    return ''
+
+
+MISSED = {'personal_spending': 'personal spending', 'personal_as_expense': 'a personal purchase booked as business expense',
+          'vendor_1099': 'a 1099 vendor'}
 
 
 KINDS = {'medical': 'medical practice', 'dental': 'dental practice', 'property_manager': 'property manager',
@@ -160,10 +213,12 @@ def block(built):
         L.append('        </tbody>')
         L.append('      </table>')
         L.append('    </div>')
-        if job == 'full':
-            s = miss_sentence()
-            if s:
-                L.append('    <p class="proof-miss">%s</p>' % escape(s))
+        for set_ in ('practice', 'locked'):
+            for sentence in notes(job, set_):
+                L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
+    L.append('    <p>One correction was made to the answer keys after a practice run: a dental or medical lab may be cost of '
+             'goods sold, and waste collection may be utilities. The practice figures above use the corrected keys; the '
+             'locked keys were corrected before the locked set was run.</p>')
     L.append('    <h2>What has not been measured yet</h2>')
     L.append('    <p>A real firm\'s papers. Every figure on this page comes from businesses our generator made up, with '
              'answer keys we wrote. Real statements may hold layouts, scans and mistakes these do not.</p>')

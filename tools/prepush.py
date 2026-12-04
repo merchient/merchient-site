@@ -103,6 +103,8 @@ def published_tree():
 
 
 def address(path):
+    if path == '404.html':
+        return 'the page for missing addresses'
     if path == 'index.html':
         return '/'
     if path.endswith('/index.html'):
