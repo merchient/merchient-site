@@ -3,7 +3,8 @@
 
 Each sample is a PDF in samples/ (the download) and a web page built from the same content:
   samples/renewal-policy-check.pdf  ->  samples/renewal-policy-check/index.html
-  samples/month-end-close.pdf       ->  samples/month-end-close/index.html
+  samples/month-end-close.pdf       ->  samples/year-cleanup/index.html (paste K4: the one-month example, until the
+                                       year sample exists; samples/month-end-close/ now sends visitors there)
 The PDFs come from ReportLab: their page text is in compressed content streams. This script reads them with the
 standard library only (ASCII85 and Flate, then the strings drawn by Tj), so it needs no PDF package.
 
@@ -32,10 +33,11 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLES = (('samples/renewal-policy-check.pdf', 'samples/renewal-policy-check/index.html', 'Not insurance advice.'),
-           ('samples/month-end-close.pdf', 'samples/month-end-close/index.html', 'It is not advice.'))
+           # paste K4: until paste K1's year sample exists, the year-cleanup page is the one-month example
+           ('samples/month-end-close.pdf', 'samples/year-cleanup/index.html', 'It is not advice.'))
 INDEX = 'samples/index.html'
-INDEX_LINKS = ('month-end-close/', 'month-end-close.pdf')  # paste K4: the accounting sample only
-INDEX_NOT = ('renewal-policy-check',)
+INDEX_LINKS = ('year-cleanup/', 'month-end-close.pdf')  # paste K4: the accounting sample only
+INDEX_NOT = ('renewal-policy-check', 'month-end-close/')
 FIGURE = re.compile(r'[-+]?\$?\d[\d,]*(?:\.\d+)?%?')
 STREAM = re.compile(rb'/Filter \[ /ASCII85Decode /FlateDecode \] /Length (\d+)\s*>>\s*stream\r?\n')
 STRING = re.compile(rb'\(((?:\\.|[^\\)])*)\)\s*Tj')

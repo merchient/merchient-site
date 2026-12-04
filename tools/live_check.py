@@ -47,13 +47,14 @@ LIVE_FILES = {
     'insurance/index.html', 'accounting/index.html', 'how-it-works/index.html', 'your-data/index.html',
     'founding/index.html',
     # paste K4
-    'cleanup/index.html',
+    'cleanup/index.html', 'samples/year-cleanup/index.html',
 }
 KEPT = ('insurance/index.html', 'founding/index.html', 'samples/renewal-policy-check/index.html')
-OTHER = ('samples/month-end-close/index.html',)  # live, linked from the samples index; tools/samples_check.py checks it
+OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the year-cleanup sample page
 REDIRECTS = {'privacy.html': '/privacy/', 'terms.html': '/privacy/', 'data-deletion.html': '/privacy/',
-             'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/'}
-REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Year-end cleanup'}
+             'accounting/index.html': '/cleanup/', 'how-it-works/index.html': '/cleanup/',
+             'samples/month-end-close/index.html': '/samples/year-cleanup/'}
+REDIRECT_TEXT = {'/privacy/': 'Privacy', '/cleanup/': 'Year-end cleanup', '/samples/year-cleanup/': 'Year-end cleanup sample'}
 SCRIPTED = {}  # page -> the site files its scripts may load (stage 4 adds the blackout tool)
 ADDRESS = 'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.'
 RETIRED = ('Vera', 'rejected ad', 'Half', '$450', '$1,500', '$2,500', '$6,000', 'hello@merchient.com',

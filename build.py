@@ -29,8 +29,8 @@ PRICE_PER_MONTH_OF_BOOKS = ''  # Akhil's to set, in dollars ('350' or '1,200'); 
 
 SITEMAP = ('', 'cleanup/', 'your-data/', 'privacy/')
 NAV = (('cleanup/', 'The cleanup'), ('your-data/', 'Your data'), ('samples/', 'Sample'), ('privacy/', 'Privacy'))
-FOOTED = ('index.html', 'cleanup/index.html', 'your-data/index.html', 'samples/index.html', 'privacy/index.html',
-          '404.html')
+FOOTED = ('index.html', 'cleanup/index.html', 'your-data/index.html', 'samples/index.html',
+          'samples/year-cleanup/index.html', 'privacy/index.html', '404.html')
 PRICED = ('index.html', 'cleanup/index.html')
 
 NAV_RE = re.compile(r'<nav class="footer-links" aria-label="Site">.*?</nav>', re.S)
