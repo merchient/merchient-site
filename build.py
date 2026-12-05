@@ -47,7 +47,9 @@ FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index
           'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', 'watch/index.html', '404.html',
           'tax-firms/index.html', 'bookkeeping-firms/index.html',  # R5, stage 2: a page for each kind of firm
           'questions/index.html',  # R5, stage 3: the hard questions
-          'security/index.html')  # R5, stage 1: the written security plan
+          'security/index.html',  # R5, stage 1: the written security plan
+          'samples/building-contractor/index.html', 'samples/online-seller/index.html',
+          'samples/dental-office/index.html')  # R8, stage 2: three more samples
 # R7, stage 3: /check/ (the accounts lane's one page) is held, not published, until the accounts lane corrects four lines
 # (reports/2026-12-05-R7.md); then add 'check/' to SITEMAP and 'check/index.html' to FOOTED, and its links back.
 KINDS = ('tax-firms/index.html', 'bookkeeping-firms/index.html')  # R5, stage 2

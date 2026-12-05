@@ -12,6 +12,8 @@ Runs, in order, and exits 1 if any fails:
   python3 -I tools/make_nda.py --check      /nda/ is the accounts lane's agreement text word for word (a newer one there is a note)
   python3 -I tools/make_sample.py --check   the sample page's article is what its PDF says, and no person is named;
                                             reads only this folder (a newer sample in the practice lane is a note)
+  python3 -I tools/make_kind_samples.py --check  the three one-page samples: each its PDF word for word, every figure the
+                                            run's own (R8)
   python3 -I tools/make_proof.py --check    every figure on /proof/ recomputed from the grade file it names (the same)
   python3 -I tools/trust_check.py           every sentence of /your-data/ and /terms/ traced to a file or "not yet";
                                             their promises against the accounts lane's data sheet once it exists
@@ -48,6 +50,7 @@ def main(argv):
         [PY, '-I', 'tools/samples_check.py'],
         [PY, '-I', 'tools/make_nda.py', '--check'],
         [PY, '-I', 'tools/make_sample.py', '--check'],
+        [PY, '-I', 'tools/make_kind_samples.py', '--check'],
         [PY, '-I', 'tools/make_proof.py', '--check'],
         [PY, '-I', 'tools/trust_check.py'],
         [PY, '-I', 'tools/make_job_walk.py', '--check'],
