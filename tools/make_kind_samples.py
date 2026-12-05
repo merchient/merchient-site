@@ -34,8 +34,10 @@ sys.path.insert(0, ROOT)
 import build  # noqa: E402  (the footer and the next step, as build.py writes every page)
 
 SRC = os.path.join(os.path.expanduser('~'), 'code', 'merchient-practice', 'delivery', 'samples')
-KINDS = (('building-contractor', 'building contractor'), ('online-seller', 'online seller'),
-         ('dental-office', 'dental office'))
+KINDS = (('online-seller', 'online seller'), ('dental-office', 'dental office'))
+# Held, not published, while QA's K12 gate (11:16) marks a sentence of it CUT OR CHANGE, the practice lane's words, which
+# the site cannot reword. Put it back in KINDS (and build.py FOOTED, live_check, samples_check, the links) once QA passes it.
+HELD = {'building-contractor': ('building contractor', 'QA cut "What the firm sent: 13 files: ..." (its gate of 11:16)')}
 TEMPLATE = os.path.join(ROOT, 'samples', 'year-cleanup', 'index.html')
 
 

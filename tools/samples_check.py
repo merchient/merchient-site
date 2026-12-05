@@ -37,11 +37,10 @@ SAMPLES = (  # K4b: the practice lane's catch-up sample (page 1 the three-month 
            # string in drawing order, the bullet character dropped, no footer line)
            ('samples/year-cleanup-sample.pdf', 'samples/year-cleanup/index.html', 'It is not advice.', 'plain'),
            # R8: three more, one page each, by kind of business (tools/make_kind_samples.py)
-           ('samples/building-contractor-sample.pdf', 'samples/building-contractor/index.html', 'It is not advice.', 'plain'),
            ('samples/online-seller-sample.pdf', 'samples/online-seller/index.html', 'It is not advice.', 'plain'),
            ('samples/dental-office-sample.pdf', 'samples/dental-office/index.html', 'It is not advice.', 'plain'),)
 INDEX = 'samples/index.html'
-INDEX_LINKS = ('year-cleanup/', 'year-cleanup-sample.pdf', 'building-contractor/', 'online-seller/', 'dental-office/')  # R8
+INDEX_LINKS = ('year-cleanup/', 'year-cleanup-sample.pdf', 'online-seller/', 'dental-office/')  # R8
 INDEX_NOT = ('renewal-policy-check', 'month-end-close')
 FIGURE = re.compile(r'[-+]?\$?\d[\d,]*(?:\.\d+)?%?')
 STREAM = re.compile(rb'/Filter \[ /ASCII85Decode /FlateDecode \] /Length (\d+)\s*>>\s*stream\r?\n')

@@ -74,7 +74,7 @@ LIVE_FILES = {
     'watch/play.js', 'tools/make_play.py',  # R7: /watch/ plays itself
     'check/index.html', 'check/merchient-how-to-check-our-work.txt', 'check/merchient-how-to-check-our-work.pdf',
     'tools/make_check.py',  # R7: how to check our work (published in R8)
-    'samples/building-contractor/index.html', 'samples/building-contractor-sample.pdf', 'samples/online-seller/index.html',
+    'samples/online-seller/index.html',
     'samples/online-seller-sample.pdf', 'samples/dental-office/index.html', 'samples/dental-office-sample.pdf',
     'tools/make_kind_samples.py',  # R8: three more samples
 }

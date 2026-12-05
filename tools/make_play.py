@@ -114,10 +114,16 @@ CONTENT = [
 ]
 
 
+# QA cut a caption (its K12 gate of 11:16): step 3 said "tie to the cent" without "or we show the difference". Until the
+# content lane rewrites it, step 3 is the sentence QA passes, the sample's own page 2 words, with its figures.
+OVERRIDE = {3: 'Every month ties to the bank statement to the cent, or we show the difference and why: {tie} '
+               'account-months tie, {named} show the difference and why.'}
+
+
 def captions():
-    """The content lane's captions (R8), each filled from the site's PDF; the kit's table is kept above as it was."""
+    """The content lane's captions (R8), each filled from the site's PDF, but where QA cut one (OVERRIDE)."""
     figs = figures()
-    return [(a, b, text.format(**figs)) for a, b, text, _filled in CONTENT], figs
+    return [(a, b, OVERRIDE.get(i, text).format(**figs)) for i, (a, b, text, _filled) in enumerate(CONTENT, 1)], figs
 
 
 def content_note():
@@ -183,8 +189,8 @@ def main(argv):
             problems.append('the play\'s timings in styles.css are not the captions\': run python3 -I tools/make_play.py')
         for p in problems:
             print('FAIL  ' + p)
-        for (a, b, text), (_a, _b, _t, filled) in zip(steps, CONTENT):
-            if text != filled:
+        for i, ((a, b, text), (_a, _b, _t, filled)) in enumerate(zip(steps, CONTENT), 1):
+            if text != filled and i not in OVERRIDE:
                 print('make_play note: a caption filled from the site\'s PDF differs from the content lane\'s own: %r '
                       'against %r (the sample changed since 10:23?)' % (text, filled))
         print('make_play --check: 6 steps in 45 seconds; %d figures read from page 2 of the sample PDF (%s); captions: '

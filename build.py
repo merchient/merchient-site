@@ -48,7 +48,7 @@ FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index
           'tax-firms/index.html', 'bookkeeping-firms/index.html',  # R5, stage 2: a page for each kind of firm
           'questions/index.html',  # R5, stage 3: the hard questions
           'security/index.html',  # R5, stage 1: the written security plan
-          'samples/building-contractor/index.html', 'samples/online-seller/index.html',
+          'samples/online-seller/index.html',
           'samples/dental-office/index.html',  # R8, stage 2: three more samples
           'check/index.html')  # R7, stage 3; held in R7, published in R8 once the accounts lane corrected its four lines
 KINDS = ('tax-firms/index.html', 'bookkeeping-firms/index.html')  # R5, stage 2
