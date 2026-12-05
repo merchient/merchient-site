@@ -41,6 +41,10 @@ def open_day():
     """What else must hold before the setting goes to 'open' (and does not yet, today)."""
     out = []
     sec = text_of(open(os.path.join(ROOT, 'security', 'index.html'), encoding='utf-8').read())
+    chk = text_of(open(os.path.join(ROOT, 'check', 'index.html'), encoding='utf-8').read())
+    if 'once it opens' in chk:
+        out.append('/check/ no longer says the upload link opens later (the accounts lane rewords its page; then python3 '
+                   '-I tools/make_check.py)')
     if 'files.merchient.com' not in sec or any(w in sec for w in STALE_ON_OPEN):
         out.append('/security/ names files.merchient.com and no longer says the upload link is not open (the accounts '
                    'lane rewords its plan; then python3 -I tools/make_security.py)')

@@ -17,6 +17,7 @@ Runs, in order, and exits 1 if any fails:
                                             their promises against the accounts lane's data sheet once it exists
   python3 -I tools/make_job_walk.py --check every figure on /watch/ recomputed from the sample's run; the run is the sample's
   python3 -I tools/make_play.py --check     /watch/'s 45-second play: every figure from page 2 of the sample PDF (R7)
+  python3 -I tools/make_check.py --check    /check/ is the accounts lane's one page word for word (a newer one there is a note)
   python3 -I tools/kinds_check.py           /tax-firms/ and /bookkeeping-firms/: every sentence is in that kind's emails or
                                             already on the site (R5)
   python3 -I tools/make_questions.py --check /questions/: twelve answers word for word with QA's passing verdict on each
@@ -51,6 +52,7 @@ def main(argv):
         [PY, '-I', 'tools/trust_check.py'],
         [PY, '-I', 'tools/make_job_walk.py', '--check'],
         [PY, '-I', 'tools/make_play.py', '--check'],
+        [PY, '-I', 'tools/make_check.py', '--check'],
         [PY, '-I', 'tools/kinds_check.py'],
         [PY, '-I', 'tools/make_questions.py', '--check'],
         [PY, '-I', 'tools/make_security.py', '--check'],
