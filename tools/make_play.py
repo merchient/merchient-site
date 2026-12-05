@@ -52,18 +52,20 @@ FIGURES = {
 }
 # The offer's own terms, said on the home page, not figures of the sample
 OFFER = {'test_months': ('Test us at no charge on (\\d+) months of one client', 'plain')}
-# The kit's table, section 6: (from second, to second, caption with its figures as {name})
+# The kit's table, section 6: (from second, to second, caption with its figures as {name}). R7's evidence review
+# changed three: step 4 says whose books had the errors, step 5 quotes the sample's question exactly, step 6 keeps
+# the 48 hours' condition. The kit needs the same changes (reports/2026-12-05-R7.md).
 KIT = [
     (0, 6, 'A client {months} months behind. A made-up business, a real run.'),
     (6, 14, 'What came in: {files} files. {lines} bank and card lines, {notin} of them not in the books at all.'),
     (14, 24, 'The grid of months. {tie} account-months tie to the bank statement to the cent. {named} show the '
              'difference and why.'),
-    (24, 32, 'What we fixed: {dup} duplicates removed, {stax} sales tax payments booked as expense, {draw} owner draws '
-             'booked as expense, {xfer} transfers booked as income.'),
-    (32, 39, 'What we ask instead of guessing: {held} lines wait for the firm\'s answer. "{checks} checks cleared with '
-             'no payee. Who was each paid to?"'),
-    (39, 45, 'Back in {hours} hours. You review and bill it. Test us on {test_months} months of one client, at no '
-             'charge. merchient.com'),
+    (24, 32, 'What we fixed: {dup} duplicates removed. The client\'s books had {stax} sales tax payments and {draw} '
+             'owner draws as expenses, and {xfer} transfers as income: all put right.'),
+    (32, 39, 'What we ask instead of guessing: {held} lines wait for the firm\'s answer. {checks} checks cleared with no '
+             'payee: "Who was each paid to and what for?"'),
+    (39, 45, 'Back in {hours} hours (the clock stops while we wait on you). You review and bill it. Test us on '
+             '{test_months} months of one client, at no charge. merchient.com'),
 ]
 WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 
@@ -123,8 +125,8 @@ def numbers_ok(steps, figs):
 def block(steps):
     L = ['', '    <section class="play" aria-labelledby="play-title">',
          '      <h2 id="play-title">In 45 seconds: the full catch-up</h2>',
-         '      <p class="play-note">Page 2 of our two-page sample, another made-up business. It plays once, with no '
-         'sound.</p>',
+         '      <p class="play-note">Page 2 of our two-page sample: a different made-up business from the three-month '
+         'test walked through below. It plays once, with no sound.</p>',
          '      <div class="play-stage" role="group" aria-label="The full catch-up in six steps">',
          '        <div class="play-bar"></div>']
     for i, (_a, _b, text) in enumerate(steps, 1):
