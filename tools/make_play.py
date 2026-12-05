@@ -12,8 +12,8 @@ Six steps in 45 seconds, once, no sound: CSS plays them (styles.css); watch/play
 again" button and, for ?frame=1, shows the steps alone in a 16 by 9 frame for recording. With no script the steps
 still play once; with reduced motion they show as a list.
 
-The captions are the content lane's file when it exists (CAPTIONS_FILE, its R7 stage 4, word for word; a note says when
-it has appeared or changed), until then the offer kit's table (~/code/merchient-emailkit/out/offer-kit-2026-12-05.md,
+The captions are the content lane's file (CAPTIONS_FILE, its R7 stage 4, word for word, taken in R8; a note says when it
+changes); before it came, the offer kit's table (~/code/merchient-emailkit/out/offer-kit-2026-12-05.md,
 section 6), word for word, with each figure filled from page 2 of samples/year-cleanup-sample.pdf.
 """
 import glob
@@ -32,8 +32,11 @@ CSS = os.path.join(ROOT, 'styles.css')
 HOME = os.path.join(ROOT, 'index.html')
 BLOCK = re.compile(r'(<!-- play -->)(.*?)(<!-- /play -->)', re.S)
 CSS_BLOCK = re.compile(r'(/\* play \*/)(.*?)(/\* /play \*/)', re.S)
-CAPTIONS_FILE = os.path.join(os.path.expanduser('~'), 'code', 'merchient-content', 'copy', 'cleanup', '*', 'r7',
-                             '*caption*')
+CAPTIONS_FILE = os.path.join(os.path.expanduser('~'), 'code', 'merchient-content', 'copy', 'cleanup', '2026-12-04', 'r7',
+                             'watch-captions.json')
+# R8: the content lane's captions (its R7 stage 4, 10:23), taken word for word: each step's template, its figures
+# filled from the site's own PDF. CAPTIONS_SHA is the file taken; a newer one is a note.
+CAPTIONS_SHA = '48ece42c5035b30400b32c013633b8ab9fc5e1446d1a1eb1d5a3a412c3f602ad'
 # Each figure: a pattern on page 2's text (spaces collapsed) whose group is the number, and how it is written.
 FIGURES = {
     'months': (r'The full catch-up: (\d+) months behind', 'plain'),
@@ -100,15 +103,31 @@ def figures():
     return out
 
 
-def content_captions():
-    """The content lane's six captions, when its file exists: [(from, to, caption)] or None."""
-    found = sorted(glob.glob(CAPTIONS_FILE))
-    return found[-1] if found else None
+# The content lane's file, as taken (CAPTIONS_SHA): (from, to, template, the file's own filled caption)
+CONTENT = [
+    (0, 6, 'A made-up business, {months} months behind, with its own messy books. A real run.', 'A made-up business, 12 months behind, with its own messy books. A real run.'),
+    (6, 14, "{files} files in. {lines} bank and card lines, {notin} not in the client's books.", "42 files in. 4,025 bank and card lines, 2,347 not in the client's books."),
+    (14, 24, 'Statements: {tie} account-months tie to the cent. {named} show the difference and why.', 'Statements: 34 account-months tie to the cent. 2 show the difference and why.'),
+    (24, 32, "What we fixed in the client's books: {dup} duplicates, {stax} sales tax payments expensed.", "What we fixed in the client's books: 6 duplicates, 4 sales tax payments expensed."),
+    (32, 39, "{held} lines wait for the firm's answer instead of a guess.", "9 lines wait for the firm's answer instead of a guess."),
+    (39, 45, 'A made-up business. Our promise: {hours} hours, not counting time we wait on you.', 'A made-up business. Our promise: 48 hours, not counting time we wait on you.'),
+]
 
 
 def captions():
+    """The content lane's captions (R8), each filled from the site's PDF; the kit's table is kept above as it was."""
     figs = figures()
-    return [(a, b, text.format(**figs)) for a, b, text in KIT], figs
+    return [(a, b, text.format(**figs)) for a, b, text, _filled in CONTENT], figs
+
+
+def content_note():
+    import hashlib
+    if not os.path.exists(CAPTIONS_FILE):
+        return None
+    if hashlib.sha256(open(CAPTIONS_FILE, 'rb').read()).hexdigest() == CAPTIONS_SHA:
+        return None
+    return ('make_play note: the content lane changed its captions (%s); take them into CONTENT, word for word, then '
+            'python3 -I tools/make_play.py and the evidence review.' % CAPTIONS_FILE.replace(os.path.expanduser('~'), '~'))
 
 
 def numbers_ok(steps, figs):
@@ -164,13 +183,16 @@ def main(argv):
             problems.append('the play\'s timings in styles.css are not the captions\': run python3 -I tools/make_play.py')
         for p in problems:
             print('FAIL  ' + p)
+        for (a, b, text), (_a, _b, _t, filled) in zip(steps, CONTENT):
+            if text != filled:
+                print('make_play note: a caption filled from the site\'s PDF differs from the content lane\'s own: %r '
+                      'against %r (the sample changed since 10:23?)' % (text, filled))
         print('make_play --check: 6 steps in 45 seconds; %d figures read from page 2 of the sample PDF (%s); captions: '
               '%s; %s' % (len(figs), ', '.join('%s %s' % (k, v) for k, v in figs.items()),
-                          'the offer kit\'s table, section 6', 'all equal' if not problems else '%d problem(s)' % len(problems)))
-        found = content_captions()
-        if found:
-            print('make_play note: the content lane\'s captions are in (%s); take them into CAPTIONS (word for word), then '
-                  'python3 -I tools/make_play.py and the evidence review.' % found.replace(os.path.expanduser('~'), '~'))
+                          'the content lane\'s, word for word', 'all equal' if not problems else '%d problem(s)' % len(problems)))
+        note = content_note()
+        if note:
+            print(note)
         return 1 if problems else 0
     if problems:
         for p in problems:
