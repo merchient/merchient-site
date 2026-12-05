@@ -51,6 +51,21 @@ NAMES = {('three', 'practice'): 'The three-month practice set', ('three', 'locke
          ('full', 'locked'): 'Locked set 1 of the full catch-up', ('full', 'locked2'): 'Locked set 2 of the full catch-up',
          ('three', 'locked3'): 'Locked set 3 of the three-month test', ('full', 'locked3'): 'Locked set 3 of the full catch-up'}
 JOBS = {'three': 'The three-month test', 'full': 'The full catch-up'}
+# R6, stage 3: the months after a catch-up (the practice lane's monthly-books job, round 5). Each made-up business had its
+# catch-up, then four months, one at a time; a grade file's windows are the catch-up and months 1 to 4, in that order.
+MONTHLY = (('practice', 'Practice', 'r5_practice_r2'), ('locked', 'Locked set, run once', 'r5_locked'))
+WINDOWS = ('catch-up', 'month 1', 'month 2', 'month 3', 'month 4')
+MCOLUMNS = (
+    ('businesses', 'Made-up businesses'),
+    ('cat', 'Lines in the right category'),
+    ('dollars', 'Dollars in the right category'),
+    ('q', 'Questions in the result, for the firm'),
+    ('asked', 'Questions asked instead of guesses'),
+    ('am', 'Account-months tied, or the difference named'),
+    ('found', 'Planted problems found'),
+    ('false', 'Right lines changed wrongly'),
+    ('minutes', 'Minutes from papers to a checked result'),
+)
 COLUMNS = (  # (figure, column heading): R3, what a bookkeeper checks first leads (categories, questions), then the ties
     ('businesses', 'Made-up businesses'),
     ('cat', 'Lines in the right category'),
@@ -264,6 +279,104 @@ def notes(job, row):
     return out
 
 
+def windows(run):
+    """[[each business's window], ...] for the catch-up and months 1 to 4, from the grade file's per-client rows; each
+    must add up to the grade file's own total for that window (summary.places), or this stops."""
+    g = grade(run)[0]
+    out = [[] for _w in WINDOWS]
+    for _client, ws in sorted(g['clients'].items()):
+        catch = [w for w in ws if w['window'] == 'catchup']
+        months = sorted(w for w in [w['window'] for w in ws] if w != 'catchup')
+        order = catch + [next(w for w in ws if w['window'] == m) for m in months]
+        if len(order) != len(WINDOWS):
+            sys.exit('make_proof: %s %s has %d windows, not %d' % (run, _client, len(order), len(WINDOWS)))
+        for i, w in enumerate(order):
+            out[i].append(w)
+    for i, place in enumerate(g['summary']['places']):
+        ws = out[i]
+        for k_mine, k_file in (('cat_right', 'cat_right'), ('cat_total', 'cat_total'), ('found', 'found'),
+                               ('planted', 'planted'), ('questions', 'questions'), ('ledger_lines', 'ledger_lines'),
+                               ('am_ok', 'am_ok'), ('asked', 'asked'), ('guessed', 'guessed'), ('false_fixes', 'false_fixes')):
+            if sum(w[k_mine] for w in ws) != place[k_file]:
+                sys.exit('make_proof: %s %s: the businesses\' %s do not add up to the grade file\'s total' % (
+                    run, place['place'], k_file))
+    return out
+
+
+def mfigures(run, i):
+    ws = windows(run)[i]
+    s = lambda k: sum(w[k] for w in ws)  # noqa: E731
+    mins = sorted(w['wall_minutes'] for w in ws if w.get('wall_minutes') is not None and w.get('status') == 'done')
+    return {
+        'businesses': '%d' % len(ws),
+        'cat': '%s (%d of %d)' % (pct(s('cat_right'), s('cat_total')), s('cat_right'), s('cat_total')),
+        'dollars': pct(s('cat_right_dollars'), s('cat_total_dollars')),
+        'q': '%d (%.2f per 100 lines)' % (s('questions'), 100.0 * s('questions') / s('ledger_lines')),
+        'asked': '%d of %d asked; %d guessed' % (s('asked'), s('must_ask'), s('guessed')),
+        'am': '%d of %d' % (s('am_ok'), s('am_total')),
+        'found': '%d of %d' % (s('found'), s('planted')),
+        'false': '%d of %d lines' % (s('false_fixes'), s('lines')),
+        'minutes': ('%.1f to %.1f' % (mins[0], mins[-1]) if mins[0] != mins[-1] else '%.1f' % mins[0]) if mins else '-',
+    }
+
+
+def mnotes(name, run):
+    """The questions month by month, each bar a window misses with its cause, and the set graded whole."""
+    g = grade(run)[0]
+    ws = windows(run)
+    q = [sum(w['questions'] for w in ws[i]) for i in range(1, len(WINDOWS))]
+    per = ['%.2f' % (100.0 * sum(w['questions'] for w in ws[i]) / sum(w['ledger_lines'] for w in ws[i]))
+           for i in range(1, len(WINDOWS))]
+    fewer = sum(1 for c in g['summary']['per_client_m1_m3'].values() if c[1] < c[0]) if isinstance(
+        g['summary'].get('per_client_m1_m3'), dict) else None
+    out = ['In the %s, the questions in the result, months 1 to 4, were %s and %s (%s and %s per 100 lines)%s.' % (
+        'practice set' if name.startswith('Practice') else 'locked set',
+        ', '.join(str(n) for n in q[:-1]), q[-1], ', '.join(per[:-1]), per[-1],
+        '; month 3 asked fewer than month 1 in %d of the %d made-up businesses' % (fewer, len(ws[0]))
+        if fewer is not None else '')]
+    by_count, by_dollars, planted_bar = threshold('by count'), threshold('by dollars'), threshold('planted')
+    for i, place in enumerate(g['summary']['places']):
+        p = ws[i]
+        s = lambda k: sum(w[k] for w in p)  # noqa: E731
+        label = '%s of the %s' % (WINDOWS[i][0].upper() + WINDOWS[i][1:], name.split(',')[0].lower() + ' set'
+                                  if name.startswith('Practice') else name.split(',')[0].lower())
+        if 100.0 * s('cat_right') / s('cat_total') < by_count or 100.0 * s('cat_right_dollars') / s('cat_total_dollars') < by_dollars:
+            out.append('%s missed our category bar (%s of lines, %s of dollars): %s.' % (
+                label, pct(s('cat_right'), s('cat_total')), pct(s('cat_right_dollars'), s('cat_total_dollars')),
+                cause_of_categories(p, s('cat_total') - s('cat_right'))))
+        if planted_bar is not None and 100.0 * s('found') / s('planted') < planted_bar:
+            where = [w for w in p if w['missed']]
+            if len(where) == 1:  # one business's month: say it once
+                w = where[0]
+                kinds = [MISSED.get(m.split()[0], m.split()[0].replace('_', ' ')) for m in w['missed']]
+                page = 'r5_missing_page_named' in w.get('found_by_type', {})
+                cause = 'it missed %s, both in that month of one made-up %s%s' % (
+                    ' and '.join(kinds), KINDS.get(w['kind'], w['kind'].replace('_', ' ')),
+                    ', whose statement that month had a page missing (the missing page was named and asked for)'
+                    if page else '') if len(kinds) == 2 else 'it missed %s, in that month of one made-up %s' % (
+                    ', '.join(kinds), KINDS.get(w['kind'], w['kind'].replace('_', ' ')))
+            else:
+                cause = cause_of_planted(p)
+            out.append('%s missed our bar for planted problems (%d of %d found, %s against %g%%): %s.' % (
+                label, s('found'), s('planted'), pct(s('found'), s('planted')), planted_bar, cause))
+    held = [WINDOWS[i] for i, place in enumerate(g['summary']['places']) if all(ok for _b, ok in place['bar'])]
+    missed = ['%s (%s)' % (WINDOWS[i], '; '.join(b for b, ok in place['bar'] if not ok))
+              for i, place in enumerate(g['summary']['places']) if not all(ok for _b, ok in place['bar'])]
+    if run.endswith('locked'):
+        if missed:
+            out.append('Graded whole, as its grade file grades it, the locked set did not hold every bar in every month: '
+                       '%s missed %d of our %d bars (%s); the %s held all %d.' % (
+                           ' and '.join(m.split(' (')[0] for m in missed),
+                           sum(1 for place in g['summary']['places'] for _b, ok in place['bar'] if not ok),
+                           len(g['summary']['places'][0]['bar']),
+                           '; '.join(m.split(' (')[1].rstrip(')') for m in missed),
+                           ', '.join(held[:-1]) + ' and ' + held[-1] if len(held) > 1 else held[0],
+                           len(g['summary']['places'][0]['bar'])))
+        else:
+            out.append('Graded whole, as its grade file grades it, the locked set held every bar in every month.')
+    return out
+
+
 def table_misses(job, row):
     """The bars this row misses: its category bar, its bar for planted problems."""
     ps = packs(job, row)
@@ -334,7 +447,8 @@ def stop_reason(p):
 
 MISSED = {'personal_spending': 'personal spending', 'personal_as_expense': 'a personal purchase booked as business expense',
           'vendor_1099': 'a 1099 vendor', 'vendor_refund': 'a vendor refund in the wrong category', 'chargeback': 'a chargeback',
-          'check_no_payee': 'a check with no payee'}
+          'check_no_payee': 'a check with no payee', 'deposits_net_of_fees': 'deposits booked net of fees',
+          'payroll_net': 'payroll booked net'}
 
 
 KINDS = {'medical': 'medical practice', 'dental': 'dental practice', 'property_manager': 'property manager',
@@ -385,6 +499,29 @@ def block(built):
                 L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
     for sentence in whole_sets():
         L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
+    L.append('    <h2>The months after the catch-up</h2>')
+    L.append('    <p>The same client, month by month: each account opens where the last month closed, and the firm\'s '
+             'answers to earlier questions become rules for the months after, so a month should ask the firm less. On our '
+             'practice papers each made-up business had its catch-up, then four months, one at a time; the answers a firm '
+             'would give came from the answer keys. The locked set ran once, on the job as the second practice round '
+             'left it.</p>')
+    for key, name, run in MONTHLY:
+        L.append('    <h3>%s</h3>' % name)
+        L.append('    <div class="rb-wrap">')
+        L.append('      <table class="rb proof">')
+        L.append('        <thead><tr><th scope="col">Window</th>%s</tr></thead>' % ''.join(
+            '<th scope="col">%s</th>' % h for _k, h in MCOLUMNS))
+        L.append('        <tbody>')
+        for i, w in enumerate(WINDOWS):
+            f = mfigures(run, i)
+            cells = ''.join('<td data-label="%s" data-figure="month.%s.%d.%s">%s</td>' % (h, key, i, k, escape(f[k]))
+                            for k, h in MCOLUMNS)
+            L.append('          <tr><td data-label="Window">%s</td>%s</tr>' % (w[0].upper() + w[1:], cells))
+        L.append('        </tbody>')
+        L.append('      </table>')
+        L.append('    </div>')
+        for sentence in mnotes(name, run):
+            L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
     L.append('    <p>The answer keys were corrected after practice runs, each time before any locked run, and only ever gained '
              'a fair alternative or a named month; no answer was removed. A lab that serves patients may be cost of goods '
              'sold, waste collection may be utilities, a salon\'s card sales may go to either of two revenue accounts, and '
@@ -393,7 +530,7 @@ def block(built):
     L.append('    <p>A real firm\'s papers. Every figure on this page comes from businesses our generator made up, with '
              'answer keys we wrote. Real statements may hold layouts, scans and mistakes these do not.</p>')
     L.append('    <h2>Where these figures come from</h2>')
-    files = sorted({run for _w, _s, sets in SOURCES.values() for run, _p in sets})
+    files = sorted({run for _w, _s, sets in SOURCES.values() for run, _p in sets} | {run for _k, _n, run in MONTHLY})
     items = []
     for run in files:
         _g, path, raw = grade(run)
@@ -451,6 +588,13 @@ def main(argv):
                 got = p.cells.get(key)
                 if got != want[k]:
                     problems.append('%s: the page says %r, the grade files give %r' % (key, got, want[k]))
+        for key, _name, run in MONTHLY:
+            for i in range(len(WINDOWS)):
+                want = mfigures(run, i)
+                for k, _h in MCOLUMNS:
+                    cell = 'month.%s.%d.%s' % (key, i, k)
+                    if p.cells.get(cell) != want[k]:
+                        problems.append('%s: the page says %r, the grade file gives %r' % (cell, p.cells.get(cell), want[k]))
         built = re.search(r'Built on (.+?) IST by', m.group(2))
         if not built or BLOCK.sub(lambda x: x.group(1) + block(built.group(1)) + x.group(3), page) != page:
             problems.append('the page\'s block is not what the grade files give now: run python3 -I tools/make_proof.py')
