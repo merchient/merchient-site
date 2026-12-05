@@ -21,8 +21,9 @@
 <!-- Paste R5, stage 1 (4 Dec 2026): the accounts lane's written security plan on one page. Every sentence and heading
      of the main text is the plan's own words (~/code/merchient-accounts/out/cleanup/security/security-plan.md, read by
      tools/make_security.py, which records the version it checked in tools/security.json), and every line of the plan that
-     says "not yet" is here. No line the plan marks "to confirm" is here: Akhil's rule (R5) keeps such a line out of
-     anything a firm reads until he confirms it, so the full plan, which has them, is not published or linked yet. -->
+     says "not yet" is here. No line the plan marks "to confirm" is here (Akhil's rule, R5). R6: the plan of 5 Dec 07:42 has
+     none left; its Instantly sentence is the corrected one QA asked for; its hello@ line is left out (a retired address on
+     this site). The full plan is not linked yet: QA has not judged this version, and it names the Mac's system version. -->
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -58,11 +59,11 @@
     <h2>4. Who can reach the files, and how</h2>
     <ul>
       <li>The Mac: the work is done on one computer, a Mac, in India. It has one user account a person signs in with. Its disk is encrypted: FileVault is on. It asks for its password 5 minutes after the screen saver starts or the display sleeps, and the display sleeps after 10 minutes idle. Gatekeeper checks apps before they open, and System Integrity Protection is on. Its firewall is off. Nothing on it listens for remote sign-in or screen sharing. The same Mac also runs our other work, such as our email campaigns and our website's build; only the job itself opens a firm's files.</li>
-      <li>The mailboxes: a firm writes to akhil@merchient.com or answers one of the inboxes our emails are sent from.</li>
-      <li>Instantly, the email tool our emails and replies go through: a firm's reply and its attachments sit in its inbox.</li>
-      <li>GitHub, our code host, holds our website's code. No firm's file is kept in a folder that git tracks: the folders that hold firms' files are kept out of git.</li>
-      <li>Google Cloud holds the machine for the upload link, api.merchient.com, which is not open yet and holds no firm's file.</li>
-      <li>The Claude account the work runs on: today the Mac's own Claude login, a personal plan; under Anthropic's commercial terms, an API key from Anthropic's Console.</li>
+      <li>The mailboxes: a firm writes to akhil@merchient.com or answers one of the inboxes our emails are sent from. A second sign-in step on them: not yet confirmed in writing.</li>
+      <li>Instantly, the email tool our emails and replies go through: a firm's reply and its attachments sit in its inbox. A second sign-in step on our Instantly account: not yet confirmed in writing.</li>
+      <li>GitHub, our code host, holds our website's code. No firm's file is kept in a folder that git tracks: the folders that hold firms' files are kept out of git. A second sign-in step on our GitHub account: not yet confirmed in writing.</li>
+      <li>Google Cloud holds the machine for the upload link, api.merchient.com, which is not open yet and holds no firm's file. The sign-in being built for it asks for a code sent by email and then a second step from an authenticator app. A second sign-in step on our Google Cloud account: not yet confirmed in writing.</li>
+      <li>The Claude account the work runs on: today the Mac's own Claude login, a personal plan; under Anthropic's commercial terms, an API key from Anthropic's Console. A second sign-in step on the Claude account: not yet confirmed in writing.</li>
     </ul>
 
     <h2>5. How files arrive and leave</h2>
@@ -77,7 +78,7 @@
     <h2>8. Our service providers and their terms</h2>
     <ul>
       <li>Anthropic, whose Claude AI service our software sends a firm's files to for reading. Which of Anthropic's terms a firm's files run under, its personal-plan terms with model training off or its commercial terms, is not decided yet; the firm has it in writing before it sends any file. Until it is decided, no firm's job runs. Under its personal-plan terms, on the Mac's own Claude login with model training off: Anthropic does not train its models on what we send unless its safety systems flag a session, and signs no data processing agreement. Anthropic, whose Claude service our software used, keeps what we sent for 30 days, or up to 2 years if its safety systems flagged a session, and longer only for the law, a dispute or misuse. Under its commercial terms, on an API key from Anthropic's Console: Anthropic may not train its models on what we send, and handles it as our processor under a data processing addendum. Anthropic deletes what we sent within 30 days, or keeps it up to 2 years if its safety systems flagged a session, and longer only for the law, a dispute or misuse. These are Anthropic's published terms as read on 4 December 2026.</li>
-      <li>Google Cloud, for the upload link's machine, not open yet. GitHub, for our website's code only.</li>
+      <li>Instantly, our email tool: what it keeps of a firm's email and attachments, and for how long, under its own terms: not read by us yet. Google Cloud, for the upload link's machine, not open yet. GitHub, for our website's code only.</li>
     </ul>
 
     <h2>9. What we do not have yet</h2>

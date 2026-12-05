@@ -98,7 +98,11 @@ def pdf_text(path):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import samples_check
     pages = samples_check.pdf_pages(path)
-    return norm(' '.join(t for p in pages for t in p)), len(pages)
+    # R6: a sentence can run across a page break, with the running header drawn between its words: drop what every page
+    # repeats (the header) and the page numbers before joining the pages
+    common = set.intersection(*[set(p) for p in pages]) if len(pages) > 1 else set()
+    keep = [t for p in pages for t in p if t not in common and not re.fullmatch(r'Page \d+', t.strip())]
+    return norm(' '.join(keep)), len(pages)
 
 
 def against_plan(sents):
