@@ -41,7 +41,8 @@ def open_day():
     """What else must hold before the setting goes to 'open' (and does not yet, today)."""
     out = []
     sec = text_of(open(os.path.join(ROOT, 'security', 'index.html'), encoding='utf-8').read())
-    chk = text_of(open(os.path.join(ROOT, 'check', 'index.html'), encoding='utf-8').read())
+    chk_path = os.path.join(ROOT, 'check', 'index.html')
+    chk = text_of(open(chk_path, encoding='utf-8').read()) if os.path.exists(chk_path) else ''
     if 'once it opens' in chk:
         out.append('/check/ no longer says the upload link opens later (the accounts lane rewords its page; then python3 '
                    '-I tools/make_check.py)')

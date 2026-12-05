@@ -67,7 +67,20 @@ def source_note():
             'python3 tools/check.py and the evidence review.' % when)
 
 
+HELD = ('the accounts lane corrects four lines an evidence review found untrue (R7: "one per payee"; "each one is a '
+        'line we did not guess"; the copies leave out the intake folder and the answer cache; "You pick the day")')
+
+
+def published():
+    import subprocess
+    out = subprocess.run(['git', 'ls-files', 'check/index.html'], cwd=ROOT, capture_output=True, text=True).stdout
+    return bool(out.strip())
+
+
 def main(argv):
+    if '--check' in argv and not published():
+        print('make_check --check: /check/ is held, not published, until %s; nothing to check in what a push publishes' % HELD)
+        return 0
     if '--check' in argv:
         text = open(TXT, encoding='utf-8').read()
         page = open(PAGE, encoding='utf-8').read()

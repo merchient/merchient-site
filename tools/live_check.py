@@ -72,8 +72,7 @@ LIVE_FILES = {
     'tools/upload_check.py',  # R6: the day the upload page opens
     'tools/link_check.py',  # R6: every link answers
     'watch/play.js', 'tools/make_play.py',  # R7: /watch/ plays itself
-    'check/index.html', 'check/merchient-how-to-check-our-work.txt', 'check/merchient-how-to-check-our-work.pdf',
-    'tools/make_check.py',  # R7: how to check our work
+    'tools/make_check.py',  # R7: how to check our work (the page itself is held; build.py says why)
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page

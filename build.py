@@ -38,7 +38,7 @@ PRICE_PER_MONTH_BEHIND = ''  # Akhil's to set, in dollars per month behind ('120
 WEEKLY_CAP = ''  # Akhil's to set, a whole number of jobs a week ('5'); empty shows nothing
 PRICE_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-accounts', 'config', 'cleanup-prices.json')
 
-SITEMAP = ('', 'cleanup/', 'tax-firms/', 'bookkeeping-firms/', 'test-us/', 'watch/', 'proof/', 'check/', 'questions/', 'blackout/', 'your-data/', 'security/', 'nda/', 'consent/', 'privacy/', 'terms/')
+SITEMAP = ('', 'cleanup/', 'tax-firms/', 'bookkeeping-firms/', 'test-us/', 'watch/', 'proof/', 'questions/', 'blackout/', 'your-data/', 'security/', 'nda/', 'consent/', 'privacy/', 'terms/')
 NAV = (('cleanup/', 'Catch-up and cleanup'), ('test-us/', 'Test us'), ('proof/', 'How we check our work'), ('questions/', 'Hard questions'), ('blackout/', 'Black out names'), ('your-data/', 'Your data'), ('security/', 'Security'),
        ('nda/', 'Confidentiality agreement'), ('consent/', 'Client consent'), ('samples/', 'Sample'), ('privacy/', 'Privacy'), ('terms/', 'Terms'))
 FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index.html', 'blackout/index.html', 'your-data/index.html',
@@ -47,8 +47,9 @@ FOOTED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'proof/index
           'samples/year-cleanup/index.html', 'privacy/index.html', 'terms/index.html', 'watch/index.html', '404.html',
           'tax-firms/index.html', 'bookkeeping-firms/index.html',  # R5, stage 2: a page for each kind of firm
           'questions/index.html',  # R5, stage 3: the hard questions
-          'security/index.html',  # R5, stage 1: the written security plan
-          'check/index.html')  # R7, stage 3: how to check our work
+          'security/index.html')  # R5, stage 1: the written security plan
+# R7, stage 3: /check/ (the accounts lane's one page) is held, not published, until the accounts lane corrects four lines
+# (reports/2026-12-05-R7.md); then add 'check/' to SITEMAP and 'check/index.html' to FOOTED, and its links back.
 KINDS = ('tax-firms/index.html', 'bookkeeping-firms/index.html')  # R5, stage 2
 PRICED = ('index.html', 'cleanup/index.html', 'terms/index.html') + KINDS
 CAPPED = ('index.html', 'cleanup/index.html', 'test-us/index.html', 'terms/index.html') + KINDS
