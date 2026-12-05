@@ -54,9 +54,11 @@ def page(kind, words, art):
     head = t[:t.index('<body>')]
     head = re.sub(r'<title>[^<]*</title>', '<title>Catch-up: a three-month sample on a made-up %s · Merchient</title>'
                   % words, head)
-    head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A one-page sample on '
-                  'a made-up %s from our practice papers: the three-month test, from the bank and card statements and the '
-                  'chart of accounts. It is not advice.">' % words, head)
+    plus = re.search(r'\(plus ([^)]*)\)', art)  # R8 review: the papers beyond the statements, as the sample's heading names them
+    extra = (', plus %s' % plus.group(1).replace('&#x27;', "'")) if plus else ''
+    head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="A one-page '
+                  'sample on a made-up %s from our practice papers: the three-month test, from the bank and card statements '
+                  'and the chart of accounts%s. It is not advice.">' % (words, escape(extra)), head)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://merchient.com/samples/%s/">'
                   % kind, head)
     others = ' · '.join('<a href="../%s/">a%s %s</a>' % (k, 'n' if w[0] in 'aeiou' else '', w)

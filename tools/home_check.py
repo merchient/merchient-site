@@ -52,7 +52,7 @@ EXPECTED = [
     'More for bookkeeping firms',  # R5, stage 2
     'What you send',
     "The bank and card statements for each month behind, and your chart of accounts, with names covered. If the client "
-    "has a payroll register or a card-processor payout report, send that too. For the test we do not need the client's "
+    "has a payroll register, a card-processor payout report, a marketplace's settlement report or a loan statement, send that too. For the test we do not need the client's "
     "old books; for a full catch-up, send them if you have them: they help.",  # R2: K12's cut list
     'What comes back',
     'The books for those months: every month tied to the bank statement to the cent, or the difference shown and why. '
