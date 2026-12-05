@@ -71,6 +71,7 @@ LIVE_FILES = {
     'tools/qa_check.py',  # R6: QA's lines
     'tools/upload_check.py',  # R6: the day the upload page opens
     'tools/link_check.py',  # R6: every link answers
+    'watch/play.js', 'tools/make_play.py',  # R7: /watch/ plays itself
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
@@ -87,7 +88,8 @@ EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; 
 if build.UPLOAD == 'open':  # R6: the upload page, once Akhil opens it (build.py UPLOAD); a link, nothing loaded from it
     EXTERNAL['test-us/index.html'] = ('https://files.merchient.com/w',)
 DRAFT = 'Draft: to be read by a lawyer before use'
-SCRIPTED = {'blackout/index.html': ('blackout/blackout.js', 'blackout/blackout-pdf.js')}
+SCRIPTED = {'blackout/index.html': ('blackout/blackout.js', 'blackout/blackout-pdf.js'),
+            'watch/index.html': ('watch/play.js',)}  # R7: the play mode's own file
 PINNED = {  # PDF.js 6.5.438 from the npm registry, unchanged (blackout/pdfjs/SOURCE.txt)
     'blackout/pdfjs/pdf.min.mjs': '3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440',
     'blackout/pdfjs/pdf.worker.min.mjs': '1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa',

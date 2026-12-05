@@ -702,3 +702,38 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
 .proof-miss { padding: 10px 12px; border-left: 6px solid var(--accent); background: var(--label); font-weight: 700; }
 .proof-built, .proof-files { color: var(--muted); font-size: var(--t-s); }
 .proof-files code, .proof-built code { font-size: .92em; overflow-wrap: anywhere; }
+
+/* R7: /watch/ plays itself, 45 seconds, once, no sound. tools/make_play.py writes the six timings between the play
+   markers below; watch/play.js adds "Play again" and, for ?frame=1, shows the steps alone in a 16 by 9 frame. */
+.play { margin: 18px 0 30px; }
+.play h2 { margin-top: 0; }
+.play-note { color: var(--muted); font-size: var(--t-s); }
+.play-stage { position: relative; display: grid; align-items: center; min-height: 15rem; padding: 30px 22px 24px; border: 3px solid var(--ink); background: var(--label); overflow: hidden; }
+.play-bar { position: absolute; left: 0; top: 0; width: 100%; height: 6px; background: var(--accent); transform-origin: 0 50%; }
+.play-step { grid-area: 1 / 1; opacity: 0; }
+.play-count { margin: 0 0 10px; font: 700 var(--t-xs)/1.3 var(--narrow); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.play-caption { margin: 0; font-size: var(--t-xl); font-weight: 600; line-height: 1.3; }
+.play-again { margin-top: 12px; padding: 10px 16px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 var(--t-s)/1 var(--sans); cursor: pointer; }
+@keyframes play-step { 0% { opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes play-last { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes play-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .play-stage { display: block; }
+  .play-step { margin-bottom: 16px; opacity: 1; animation: none !important; }
+  .play-bar { display: none; }
+}
+html.frame .site-header, html.frame .site-footer, html.frame main .wrap > :not(.play), html.frame .play > :not(.play-stage) { display: none; }
+html.frame .play-stage { position: fixed; inset: 0; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); min-height: 0; margin: auto; padding: 7% 9%; border: 0; }
+html.frame .play-caption { font-size: min(4.4vw, 7.8vh); }
+html.frame .play-count { font-size: min(1.7vw, 3vh); }
+html.frame .play-bar { height: 1.2%; }
+/* play */
+/* written by tools/make_play.py (R7): the six steps of /watch/'s play, 45 seconds, once */
+.play-step.s1 { animation: play-step 6s linear 0s 1 both; }
+.play-step.s2 { animation: play-step 8s linear 6s 1 both; }
+.play-step.s3 { animation: play-step 10s linear 14s 1 both; }
+.play-step.s4 { animation: play-step 8s linear 24s 1 both; }
+.play-step.s5 { animation: play-step 7s linear 32s 1 both; }
+.play-step.s6 { animation: play-last 6s linear 39s 1 both; }
+.play-bar { animation: play-bar 45s linear 0s 1 both; }
+/* /play */

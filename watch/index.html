@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watch one job, step by step · Merchient</title>
 <meta name="description" content="The three-month test on the made-up business of our sample, step by step: the papers that arrived, the grid, ten lines and why, the questions, the ties to the bank, and what comes back. Every figure is read from that job's own files.">
@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
+<script src="play.js" defer></script>
 </head>
 <body>
 
@@ -32,6 +33,21 @@
   <div class="wrap wide">
     <p class="kicker">For accounting firms</p>
     <h1>Watch one job, step by step</h1>
+    <!-- play -->
+    <section class="play" aria-labelledby="play-title">
+      <h2 id="play-title">In 45 seconds: the full catch-up</h2>
+      <p class="play-note">Page 2 of our two-page sample, another made-up business. It plays once, with no sound.</p>
+      <div class="play-stage" role="group" aria-label="The full catch-up in six steps">
+        <div class="play-bar"></div>
+        <div class="play-step s1"><p class="play-count">1 of 6</p><p class="play-caption">A client 12 months behind. A made-up business, a real run.</p></div>
+        <div class="play-step s2"><p class="play-count">2 of 6</p><p class="play-caption">What came in: 42 files. 4,025 bank and card lines, 2,347 of them not in the books at all.</p></div>
+        <div class="play-step s3"><p class="play-count">3 of 6</p><p class="play-caption">The grid of months. 34 account-months tie to the bank statement to the cent. 2 show the difference and why.</p></div>
+        <div class="play-step s4"><p class="play-count">4 of 6</p><p class="play-caption">What we fixed: 6 duplicates removed, 4 sales tax payments booked as expense, 3 owner draws booked as expense, 2 transfers booked as income.</p></div>
+        <div class="play-step s5"><p class="play-count">5 of 6</p><p class="play-caption">What we ask instead of guessing: 9 lines wait for the firm's answer. "Six checks cleared with no payee. Who was each paid to?"</p></div>
+        <div class="play-step s6"><p class="play-count">6 of 6</p><p class="play-caption">Back in 48 hours. You review and bill it. Test us on 3 months of one client, at no charge. merchient.com</p></div>
+      </div>
+    </section>
+    <!-- /play -->
     <div class="made-up">
       <p><strong>This business is made up.</strong> It is page 1 of <a href="../samples/year-cleanup/">our two-page sample</a>, from our practice papers: its name, people and every amount are invented, and we checked the job against its answer key.</p>
     </div>

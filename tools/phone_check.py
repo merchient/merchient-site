@@ -8,8 +8,8 @@ Reads only this folder: every page that carries the footer (build.py's FOOTED) a
      cell of its body carries data-label (its column's name, shown beside it), or is empty;
   3. a <details> (text behind a second tap), an <iframe>, a <form>, a <video> or <audio> that plays by itself;
   4. tracking: a page whose Content-Security-Policy is not default-src 'none' (so nothing loads from anywhere else,
-     and no beacon or analytics can run), a script on any page but those in SCRIPTED (only /blackout/, its own two
-     files), or one of those files touching cookies, localStorage, sessionStorage, IndexedDB or sendBeacon, or fetching.
+     and no beacon or analytics can run), a script on any page but those in SCRIPTED (/blackout/, its own two files;
+     /watch/, its play.js), or one of those files touching cookies, localStorage, sessionStorage, IndexedDB or sendBeacon, or fetching.
 The browser run of R5 (reports/tools/r5_phone_check.js, local) read every page in Chrome at 320, 360 and 390 px.
 """
 import os
@@ -22,8 +22,8 @@ sys.path.insert(0, ROOT)
 import build  # noqa: E402
 
 VIEWPORT = 'width=device-width, initial-scale=1'
-SCRIPTED = {'blackout/index.html': ('blackout.js', 'blackout-pdf.js')}
-SITE_SCRIPTS = ('blackout/blackout.js', 'blackout/blackout-pdf.js')
+SCRIPTED = {'blackout/index.html': ('blackout.js', 'blackout-pdf.js'), 'watch/index.html': ('play.js',)}  # R7
+SITE_SCRIPTS = ('blackout/blackout.js', 'blackout/blackout-pdf.js', 'watch/play.js')
 TRACKING = re.compile(r'document\.cookie|localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|WebSocket|'
                       r'EventSource|navigator\.(?:geolocation|userAgentData)|\bfetch\s*\(')
 
