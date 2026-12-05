@@ -56,6 +56,42 @@ TERMS_ROW = (build.TERMS[CASE], 'source',
                  [(AGR, "Anthropic's published terms, as we read them on 4 December 2026")]),
              {'open': [('not yet decided',)], 'personal': [('30 days',)], 'commercial': [('data processing addendum',)]}[CASE])
 
+# R6, stage 4: the rows build.py's upload setting switches (UPLOAD_TEXT), for today (email) and the day the upload
+# page opens. The open rows promise what the data sheet must then hold (files.merchient.com, the authenticator step), so
+# trust_check fails a flip to 'open' until the accounts lane's data sheet says it.
+OPEN_DOC = os.path.join(CODE, 'merchient-app', 'docs', 'HANDOVER-OPEN.md')
+APP_R5 = os.path.join(CODE, 'merchient-emailkit', 'out', 'R5-app-report.md')
+UPLOAD_ROWS_ALL = {
+    'email': {
+        'where': [('Once our handover link opens, and you use it: on its server (api.merchient.com, a Google Cloud machine).',
+                   'source', [(K12V, 'Handover files would sit on api.merchient.com, a Google Cloud machine'),
+                              (DEPLOY, 'Google Cloud')],
+                   [('api.merchient.com',), ('Not open yet',)])],
+        'delete': [("Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly's inbox, on the "
+                    "handover link's server and on Akhil's computer.", 'source',
+                    [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"'), (PLACES, '"key": "handover"')],
+                    [('mailbox',), ('Instantly',), ('upload link',), ('computer',)])],
+    },
+    'open': {
+        'where': [("When you send them through our upload page: on its server, files.merchient.com, a Google Cloud "
+                   "machine in Iowa, USA, where each job's files are sealed with a key of their own.", 'source',
+                   [(OPEN_DOC, 'files.merchient.com'), (OPEN_DOC, '(Iowa, USA)'), (OPEN_DOC, 'AES-256-GCM, a key per job')],
+                   [('files.merchient.com',)]),
+                  ('You sign in to the page in two steps: a code sent to your email address, then a code from an '
+                   'authenticator app.', 'source',
+                   [(APP_R5, 'Step 1, an emailed code'), (APP_R5, 'Step 2, an authenticator app')],
+                   [('authenticator',)])],
+        'delete': [("Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly's inbox, on "
+                    "our upload page's server (files.merchient.com) and on Akhil's computer.", 'source',
+                    [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"'), (PLACES, '"key": "handover"'),
+                     (OPEN_DOC, 'files.merchient.com')],
+                    [('mailbox',), ('Instantly',), ('files.merchient.com',), ('computer',)]),
+                   ("On the upload page, your firm's owner can also delete a job's files there at once.", 'source',
+                    [(APP_R5, "the owner's alone")], None)],
+    },
+}
+UPLOAD_ROWS = UPLOAD_ROWS_ALL[build.UPLOAD]
+
 TRACE = {
     'your-data/index.html': [
         ('Where the files you send us sit, who reads them, what Anthropic keeps, how your files are deleted, what we do '
@@ -74,9 +110,7 @@ TRACE = {
          'firms are sent through, where replies and their attachments also arrive.', 'source',
          [(PLACES, 'the mailbox the firm emailed'), (PLACES, "Instantly's inbox (Unibox): the same email and attachments")],
          [('mailbox',), ('Instantly',)]),
-        ('Once our handover link opens, and you use it: on its server (api.merchient.com, a Google Cloud machine).',
-         'source', [(K12V, 'Handover files would sit on api.merchient.com, a Google Cloud machine'), (DEPLOY, 'Google Cloud')],
-         [('api.merchient.com',), ('Not open yet',)]),
+        *UPLOAD_ROWS['where'],
         ("While we work on them: on Akhil's computer, where our software reads them, and with Anthropic's Claude AI "
          'service, which our software sends them to for reading.', 'source',
          [(AUDIT, "read by our software, which runs on Anthropic's Claude AI service"), (DS, 'on one computer, a Mac')],
@@ -104,10 +138,7 @@ TRACE = {
          [('within 7 days of a written request',), ('30 days after the result goes',)]),
         ('This is in the confidentiality agreement we send firms, a draft until a lawyer has read it.', 'source',
          [(AGR, 'returns or deletes the sender')] + DRAFT, None),
-        ("Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly's inbox, on the handover "
-         "link's server and on Akhil's computer.", 'source',
-         [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"'), (PLACES, '"key": "handover"')],
-         [('mailbox',), ('Instantly',), ('upload link',), ('computer',)]),
+        *UPLOAD_ROWS['delete'],
         ('Akhil deletes each one by hand, and we confirm each place to you in writing.', 'source',
          [(PLACES, 'records that a person deleted the files there'), (AGR, 'and confirms each place in writing')],
          [('Akhil deletes',), ('confirmed to the firm in writing',)]),

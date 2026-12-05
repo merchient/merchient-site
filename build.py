@@ -70,6 +70,42 @@ TERMS = {
                   "misuse), so your files are used only for your job.",
 }
 TERMS_RE = re.compile(r'(<!-- terms -->)(.*?)(<!-- /terms -->)', re.S)
+# R6, stage 4: the day the upload page opens. 'email' today: files come by email. 'open' on the day Akhil opens
+# files.merchient.com (the app lane's docs/HANDOVER-OPEN.md, option A): /your-data/ and /test-us/ then name it and its
+# two-step sign-in. Each <!-- upload:<slot> --> ... <!-- /upload:<slot> --> pair holds UPLOAD_TEXT[(page, slot)][UPLOAD];
+# tools/upload_check.py proves the other version is on no published page.
+UPLOAD = 'email'
+UPLOADED = ('your-data/index.html', 'test-us/index.html')
+UPLOAD_RE = re.compile(r'(<!-- upload:([a-z]+) -->)(.*?)(<!-- /upload:\2 -->)', re.S)
+UPLOAD_TEXT = {
+    ('your-data/index.html', 'where'): {
+        'email': '<li><strong>Once our handover link opens, and you use it:</strong> on its server (api.merchient.com, '
+                 'a Google Cloud machine).</li>',
+        'open': '<li><strong>When you send them through our upload page:</strong> on its server, files.merchient.com, '
+                'a Google Cloud machine in Iowa, USA, where each job\'s files are sealed with a key of their own. You sign '
+                'in to the page in two steps: a code sent to your email address, then a code from an authenticator '
+                'app.</li>',
+    },
+    ('your-data/index.html', 'delete'): {
+        'email': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox, on '
+                 'the handover link\'s server and on Akhil\'s computer. Akhil deletes each one by hand, and we confirm '
+                 'each place to you in writing. Nothing deletes on its own. Anthropic\'s copy is deleted on Anthropic\'s '
+                 'terms, not by us.</p>',
+        'open': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox, on '
+                'our upload page\'s server (files.merchient.com) and on Akhil\'s computer. Akhil deletes each one by '
+                'hand, and we confirm each place to you in writing. Nothing deletes on its own. Anthropic\'s copy is '
+                'deleted on Anthropic\'s terms, not by us. On the upload page, your firm\'s owner can also delete a '
+                'job\'s files there at once.</p>',
+    },
+    ('test-us/index.html', 'start'): {
+        'email': '<p>To start, write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a>.</p>',
+        'open': '<p>To start, write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a>. Once we have set '
+                'up your firm\'s page, you can send the files there instead of by email: at '
+                '<a href="https://files.merchient.com/w">files.merchient.com/w</a> you sign in in two steps, a code sent '
+                'to your email address and then a code from an authenticator app on your phone. Files sent there do '
+                'not pass through our mailbox or Instantly.</p>',
+    },
+}
 
 NAV_RE = re.compile(r'<nav class="footer-links" aria-label="Site">.*?</nav>', re.S)
 PRICE_RE = re.compile(r'(<!-- price -->)(.*?)(<!-- /price -->)', re.S)
@@ -153,6 +189,22 @@ def cap_lines():
             'himself.</p>\n    ' % (c, 'job' if c == '1' else 'jobs'))
 
 
+def upload_case():
+    if UPLOAD not in ('email', 'open'):
+        sys.exit('build.py: UPLOAD is %r, not email or open' % UPLOAD)
+    return UPLOAD
+
+
+def upload_blocks(rel, text, case=None):
+    """The page with each upload slot holding its text for the case (UPLOAD unless given)."""
+    case = case or upload_case()
+    slots = [m.group(2) for m in UPLOAD_RE.finditer(text)]
+    want = sorted(slot for page, slot in UPLOAD_TEXT if page == rel)
+    if sorted(slots) != want:
+        sys.exit('build.py: %s needs the upload slots %s, found %s' % (rel, want, sorted(slots)))
+    return UPLOAD_RE.sub(lambda m: m.group(1) + UPLOAD_TEXT[(rel, m.group(2))][case] + m.group(4), text)
+
+
 def built(rel, text):
     """The page as build.py writes it."""
     if rel in FOOTED:
@@ -173,6 +225,8 @@ def built(rel, text):
         if not CAP_RE.findall(text):
             sys.exit('build.py: %s needs at least one <!-- cap --> ... <!-- /cap --> pair' % rel)
         text = CAP_RE.sub(lambda m: m.group(1) + cap_lines() + m.group(3), text)
+    if rel in UPLOADED:
+        text = upload_blocks(rel, text)
     return text
 
 
@@ -183,12 +237,13 @@ def main():
     if args not in ([], ['--check']):
         sys.exit('usage: python3 build.py [--check]')
     missing = [p or '/' for p in SITEMAP if not os.path.isfile(os.path.join(ROOT, p, 'index.html'))]
-    missing += [rel for rel in set(FOOTED) | set(PRICED) | set(CAPPED) | set(TERMED) if not os.path.isfile(os.path.join(ROOT, rel))]
+    missing += [rel for rel in set(FOOTED) | set(PRICED) | set(CAPPED) | set(TERMED) | set(UPLOADED)
+                if not os.path.isfile(os.path.join(ROOT, rel))]
     missing += [t for t, _l in NAV if not os.path.isfile(os.path.join(ROOT, t, 'index.html'))]
     if missing:
         sys.exit('build.py: a listed page does not exist: ' + ', '.join(sorted(set(missing))))
     wants = {'sitemap.xml': sitemap()}
-    for rel in sorted(set(FOOTED) | set(PRICED) | set(CAPPED) | set(TERMED)):
+    for rel in sorted(set(FOOTED) | set(PRICED) | set(CAPPED) | set(TERMED) | set(UPLOADED)):
         with open(os.path.join(ROOT, rel), encoding='utf-8') as f:
             wants[rel] = built(rel, f.read())
     stale = []
@@ -217,9 +272,10 @@ def main():
         if stale:
             print('build.py --check: out of date: ' + ', '.join(stale))
             sys.exit(1)
-        print('build.py --check: up to date (sitemap.xml lists %d pages; %d footers; price %s; weekly cap %s)'
-              % (len(SITEMAP), len(FOOTED), 'not set, so no number shows' if not PRICE else '$' + PRICE,
-                 'not set' if not CAP else CAP))
+        print('build.py --check: up to date (sitemap.xml lists %d pages; %d footers; price %s; weekly cap %s; upload '
+              'page %s)' % (len(SITEMAP), len(FOOTED), 'not set, so no number shows' if not PRICE else '$' + PRICE,
+                            'not set' if not CAP else CAP,
+                            'not open: files come by email' if upload_case() == 'email' else 'open (files.merchient.com)'))
         return
     for rel in stale:
         with open(os.path.join(ROOT, rel), 'w', encoding='utf-8', newline='\n') as f:

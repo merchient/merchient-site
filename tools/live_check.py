@@ -69,6 +69,7 @@ LIVE_FILES = {
     'security/index.html', 'tools/make_security.py', 'tools/security.json',  # R5: the written security plan (not the plan itself yet)
     'tools/phone_check.py',  # R5: fit for a phone, no tracking
     'tools/qa_check.py',  # R6: QA's lines
+    'tools/upload_check.py',  # R6: the day the upload page opens
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
@@ -82,6 +83,8 @@ EXTERNAL = {'consent/index.html': (  # the official sources /consent/ rests on; 
     'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301',
     'https://www.irs.gov/irb/2013-03_IRB',
     'https://www.irs.gov/tax-professionals/section-7216-information-center')}
+if build.UPLOAD == 'open':  # R6: the upload page, once Akhil opens it (build.py UPLOAD); a link, nothing loaded from it
+    EXTERNAL['test-us/index.html'] = ('https://files.merchient.com/w',)
 DRAFT = 'Draft: to be read by a lawyer before use'
 SCRIPTED = {'blackout/index.html': ('blackout/blackout.js', 'blackout/blackout-pdf.js')}
 PINNED = {  # PDF.js 6.5.438 from the npm registry, unchanged (blackout/pdfjs/SOURCE.txt)
