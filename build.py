@@ -119,6 +119,11 @@ UPLOAD_TEXT = {
 }
 
 NAV_RE = re.compile(r'<nav class="footer-links" aria-label="Site">.*?</nav>', re.S)
+# R8, stage 3: the one next step, the same on every footed page (the 404 page aside), between <main> and the footer:
+# see the sample, then reply to the email, in two sentences QA has passed. NEXT_EXTRA takes the content lane's
+# "no login, no dashboard, nothing to set up" sentence once QA has passed it (empty until then).
+NEXT_RE = re.compile(r'(<!-- next -->)(.*?)(<!-- /next -->)', re.S)
+NEXT_EXTRA = ''
 PRICE_RE = re.compile(r'(<!-- price -->)(.*?)(<!-- /price -->)', re.S)
 CAP_RE = re.compile(r'(<!-- cap -->)(.*?)(<!-- /cap -->)', re.S)
 
@@ -140,6 +145,18 @@ def footer_nav(rel):
         else:
             links.append('<a href="%s%s">%s</a>' % ('../' * folder.count('/'), target, label))
     return '<nav class="footer-links" aria-label="Site">%s</nav>' % ' '.join(links)
+
+
+def next_step(rel):
+    """The next step for the page at rel, its links relative to it."""
+    folder = '' if rel == 'index.html' else rel[:-len('index.html')]
+    up = '../' * folder.count('/')
+    extra = (' ' + NEXT_EXTRA) if NEXT_EXTRA else ''
+    return ('\n<section class="next-step" aria-labelledby="next-step">\n  <div class="wrap narrow">\n'
+            '    <h2 id="next-step">The next step</h2>\n'
+            '    <p>You can see what comes back before you send anything: <a href="%ssamples/year-cleanup/">a two-page '
+            'sample on two made-up businesses</a>. Reply to the email you received, or write to '
+            '<a href="mailto:akhil@merchient.com">akhil@merchient.com</a>.%s</p>\n  </div>\n</section>\n' % (up, extra))
 
 
 def dollars(v):
@@ -238,6 +255,10 @@ def built(rel, text):
         text = CAP_RE.sub(lambda m: m.group(1) + cap_lines() + m.group(3), text)
     if rel in UPLOADED:
         text = upload_blocks(rel, text)
+    if rel in FOOTED and rel != '404.html':
+        if len(NEXT_RE.findall(text)) != 1:
+            sys.exit('build.py: %s needs exactly one <!-- next --> ... <!-- /next --> pair' % rel)
+        text = NEXT_RE.sub(lambda m: m.group(1) + next_step(rel) + m.group(3), text)
     return text
 
 

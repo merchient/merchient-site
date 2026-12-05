@@ -737,3 +737,7 @@ html.frame .play-bar { height: 1.2%; }
 .play-step.s6 { animation: play-last 6s linear 39s 1 both; }
 .play-bar { animation: play-bar 45s linear 0s 1 both; }
 /* /play */
+
+/* R8: the one next step, the same on every page (build.py writes it between <main> and the footer) */
+.next-step { margin-top: 10px; padding: 26px 0 30px; border-top: 4px solid var(--ink); }
+.next-step h2 { margin-top: 0; }

@@ -30,6 +30,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_sample  # noqa: E402  (blocks, article, named: the site's own reader of the practice lane's samples)
 import samples_check  # noqa: E402
+sys.path.insert(0, ROOT)
+import build  # noqa: E402  (the footer and the next step, as build.py writes every page)
 
 SRC = os.path.join(os.path.expanduser('~'), 'code', 'merchient-practice', 'delivery', 'samples')
 KINDS = (('building-contractor', 'building contractor'), ('online-seller', 'online seller'),
@@ -82,11 +84,11 @@ def page(kind, words, art):
     </div>
 
 %(art)s
-    <h2 id="next">The next step</h2>
-    <p>Reply to the email you received, or write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a>.</p>
     <p><a href="../year-cleanup/">The two-page sample</a> · %(others)s · <a href="../../watch/">Watch one job, step by step</a></p>
   </div>
 </main>
+
+<!-- next --><!-- /next -->
 
 ''' % {'words': words, 'kind': kind, 'art': art, 'others': others}) + foot
 
@@ -154,7 +156,7 @@ def check_kind(kind, words):
     problems, notes = [], []
     pages = make_sample.blocks(pdf)
     art = make_sample.article(pages)
-    if open(rel, encoding='utf-8').read() != page(kind, words, art):
+    if open(rel, encoding='utf-8').read() != build.built(os.path.relpath(rel, ROOT), page(kind, words, art)):
         problems.append('the page is not what its PDF gives: run python3 -I tools/make_kind_samples.py')
     people = make_sample.named(pages)
     if people:
@@ -209,7 +211,7 @@ def main(argv):
         shutil.copyfile(src_pdf, pdf)
         os.makedirs(os.path.dirname(rel), exist_ok=True)
         with open(rel, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(page(kind, words, make_sample.article(make_sample.blocks(pdf))))
+            f.write(build.built(os.path.relpath(rel, ROOT), page(kind, words, make_sample.article(make_sample.blocks(pdf)))))
         print('make_kind_samples: copied the %s sample and wrote samples/%s/' % (words, kind))
     return 0
 

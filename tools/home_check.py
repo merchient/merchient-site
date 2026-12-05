@@ -74,8 +74,6 @@ EXPECTED = [
     'sent through; once our handover link opens, files sent through it sit on its server. Deleting covers every one of '
     "them. What Anthropic's service keeps is set by Anthropic's terms, not by us.",  # K4b reviews 5 and 6
     'The catch-up, step by step · Your data · Client consent for work outside the US',
-    'Contact',
-    'Reply to the email you received, or write to akhil@merchient.com.',
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),
 ]
