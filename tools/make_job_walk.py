@@ -256,6 +256,13 @@ def owner_words(d):
     return [w for w in re.findall(r'[A-Za-z]{3,}', owner)]
 
 
+def held_counts(d):
+    """(lines held in Ask the firm, questions that hold any of them, questions that only confirm what the job booked)."""
+    held = {x['line_id'] for x in d['ledger'] if x['category'] == 'Ask the firm'}
+    holding = sum(1 for q in d['questions'] if set(q['lines']) & held)
+    return len(held), holding, len(d['questions']) - holding
+
+
 def main(argv):
     page = open(PAGE, encoding='utf-8').read()
     m = BLOCK.search(page)
@@ -284,7 +291,9 @@ def main(argv):
     pdf = ' '.join(samples_check.pdf_text_plain(SAMPLE_PDF)[0])
     sample = [('%d files' % d['report']['files_received']), ('%d lines in a clean ledger' % len(d['ledger'])),
               ('%d account-months tie' % sum(1 for r in d['recon'] if r['status'] == 'ties')),
-              ('%d held for %d questions' % (sum(1 for x in d['ledger'] if x['category'] == 'Ask the firm'), len(d['questions']))),
+              # R7: the corrected sample counts only the questions that hold lines, and names the ones that confirm
+              ('%d held for %d questions' % held_counts(d)[:2]),
+              ('%d more question%s you to confirm what we did' % (held_counts(d)[2], ' asks' if held_counts(d)[2] == 1 else 's ask')),
               ('%.1f minutes from papers' % d['run_result']['wall_minutes'])] + [q['question'] for q in d['questions']]
     for s in sample:
         if ' '.join(s.split()) not in pdf:
