@@ -68,6 +68,7 @@ LIVE_FILES = {
     'questions/index.html', 'tools/make_questions.py', 'tools/questions.json',  # R5: the hard questions
     'security/index.html', 'tools/make_security.py', 'tools/security.json',  # R5: the written security plan (not the plan itself yet)
     'tools/phone_check.py',  # R5: fit for a phone, no tracking
+    'tools/qa_check.py',  # R6: QA's lines
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page

@@ -31,6 +31,14 @@ SRC_PDF = os.path.join(SRC, 'security-plan.pdf')
 RECORD = os.path.join(ROOT, 'tools', 'security.json')
 PAGE = os.path.join(ROOT, 'security', 'index.html')
 UNCONFIRMED = 'to confirm'
+# QA's lines (its K12 gate): a sentence of the plan QA marks CUT OR CHANGE stays off the page until the accounts lane
+# corrects it in the plan. R6: what Instantly keeps after we delete is not known (gate of 5 Dec 2026, 00:48); the next
+# sentence of the plan ("Its own terms ...") would have no subject without it, so it goes too.
+CUT = {
+    "Instantly, our email tool: it keeps a firm's email and attachments until we delete them.":
+        "QA, K12 gate of 5 Dec 2026 00:48: what Instantly keeps after we delete is not known",
+    "Its own terms on what it keeps: not read by us yet.": "its subject is the cut sentence above",
+}
 
 
 def norm(s):
@@ -115,6 +123,7 @@ def main(argv):
     page = argv[argv.index('--page') + 1] if '--page' in argv else None
     sents = page_sentences(page)
     always = ['a line the plan marks "to confirm" is on the page: "%s"' % s for s in sents if UNCONFIRMED in s]
+    always += ['a sentence QA marked CUT OR CHANGE is on the page (%s): "%s"' % (CUT[s], s) for s in sents if s in CUT]
     if not (os.path.exists(SRC_MD) and os.path.exists(SRC_PDF)):
         for p in always:
             print('FAIL  ' + p)
