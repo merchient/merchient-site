@@ -55,12 +55,20 @@ JOBS = {'three': 'The three-month test', 'full': 'The full catch-up'}
 # catch-up, then four months, one at a time; a grade file's windows are the catch-up and months 1 to 4, in that order.
 MONTHLY = (('practice', 'Practice', 'r5_practice_r2'), ('locked', 'Locked set, run once', 'r5_locked'))
 WINDOWS = ('catch-up', 'month 1', 'month 2', 'month 3', 'month 4')
+# R6 review: the monthly grader also counts, as planted problems, what monthly work meets (practice tools/grade_monthly.py)
+R5_KINDS = (('r5_new_vendor_decided', 'a new payee the papers settle'), ('r5_new_vendor_asked', 'a new payee they do not'),
+            ('r5_answer_held', 'a payee the firm has already answered'), ('r5_owner_purchase', "an owner's purchase"),
+            ('r5_unusual_amount_asked', 'an unusual amount from a known payee'),
+            ('r5_lookalike_asked', 'a payee that looks like a known one'),
+            ('r5_loan_payment_changed', 'a loan payment that changed'),
+            ('r5_overlap_not_booked_twice', 'a bank export that starts in the month before'),
+            ('r5_missing_page_named', 'a page missing from a statement'))
 MCOLUMNS = (
     ('businesses', 'Made-up businesses'),
     ('cat', 'Lines in the right category'),
     ('dollars', 'Dollars in the right category'),
     ('q', 'Questions in the result, for the firm'),
-    ('asked', 'Questions asked instead of guesses'),
+    ('asked', 'Lines the papers could not settle: asked, not guessed'),
     ('am', 'Account-months tied, or the difference named'),
     ('found', 'Planted problems found'),
     ('false', 'Right lines changed wrongly'),
@@ -430,7 +438,8 @@ def whole_sets():
                              'it' if len(first) == 1 else 'each', 'its' if len(first) == 1 else 'their'))
     out = []
     if parts:
-        out.append('Graded whole, as each grade file grades it (both tables together): ' + '; '.join(parts) + '.')
+        out.append('Graded whole, as each grade file grades it (the three-month test and the full catch-up together): '
+                   + '; '.join(parts) + '.')
     return out + stops
 
 
@@ -461,13 +470,15 @@ def block(built):
     L = ['']
     L.append('    <div class="made-up">')
     L.append('      <p><strong>Every figure here comes from made-up businesses, built by our own generator.</strong> They are '
-             'our practice papers, each with an answer key we wrote. A locked set is run once: its keys stay sealed until '
-             'the run is graded, and nothing in that run is changed or rerun afterwards. Not measured yet: a real firm\'s '
-             'papers.</p>')
-    L.append('      <p>Locked set 1 ran on the job as it stood on the morning of 4 December 2026. The practice rows and locked '
-             'set 2 ran on the job as the practice lane changed it later that day. Locked set 3 ran that evening, on the '
-             'job as the practice lane had changed it again; the job has changed since, and these figures do not measure '
-             'those changes yet.</p>')  # R5: r3_locked ran from 19:04 IST; the practice lane's R4 changed the job after 20:12
+             'our practice papers, each with an answer key we wrote. A locked set is run once: its keys stay sealed from '
+             'the job until the run is graded (in the months after the catch-up, the job is given only the firm\'s answer '
+             'to each question it asked, taken from the key), and nothing in that run is changed or rerun afterwards. Not '
+             'measured yet: a real firm\'s papers.</p>')
+    L.append('      <p>Locked set 1 ran on the job as it stood on the morning of 4 December 2026. The practice rows of the '
+             'three-month test and the full catch-up, and locked set 2, ran on the job as the practice lane changed it '
+             'later that day, and locked set 3 that evening, on the job as it had changed again. The months after the '
+             'catch-up ran overnight on 4 to 5 December, on the job as the practice lane changed it once more; the '
+             'three-month and full catch-up tables do not measure that change.</p>')  # R6 review: r5_* graded 00:02 and 00:14
     L.append('    </div>')
     L.append('    <h2>What we measure</h2>')
     L.append('    <ul>')
@@ -499,12 +510,22 @@ def block(built):
                 L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
     for sentence in whole_sets():
         L.append('    <p class="proof-miss">%s</p>' % escape(sentence))
+    present = set()
+    for _k, _n, run in MONTHLY:
+        for place in grade(run)[0]['summary']['places']:
+            present |= set(place['by_type'])
+    kinds = [words for k, words in R5_KINDS if k in present]
+    unknown = sorted(k for k in present if k.startswith('r5_') and k not in dict(R5_KINDS))
+    if unknown:
+        sys.exit('make_proof: the monthly grade files count planted kinds this page has no words for: %s' % unknown)
     L.append('    <h2>The months after the catch-up</h2>')
     L.append('    <p>The same client, month by month: each account opens where the last month closed, and the firm\'s '
-             'answers to earlier questions become rules for the months after, so a month should ask the firm less. On our '
-             'practice papers each made-up business had its catch-up, then four months, one at a time; the answers a firm '
-             'would give came from the answer keys. The locked set ran once, on the job as the second practice round '
-             'left it.</p>')
+             'answers to earlier questions become rules for the months after, so a month should ask the firm less. On this '
+             'site we offer the three-month test and the catch-up; these figures measure the monthly job on practice papers '
+             'only. Each made-up business had its catch-up, then four months, one at a time; the answers a firm would give '
+             'came from the answer keys. The locked set ran once, on the job as the second practice round left it.</p>')
+    L.append('    <p>In these two tables, planted problems also count what monthly work meets: %s.</p>' % (
+        ', '.join(kinds[:-1]) + ' and ' + kinds[-1]))
     for key, name, run in MONTHLY:
         L.append('    <h3>%s</h3>' % name)
         L.append('    <div class="rb-wrap">')
