@@ -1,9 +1,9 @@
 {
  "source": "merchient-content/copy/cleanup/2026-12-04/calls-after/hard-questions.md",
- "source_sha256": "03bc68e3ed5f95ecb989eb1b476ea19ce34738c60fbab5d53dfa7efb89af0864",
- "source_written": "05 Dec 2026 07:51",
+ "source_sha256": "7abc666ec9d0cdd03c84e133ba950d1864da8a16510451c2b6501afa6ed6ff39",
+ "source_written": "05 Dec 2026 08:33",
  "qa_table": "merchient-qa/state/cleanup/judged.tsv",
- "qa_read": "05 Dec 2026 07:59",
+ "qa_read": "05 Dec 2026 10:04",
  "questions": [
   {
    "n": 1,
@@ -72,30 +72,42 @@
    "n": 3,
    "raised": 670,
    "question": "What's the catch with \"no charge\"?",
-   "version": "Say",
-   "why": "its written answer not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\"",
-   "answer": "There's no card and no trial that turns into a bill. You sign a confidentiality agreement and send three months of one client. What it costs you is your review time. If it isn't useful, we stop there.",
+   "version": "Write",
+   "why": null,
+   "answer": "No card, no trial that turns into a bill. Sign a confidentiality agreement, then send three months of one client's statements and your chart of accounts, names covered. It costs your review time. If it isn't useful, we stop; I delete your files from my computer, mailbox and Instantly, confirming each. Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only for the law, a dispute or misuse. Which of its terms apply to your job, I tell you in writing before any file.",
    "sentences": [
     [
-     "There's no card and no trial that turns into a bill.",
+     "No card, no trial that turns into a bill.",
      [
       "a promise we can keep"
      ]
     ],
     [
-     "You sign a confidentiality agreement and send three months of one client.",
+     "Sign a confidentiality agreement, then send three months of one client's statements and your chart of accounts, names covered.",
      [
       "a promise we can keep"
      ]
     ],
     [
-     "What it costs you is your review time.",
+     "It costs your review time.",
      [
       "a promise we can keep"
      ]
     ],
     [
-     "If it isn't useful, we stop there.",
+     "If it isn't useful, we stop; I delete your files from my computer, mailbox and Instantly, confirming each.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only for the law, a dispute or misuse.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "Which of its terms apply to your job, I tell you in writing before any file.",
      [
       "a promise we can keep"
      ]
@@ -143,6 +155,46 @@
    ]
   },
   {
+   "n": 5,
+   "raised": 396,
+   "question": "Who sees our clients' files, and where do they sit?",
+   "version": "Write",
+   "why": null,
+   "answer": "Files are read by our software, on Anthropic's Claude AI service, and by me. Emailed files also sit in my mailbox, in Instantly (our email tool) and on my computer. When you ask, I delete them from each place and confirm each. Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only for the law, a dispute or misuse. Which of its terms apply to your job, I tell you in writing before any file.",
+   "sentences": [
+    [
+     "Files are read by our software, on Anthropic's Claude AI service, and by me.",
+     [
+      "true and shown"
+     ]
+    ],
+    [
+     "Emailed files also sit in my mailbox, in Instantly (our email tool) and on my computer.",
+     [
+      "true and shown"
+     ]
+    ],
+    [
+     "When you ask, I delete them from each place and confirm each.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only for the law, a dispute or misuse.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "Which of its terms apply to your job, I tell you in writing before any file.",
+     [
+      "a promise we can keep"
+     ]
+    ]
+   ]
+  },
+  {
    "n": 6,
    "raised": 317,
    "question": "Who does the work if you're sick, away or full in March, and how many jobs a week?",
@@ -174,9 +226,9 @@
    "n": 7,
    "raised": 311,
    "question": "Does \"48 hours\" mean anything in February? What if you miss it?",
-   "version": "Say",
-   "why": "its written answer not passed by QA yet: \"My reading time is estimated, not measured: we do not have that yet.\"",
-   "answer": "The machine part takes minutes; the 48 hours are for my reading. They start when we have everything, and stop while we wait on you. When a week is full, I tell you the start day before you send.",
+   "version": "Write",
+   "why": null,
+   "answer": "The machine part takes minutes; the 48 hours are for my reading. My reading time is estimated, not measured: we do not have that yet. The clock starts when we have everything and stops while we wait on you. When a week is full, I name the start day before you send.",
    "sentences": [
     [
      "The machine part takes minutes; the 48 hours are for my reading.",
@@ -185,13 +237,19 @@
      ]
     ],
     [
-     "They start when we have everything, and stop while we wait on you.",
+     "My reading time is estimated, not measured: we do not have that yet.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "The clock starts when we have everything and stops while we wait on you.",
      [
       "true and shown"
      ]
     ],
     [
-     "When a week is full, I tell you the start day before you send.",
+     "When a week is full, I name the start day before you send.",
      [
       "a promise we can keep"
      ]
@@ -220,6 +278,62 @@
     ],
     [
      "Files for Xero or QuickBooks Desktop: we do not have that yet.",
+     [
+      "a promise we can keep"
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "raised": 150,
+   "question": "Will you sign an agreement with no blanks? Has a lawyer read it?",
+   "version": "Write",
+   "why": null,
+   "answer": "Our confidentiality agreement has no blanks left to fill; its one open point is which of Anthropic's terms apply, and I tell you that in writing before any file. This is the draft; a lawyer reads it before anyone signs. A lawyer's read of it, or of our service agreement: we do not have that yet.",
+   "sentences": [
+    [
+     "Our confidentiality agreement has no blanks left to fill; its one open point is which of Anthropic's terms apply, and I tell you that in writing before any file.",
+     [
+      "true and shown"
+     ]
+    ],
+    [
+     "This is the draft; a lawyer reads it before anyone signs.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "A lawyer's read of it, or of our service agreement: we do not have that yet.",
+     [
+      "a promise we can keep"
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "raised": 147,
+   "question": "How right are the categories, not just the ties?",
+   "version": "Write",
+   "why": null,
+   "answer": "A tie proves the statements were read completely, not that each category is right. On made-up businesses, our three-month test sets had 98.24 to 99.83 percent of lines in the right category; our proof page shows each set, and each bar a set missed. Numbers from a real firm: we do not have that yet.",
+   "sentences": [
+    [
+     "A tie proves the statements were read completely, not that each category is right.",
+     [
+      "not a claim"
+     ]
+    ],
+    [
+     "On made-up businesses, our three-month test sets had 98.24 to 99.83 percent of lines in the right category; our proof page shows each set, and each bar a set missed.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "Numbers from a real firm: we do not have that yet.",
      [
       "a promise we can keep"
      ]
@@ -275,116 +389,7 @@
      ]
     ]
    ]
-  },
-  {
-   "n": 13,
-   "raised": 133,
-   "question": "How long does our side take: covering names, answering questions, reviewing?",
-   "version": "Say",
-   "why": "its written answer not passed by QA yet: \"Your side is covering names, answering our questions and reviewing.\"",
-   "answer": "We have not measured it, so the honest answer is: we do not have that yet. I will ask how long your review took, so the next firm gets a real number.",
-   "sentences": [
-    [
-     "We have not measured it, so the honest answer is: we do not have that yet.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "I will ask how long your review took, so the next firm gets a real number.",
-     [
-      "a promise we can keep"
-     ]
-    ]
-   ]
-  },
-  {
-   "n": 15,
-   "raised": 98,
-   "question": "Will this replace my staff, or my own work?",
-   "version": "Write",
-   "why": null,
-   "answer": "No. We take catch-up hours in the busy months; you keep the client, answer our questions and approve every result before anything reaches the client. Nothing goes to your client from us. If you do the catch-ups today, the test shows whether we can take some of that load.",
-   "sentences": [
-    [
-     "No.",
-     []
-    ],
-    [
-     "We take catch-up hours in the busy months; you keep the client, answer our questions and approve every result before anything reaches the client.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "Nothing goes to your client from us.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "If you do the catch-ups today, the test shows whether we can take some of that load.",
-     [
-      "not a claim"
-     ]
-    ]
-   ]
-  },
-  {
-   "n": 16,
-   "raised": 85,
-   "question": "Who is Akhil, professionally, and how do we reach him?",
-   "version": "Write",
-   "why": null,
-   "answer": "I'm Akhil Varma, Merchient's founder, working from India. I am not a CPA or an enrolled agent: an accounting credential, we do not have that yet. Your firm's reviewer approves every result. A phone number you can call: we do not have that yet; email reaches me, and I can call you at a time you name.",
-   "sentences": [
-    [
-     "I'm Akhil Varma, Merchient's founder, working from India.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "I am not a CPA or an enrolled agent: an accounting credential, we do not have that yet.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "Your firm's reviewer approves every result.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "A phone number you can call: we do not have that yet; email reaches me, and I can call you at a time you name.",
-     [
-      "a promise we can keep"
-     ]
-    ]
-   ]
   }
  ],
- "left_out": [
-  {
-   "n": 5,
-   "question": "Who sees our clients' files, and where do they sit?",
-   "reason": "written answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\"; spoken answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\""
-  },
-  {
-   "n": 9,
-   "question": "Will you sign an agreement with no blanks? Has a lawyer read it?",
-   "reason": "written answer: not passed by QA yet: \"Our confidentiality agreement is on our website, with no blanks left to fill; its one open point is which of Anthropic's terms apply, and I tell you that in writing before any file.\"; spoken answer: not passed by QA yet: \"Our confidentiality agreement is on our website, with no blanks left to fill.\""
-  },
-  {
-   "n": 10,
-   "question": "How right are the categories, not just the ties?",
-   "reason": "written answer: not passed by QA yet: \"On made-up businesses, our three-month test sets had 98.24 to 99.83 percent of lines in the right category; our proof page shows each set, and where one missed our bar.\"; spoken answer: question 10, spoken answer (R6 review): it does not answer its question: it gives no measure of how right the categories are, and no gap line (/proof/ has the figures)"
-  },
-  {
-   "n": 14,
-   "question": "Why do client files go through your cold-email tool? Can we use only an upload link?",
-   "reason": "written answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\"; spoken answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\""
-  }
- ]
+ "left_out": []
 }
