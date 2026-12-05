@@ -25,6 +25,10 @@ OUTSIDE = {  # the official sources /consent/ rests on (live_check's EXTERNAL); 
     'https://www.irs.gov/irb/2013-03_IRB',
     'https://www.irs.gov/tax-professionals/section-7216-information-center',
 }
+sys.path.insert(0, ROOT)
+import build  # noqa: E402
+if build.UPLOAD == 'open':  # R6: the upload page, once Akhil opens it (build.py UPLOAD); /test-us/ links to it
+    OUTSIDE.add('https://files.merchient.com/w')
 
 
 class Links(HTMLParser):
