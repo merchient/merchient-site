@@ -722,7 +722,7 @@ main:has(#k-seller:checked) .cost-line:not(.c-account) { display: none; }
   .play-step { margin-bottom: 16px; opacity: 1; animation: none !important; }
   .play-bar { display: none; }
 }
-html.frame .site-header, html.frame .site-footer, html.frame main .wrap > :not(.play), html.frame .play > :not(.play-stage) { display: none; }
+html.frame .site-header, html.frame .site-footer, html.frame .next-step, html.frame main .wrap > :not(.play), html.frame .play > :not(.play-stage) { display: none; }
 html.frame .play-stage { position: fixed; inset: 0; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); min-height: 0; margin: auto; padding: 7% 9%; border: 0; }
 html.frame .play-caption { font-size: min(4.4vw, 7.8vh); }
 html.frame .play-count { font-size: min(1.7vw, 3vh); }
