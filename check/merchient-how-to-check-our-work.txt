@@ -1,0 +1,74 @@
+How to check our work, and where your files go
+==============================================
+
+For a firm, its reviewer and its IT adviser. Merchient (Orbline LLC), 30 N Gould St, Ste R,
+Sheridan, WY 82801, USA. As of 5 December 2026.
+
+1. What comes back
+------------------
+
+  - A ledger with one line for each bank and card statement line, each one categorized to your chart
+    of accounts, moved between the client's own accounts, or held for a question.
+  - A grid of every account and month: every month ties to the bank statement to the cent, or we
+    show the difference and why.
+  - What we fixed, by kind and count, and the adjusting entries.
+  - The questions we ask instead of guessing, grouped by payee or kind, the largest dollars first.
+
+2. How to check it
+------------------
+
+  - Hold any month on the grid against the ending balance on that month's statement.
+  - Find any five lines of the ledger on the statement.
+  - Read the questions: every line we did not guess is in one of them, and the rest ask you to
+    confirm what we did.
+
+3. Check us on a client you already finished
+--------------------------------------------
+
+  - Pick a client whose catch-up you already finished, so you can check us against your own books.
+  - If you send your own finished books for that client, a page beside yours: what differs, never
+    who is right.
+
+4. Who reads your files, and where
+----------------------------------
+
+  - Your files are read by our software, which runs on Anthropic's Claude AI service, and by Akhil
+    Varma, our founder, who reads every result before it goes back.
+  - Akhil works from India, so the files are read outside the United States.
+  - The work is done on one computer, a Mac, whose disk is encrypted.
+  - Which of Anthropic's terms a firm's files run under, its personal-plan terms with model training
+    off or its commercial terms, is not decided yet; the firm has it in writing before it sends any
+    file.
+
+5. Where copies sit, and the delete
+-----------------------------------
+
+  - Copies sit in the mailbox you wrote to and in Instantly's inbox, the email tool our replies go
+    through; on the computer we work on, in the intake folder, the job's folders, the working files
+    Claude keeps there and our own cache of its answers; with Anthropic's service; and on the upload
+    link's storage once it opens, if you use it.
+  - Ask in writing and we delete within 7 days of your request, and in any case 30 days after the
+    result goes back, and confirm each place to you in writing.
+  - Nothing deletes on its own: Akhil deletes in each place by hand, and Anthropic's copy is kept on
+    Anthropic's terms.
+
+6. What we do not do
+--------------------
+
+  - We prepare and file no returns and give no tax or accounting advice.
+  - We never connect to a bank, and we never ask for a login to a bank or to your books.
+  - Nothing goes to your client from us.
+
+7. What we do not have yet
+--------------------------
+
+  - Cover: no professional liability (E&O) cover and no cyber cover yet.
+  - An outside audit of our security, such as a SOC 2 report: not yet.
+  - Staff in the United States: none; Akhil is our only worker, and he works from India.
+  - A lawyer's read of our agreement: not yet; until then its first page says so.
+
+8. Tax clients
+--------------
+
+  - The files are read outside the United States, so for a client whose return the firm prepares,
+    the firm may need the client's written consent first (section 7216).
