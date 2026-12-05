@@ -27,6 +27,7 @@ Runs, in order, and exits 1 if any fails:
   python3 -I tools/qa_check.py              no sentence QA judged untrue, or cut or change, is on a published page (R6)
   python3 -I tools/upload_check.py           /your-data/ and /test-us/ under build.py's UPLOAD setting: the switched-off
                                             version is on no published page, and both switch (R6)
+  python3 -I tools/link_check.py            every link on every published page reaches its page and its #part (R6)
   python3 tools/blackout_check.py           the proof that /blackout/ keeps files local and removes what it covers
 """
 import os
@@ -54,6 +55,7 @@ def main(argv):
         [PY, '-I', 'tools/phone_check.py'],
         [PY, '-I', 'tools/qa_check.py'],
         [PY, '-I', 'tools/upload_check.py'],
+        [PY, '-I', 'tools/link_check.py'],
         [PY, 'tools/blackout_check.py'] + (['--index'] if '--index' in argv else []),
     ]
     results = []

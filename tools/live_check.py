@@ -70,6 +70,7 @@ LIVE_FILES = {
     'tools/phone_check.py',  # R5: fit for a phone, no tracking
     'tools/qa_check.py',  # R6: QA's lines
     'tools/upload_check.py',  # R6: the day the upload page opens
+    'tools/link_check.py',  # R6: every link answers
 }
 KEPT = ()  # AUDIT changes: nothing of the old offer is served or linked
 OTHER = ()  # stage 2: samples/month-end-close/ became a redirect to the illustration page
