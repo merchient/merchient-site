@@ -1,9 +1,9 @@
 {
  "source": "merchient-content/copy/cleanup/2026-12-04/calls-after/hard-questions.md",
- "source_sha256": "d5c3ddd4a84cc59c13de8b37cb3b1e6ecedd91e335ff775ed1106fc98a64104d",
- "source_written": "04 Dec 2026 11:33",
+ "source_sha256": "03bc68e3ed5f95ecb989eb1b476ea19ce34738c60fbab5d53dfa7efb89af0864",
+ "source_written": "05 Dec 2026 07:51",
  "qa_table": "merchient-qa/state/cleanup/judged.tsv",
- "qa_read": "04 Dec 2026 23:27",
+ "qa_read": "05 Dec 2026 07:54",
  "questions": [
   {
    "n": 1,
@@ -73,7 +73,7 @@
    "raised": 670,
    "question": "What's the catch with \"no charge\"?",
    "version": "Say",
-   "why": "its written answer says 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement (/nda/) now says what Anthropic keeps under each of its terms, so the spoken answer, which does not say it, is used",
+   "why": "its written answer not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\"",
    "answer": "There's no card and no trial that turns into a bill. You sign a confidentiality agreement and send three months of one client. What it costs you is your review time. If it isn't useful, we stop there.",
    "sentences": [
     [
@@ -175,7 +175,7 @@
    "raised": 311,
    "question": "Does \"48 hours\" mean anything in February? What if you miss it?",
    "version": "Say",
-   "why": "its written answer says machine time is 1 to 3 minutes for three months; /proof/ shows up to 3.7 minutes from papers to a checked result, so the spoken answer, which gives no figure, is used",
+   "why": "its written answer not passed by QA yet: \"My reading time is estimated, not measured: we do not have that yet.\"",
    "answer": "The machine part takes minutes; the 48 hours are for my reading. They start when we have everything, and stop while we wait on you. When a week is full, I tell you the start day before you send.",
    "sentences": [
     [
@@ -227,6 +227,34 @@
    ]
   },
   {
+   "n": 10,
+   "raised": 147,
+   "question": "How right are the categories, not just the ties?",
+   "version": "Say",
+   "why": "its written answer not passed by QA yet: \"On made-up businesses, our three-month test sets had 98.24 to 99.83 percent of lines in the right category; our proof page shows each set, and where one missed our bar.\"",
+   "answer": "A tie proves every line is there, not that every category is right. Where the statements don't say, you get a question, never a guess. A client you already finished: you check our three months against your own books.",
+   "sentences": [
+    [
+     "A tie proves every line is there, not that every category is right.",
+     [
+      "not a claim"
+     ]
+    ],
+    [
+     "Where the statements don't say, you get a question, never a guess.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "A client you already finished: you check our three months against your own books.",
+     [
+      "a promise we can keep"
+     ]
+    ]
+   ]
+  },
+  {
    "n": 11,
    "raised": 138,
    "question": "Our tax clients: don't we need their written section 7216 consent first?",
@@ -258,18 +286,40 @@
    "n": 12,
    "raised": 138,
    "question": "Can we test you on a tax client we already finished?",
-   "version": "Say",
-   "why": "its written answer promises 'the comparison page', which is made only when the firm sends its own finished books, and no page of the site names it; the spoken answer says the firm checks us against its own books",
-   "answer": "Only if that client has signed consent, because I work from India. Otherwise a bookkeeping-only client you finished works the same way: you check our three months against your own books.",
+   "version": "Write",
+   "why": null,
+   "answer": "If it is a tax client, only with the client's written consent, since I work from India; a lawyer's view on it: we do not have that yet. Otherwise a bookkeeping-only client you finished works the same way: you check our three months against your own books.",
    "sentences": [
     [
-     "Only if that client has signed consent, because I work from India.",
+     "If it is a tax client, only with the client's written consent, since I work from India; a lawyer's view on it: we do not have that yet.",
      [
       "a promise we can keep"
      ]
     ],
     [
      "Otherwise a bookkeeping-only client you finished works the same way: you check our three months against your own books.",
+     [
+      "a promise we can keep"
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "raised": 133,
+   "question": "How long does our side take: covering names, answering questions, reviewing?",
+   "version": "Say",
+   "why": "its written answer not passed by QA yet: \"Your side is covering names, answering our questions and reviewing.\"",
+   "answer": "We have not measured it, so the honest answer is: we do not have that yet. I will ask how long your review took, so the next firm gets a real number.",
+   "sentences": [
+    [
+     "We have not measured it, so the honest answer is: we do not have that yet.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "I will ask how long your review took, so the next firm gets a real number.",
      [
       "a promise we can keep"
      ]
@@ -307,104 +357,23 @@
      ]
     ]
    ]
-  },
-  {
-   "n": 16,
-   "raised": 85,
-   "question": "Who is Akhil, professionally, and how do we reach him?",
-   "version": "Write",
-   "why": null,
-   "answer": "I'm Akhil Varma, Merchient's founder, working from India. I am not a CPA or an enrolled agent: an accounting credential, we do not have that yet. Your firm's reviewer approves every result. A phone number you can call: we do not have that yet; email reaches me, and I can call you at a time you name.",
-   "sentences": [
-    [
-     "I'm Akhil Varma, Merchient's founder, working from India.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "I am not a CPA or an enrolled agent: an accounting credential, we do not have that yet.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "Your firm's reviewer approves every result.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "A phone number you can call: we do not have that yet; email reaches me, and I can call you at a time you name.",
-     [
-      "a promise we can keep"
-     ]
-    ]
-   ]
-  },
-  {
-   "n": 18,
-   "raised": 84,
-   "question": "Has any real firm used this? Can we call one? Do you have a client list?",
-   "version": "Say",
-   "why": "its written answer ends 'on your own client, against your own books', which holds only for a client whose catch-up the firm already finished; the spoken answer says to choose that client to check us",
-   "answer": "No. We're a new service, and no real firm's files have been through it yet. References: we do not have that yet. So test us on a bookkeeping-only client you already finished, and check us against your own books.",
-   "sentences": [
-    [
-     "No.",
-     []
-    ],
-    [
-     "We're a new service, and no real firm's files have been through it yet.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "References: we do not have that yet.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "So test us on a bookkeeping-only client you already finished, and check us against your own books.",
-     [
-      "a promise we can keep"
-     ]
-    ]
-   ]
   }
  ],
  "left_out": [
   {
    "n": 5,
    "question": "Who sees our clients' files, and where do they sit?",
-   "reason": "both answers say what Anthropic keeps is not known yet ('What Anthropic keeps: we do not have that yet'; 'What Anthropic keeps, and how long: we do not have that yet'); section 8 of our agreement now says it under each of Anthropic's terms"
+   "reason": "written answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\"; spoken answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\""
   },
   {
    "n": 9,
    "question": "Will you sign an agreement with no blanks? Has a lawyer read it?",
-   "reason": "both answers say our confidentiality agreement still has blanks; the agreement on /nda/ (the accounts lane's, R4) has none"
-  },
-  {
-   "n": 10,
-   "question": "How right are the categories, not just the ties?",
-   "reason": "its written answer gives a three-month range (99.83 to 100 percent of lines) that /proof/'s three-month sets (98.24 to 99.83 percent) no longer support, and a full-year figure (83.6 percent) /proof/ does not show; and its spoken answer promises our categories next to the firm's, which needs the firm's own finished books"
-  },
-  {
-   "n": 13,
-   "question": "How long does our side take: covering names, answering questions, reviewing?",
-   "reason": "both answers say a practice result carried 5 to 14 questions; the practice lane's results carry 5 to 17"
+   "reason": "written answer: not passed by QA yet: \"Our confidentiality agreement is on our website, with no blanks left to fill; its one open point is which of Anthropic's terms apply, and I tell you that in writing before any file.\"; spoken answer: not passed by QA yet: \"Our confidentiality agreement is on our website, with no blanks left to fill.\""
   },
   {
    "n": 14,
    "question": "Why do client files go through your cold-email tool? Can we use only an upload link?",
-   "reason": "both answers say 'What Anthropic keeps: we do not have that yet'; section 8 of our agreement now says it under each of Anthropic's terms"
-  },
-  {
-   "n": 17,
-   "question": "How long until our files are deleted everywhere, and will you confirm it?",
-   "reason": "both answers say a fixed number of days in the agreement and what Anthropic keeps are not there yet; the agreement now says 7 days (section 7) and what Anthropic keeps (section 8)"
+   "reason": "written answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\"; spoken answer: not passed by QA yet: \"Anthropic keeps what we send for 30 days, up to 2 years if its safety systems flag a session, and longer only where the law requires it.\""
   }
  ]
 }
