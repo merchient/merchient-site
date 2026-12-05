@@ -158,10 +158,10 @@ TRACE = {
         ("Anthropic's copy is deleted on Anthropic's terms, not by us.", 'source',
          [(SEC, "Anthropic's copy is deleted on Anthropic's terms"), (AGR, "Where we cannot delete a copy ourselves (Anthropic's)")],
          None),  # R5: the plan's section 6 and the agreement's section 7
-        ("The answers from the AI service that our software saves on Akhil's computer are on the checklist too; a practice "
-         "job that shows them deleted: not yet.", 'not yet',
-         [(DS, 'it is on the deletion checklist, and a practice job that shows it deleted: not yet'),
-          (PLACES, 'model_cache')], None),  # R5: the accounts lane's data sheet of 23:20
+        ("The answers from the AI service that our software saves on Akhil's computer are on the checklist too, and the "
+         "delete note on a drill job names them and shows them deleted.", 'source',
+         [(DS, 'it is on the deletion checklist, and the delete note on a drill job names it and shows it deleted'),
+          (PLACES, 'model_cache')], None),  # R8: the data sheet of 11:08 (R5: "not yet")
         ("When we delete a job, the rules we learned about your client's payees go with it, unless you ask us in writing "
          "to keep them for the client's next job.", 'source',
          [(DESK, 'the firm did not ask in writing to keep them'), (DESK, 'kept only because the firm asked in writing')],
