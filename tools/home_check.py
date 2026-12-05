@@ -71,8 +71,7 @@ EXPECTED = [
     TRUE_SENTENCE,
     TERMS_LINE,
     'When you email files, copies also sit in our mailbox and in the inbox of Instantly, the service our emails are '
-    'sent through; once our handover link opens, files sent through it sit on its server. Deleting covers every one of '
-    "them. What Anthropic's service keeps is set by Anthropic's terms, not by us.",  # K4b reviews 5 and 6
+    "sent through. Deleting covers every one of them. What Anthropic's service keeps is set by Anthropic's terms, not by us.",  # K4b reviews 5 and 6
     'The catch-up, step by step · Your data · Client consent for work outside the US',
     'Merchient is the trade name of Orbline LLC, 30 N Gould St, Ste R, Sheridan, WY 82801, USA.',
     ' '.join(label for _t, label in build.NAV),

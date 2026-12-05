@@ -64,15 +64,12 @@ APP_R5 = os.path.join(CODE, 'merchient-emailkit', 'out', 'R5-app-report.md')
 SIGNIN = os.path.join(CODE, 'merchient-app', 'app', 'handover', 'workspace', 'signin.py')
 UPLOAD_ROWS_ALL = {
     'email': {
-        'where': [('Once our handover link opens, and you use it: on its server (api.merchient.com, a Google Cloud machine).',
-                   'source', [(K12V, 'Handover files would sit on api.merchient.com, a Google Cloud machine'),
-                              (DEPLOY, 'Google Cloud')],
-                   [('api.merchient.com',), ('Not open yet',)])],
-        'delete': [("Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly's inbox, on the "
-                    "handover link's server and on Akhil's computer.", 'source',
-                    [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"'), (PLACES, '"key": "handover"')],
-                    [('mailbox',), ('Instantly',), ('upload link',), ('computer',)])],
-        'twofactor': [('Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.',
+        'where': [],  # R9: no upload-link line until a link exists (QA's R8 item 8)
+        'delete': [("Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly's inbox and on "
+                    "Akhil's computer.", 'source',
+                    [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"')],
+                    [('mailbox',), ('Instantly',), ('computer',)])],
+        'twofactor': [('Two-factor sign-in on the mailbox and Instantly: not yet confirmed in writing.',
                        'not yet', [(DS, 'not yet confirmed in writing')], None)],
     },
     'open': {

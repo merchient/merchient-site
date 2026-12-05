@@ -82,8 +82,7 @@ UPLOADED = ('your-data/index.html', 'test-us/index.html')
 UPLOAD_RE = re.compile(r'(<!-- upload:([a-z]+) -->)(.*?)(<!-- /upload:\2 -->)', re.S)
 UPLOAD_TEXT = {
     ('your-data/index.html', 'where'): {
-        'email': '<li><strong>Once our handover link opens, and you use it:</strong> on its server (api.merchient.com, '
-                 'a Google Cloud machine).</li>',
+        'email': '',  # R9: the upload-link line is dropped until a link exists (QA's R8 item 8)
         'open': '<li><strong>When you send them through your firm\'s page on our upload site:</strong> on its server, '
                 'files.merchient.com, a Google Cloud machine in Iowa, USA, where each job\'s files are sealed with a key of '
                 'their own. You sign in to your firm\'s page in two steps: a code sent to your email address, then a code '
@@ -91,8 +90,8 @@ UPLOAD_TEXT = {
                 'with your first name and your firm\'s name; each code works for 60 minutes.</li>',
     },
     ('your-data/index.html', 'delete'): {
-        'email': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox, on '
-                 'the handover link\'s server and on Akhil\'s computer. Akhil deletes each one by hand, and we confirm '
+        'email': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox and on '
+                 'Akhil\'s computer. Akhil deletes each one by hand, and we confirm '
                  'each place to you in writing. Nothing deletes on its own. Anthropic\'s copy is deleted on Anthropic\'s '
                  'terms, not by us.</p>',
         'open': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox, on '
@@ -102,7 +101,7 @@ UPLOAD_TEXT = {
                 'files on that server at once; the copies elsewhere are deleted as above.</p>',
     },
     ('your-data/index.html', 'twofactor'): {
-        'email': '<p>Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.</p>',
+        'email': '<p>Two-factor sign-in on the mailbox and Instantly: not yet confirmed in writing.</p>',
         'open': '<p>A second sign-in step on our own accounts (the mailbox, Instantly and the Google Cloud account behind '
                 'the upload site): not yet confirmed in writing.</p>',
     },
