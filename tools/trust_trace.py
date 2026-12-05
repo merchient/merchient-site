@@ -61,6 +61,7 @@ TERMS_ROW = (build.TERMS[CASE], 'source',
 # trust_check fails a flip to 'open' until the accounts lane's data sheet says it.
 OPEN_DOC = os.path.join(CODE, 'merchient-app', 'docs', 'HANDOVER-OPEN.md')
 APP_R5 = os.path.join(CODE, 'merchient-emailkit', 'out', 'R5-app-report.md')
+SIGNIN = os.path.join(CODE, 'merchient-app', 'app', 'handover', 'workspace', 'signin.py')
 UPLOAD_ROWS_ALL = {
     'email': {
         'where': [('Once our handover link opens, and you use it: on its server (api.merchient.com, a Google Cloud machine).',
@@ -71,23 +72,34 @@ UPLOAD_ROWS_ALL = {
                     "handover link's server and on Akhil's computer.", 'source',
                     [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"'), (PLACES, '"key": "handover"')],
                     [('mailbox',), ('Instantly',), ('upload link',), ('computer',)])],
+        'twofactor': [('Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.',
+                       'not yet', [(DS, 'not yet confirmed in writing')], None)],
     },
     'open': {
-        'where': [("When you send them through our upload page: on its server, files.merchient.com, a Google Cloud "
-                   "machine in Iowa, USA, where each job's files are sealed with a key of their own.", 'source',
+        'where': [("When you send them through your firm's page on our upload site: on its server, files.merchient.com, "
+                   "a Google Cloud machine in Iowa, USA, where each job's files are sealed with a key of their own.",
+                   'source',
                    [(OPEN_DOC, 'files.merchient.com'), (OPEN_DOC, '(Iowa, USA)'), (OPEN_DOC, 'AES-256-GCM, a key per job')],
                    [('files.merchient.com',)]),
-                  ('You sign in to the page in two steps: a code sent to your email address, then a code from an '
+                  ("You sign in to your firm's page in two steps: a code sent to your email address, then a code from an "
                    'authenticator app.', 'source',
                    [(APP_R5, 'Step 1, an emailed code'), (APP_R5, 'Step 2, an authenticator app')],
-                   [('authenticator',)])],
+                   [('authenticator',)]),
+                  ("For now Akhil sends each sign-in code by hand from our mailbox, in an email with your first name and "
+                   "your firm's name; each code works for 60 minutes.", 'source',
+                   [(OPEN_DOC, 'each sign-in code is a draft you send from your own mailbox'), (SIGNIN, 'Merchient workspace'),
+                    (APP_R5, 'Works once, for 60 minutes')], None)],
         'delete': [("Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly's inbox, on "
                     "our upload page's server (files.merchient.com) and on Akhil's computer.", 'source',
                     [(PLACES, '"key": "mailbox"'), (PLACES, '"key": "instantly"'), (PLACES, '"key": "handover"'),
                      (OPEN_DOC, 'files.merchient.com')],
                     [('mailbox',), ('Instantly',), ('files.merchient.com',), ('computer',)]),
-                   ("On the upload page, your firm's owner can also delete a job's files there at once.", 'source',
-                    [(APP_R5, "the owner's alone")], None)],
+                   ("On your firm's page, its owner can also delete a job's files on that server at once; the copies "
+                    "elsewhere are deleted as above.", 'source',
+                    [(APP_R5, "the owner's alone"), (APP_R5, 'It names the copies outside')], None)],
+        'twofactor': [("A second sign-in step on our own accounts (the mailbox, Instantly and the Google Cloud account behind "
+                       "the upload site): not yet confirmed in writing.", 'not yet',
+                       [(SEC, 'A second sign-in step on our Google Cloud account: not yet confirmed in writing.')], None)],
     },
 }
 UPLOAD_ROWS = UPLOAD_ROWS_ALL[build.UPLOAD]
@@ -150,8 +162,10 @@ TRACE = {
          "job that shows them deleted: not yet.", 'not yet',
          [(DS, 'it is on the deletion checklist, and a practice job that shows it deleted: not yet'),
           (PLACES, 'model_cache')], None),  # R5: the accounts lane's data sheet of 23:20
-        ("The rules we learn about your client's payees, kept for the next job, stay unless you ask for those to go too.",
-         'source', [(DESK, 'for the next job) stay in'), (DESK, 'If the firm asked for everything to go')], None),
+        ("When we delete a job, the rules we learned about your client's payees go with it, unless you ask us in writing "
+         "to keep them for the client's next job.", 'source',
+         [(DESK, 'the firm did not ask in writing to keep them'), (DESK, 'kept only because the firm asked in writing')],
+         None),  # R6: the desk's rule since its R6 (they went with the job unless kept in writing)
         ('If your files were seen or taken by someone who should not have them, we tell you in writing within 72 hours '
          'of learning it, with what we know then.', 'source',
          [(AGR, 'The receiver tells the sender in writing within 72 hours of learning'), (AGRC, '"breach_notice_hours": 72')],
@@ -164,8 +178,7 @@ TRACE = {
         ('Our written security plan, of 4 December 2026, is on our Security page.', 'source',
          [(DS, 'A written security plan: ours, of 4 December 2026'), (SEC, '# Our written security plan'),
           (R5, "From the accounts lane's written security plan when it exists")], None),  # R5
-        ('Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.', 'not yet',
-         [(DS, 'not yet confirmed in writing')], None),
+        *UPLOAD_ROWS['twofactor'],
         ('One person reads every result.', 'source', [(DS, 'one person reads every result')], [('one person reads every result',)]),
         ('If Akhil is ill or away, new jobs pause, and we tell you the day we can start.', 'source',
          [(R3, 'who covers if Akhil is away (new jobs pause; no backup person yet)'),

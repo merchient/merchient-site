@@ -37,7 +37,9 @@ BLOCK = re.compile(r'(<!-- questions -->)(.*?)(<!-- /questions -->)', re.S)
 COUNT = 12
 PASSING = {'true and shown', 'a promise we can keep', 'not a claim'}
 UNTRUE = {  # sha256 of an answer's text -> why it is not used: R5's evidence reviews of the content lane's file at its
-           # commit a512a32 (4 Dec 2026, 11:33). Each was rewritten in R6; the old text never comes back.
+           # commit a512a32 (4 Dec 2026, 11:33). Each was rewritten in R6; the old text never comes back. R6's review
+           # adds one that is true but does not answer its question.
+    '44bef13c7668aecff63ed2007bcf0db85cf3bee216269a5ec1c1869c1ec0b2ad': 'question 10, spoken answer (R6 review): it does not answer its question: it gives no measure of how right the categories are, and no gap line (/proof/ has the figures)',
     'ad2aa0a1b8a0d9aa2b0084558c63a7c0b4d375735f8debaa7d2d8cc7847f9ac9': 'question 3, written answer: says \'What Anthropic keeps: we do not have that yet\'; section 8 of our agreement says what Anthropic keeps under each of its terms',
     '1a215202eef10caefdfdb59949dfb3f53f53f92dd6ae07a2df40cc67bb7fa920': 'question 5, written answer: says \'What Anthropic keeps, and how long: we do not have that yet\'; section 8 of our agreement says it under each of Anthropic\'s terms',
     '19a8dcf93574ce17258677398dffab62f441e408b17334cc588da08e5dc05190': 'question 5, spoken answer: says \'What Anthropic keeps: we do not have that yet\'; section 8 of our agreement says it under each of Anthropic\'s terms',

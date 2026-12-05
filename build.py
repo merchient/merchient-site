@@ -81,10 +81,11 @@ UPLOAD_TEXT = {
     ('your-data/index.html', 'where'): {
         'email': '<li><strong>Once our handover link opens, and you use it:</strong> on its server (api.merchient.com, '
                  'a Google Cloud machine).</li>',
-        'open': '<li><strong>When you send them through our upload page:</strong> on its server, files.merchient.com, '
-                'a Google Cloud machine in Iowa, USA, where each job\'s files are sealed with a key of their own. You sign '
-                'in to the page in two steps: a code sent to your email address, then a code from an authenticator '
-                'app.</li>',
+        'open': '<li><strong>When you send them through your firm\'s page on our upload site:</strong> on its server, '
+                'files.merchient.com, a Google Cloud machine in Iowa, USA, where each job\'s files are sealed with a key of '
+                'their own. You sign in to your firm\'s page in two steps: a code sent to your email address, then a code '
+                'from an authenticator app. For now Akhil sends each sign-in code by hand from our mailbox, in an email '
+                'with your first name and your firm\'s name; each code works for 60 minutes.</li>',
     },
     ('your-data/index.html', 'delete'): {
         'email': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox, on '
@@ -94,16 +95,22 @@ UPLOAD_TEXT = {
         'open': '<p>Deleting covers the copies on our checklist: in the mailbox you wrote to, in Instantly\'s inbox, on '
                 'our upload page\'s server (files.merchient.com) and on Akhil\'s computer. Akhil deletes each one by '
                 'hand, and we confirm each place to you in writing. Nothing deletes on its own. Anthropic\'s copy is '
-                'deleted on Anthropic\'s terms, not by us. On the upload page, your firm\'s owner can also delete a '
-                'job\'s files there at once.</p>',
+                'deleted on Anthropic\'s terms, not by us. On your firm\'s page, its owner can also delete a job\'s '
+                'files on that server at once; the copies elsewhere are deleted as above.</p>',
+    },
+    ('your-data/index.html', 'twofactor'): {
+        'email': '<p>Two-factor sign-in on the mailbox, Instantly and the upload machine: not yet confirmed in writing.</p>',
+        'open': '<p>A second sign-in step on our own accounts (the mailbox, Instantly and the Google Cloud account behind '
+                'the upload site): not yet confirmed in writing.</p>',
     },
     ('test-us/index.html', 'start'): {
         'email': '<p>To start, write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a>.</p>',
         'open': '<p>To start, write to <a href="mailto:akhil@merchient.com">akhil@merchient.com</a>. Once we have set '
                 'up your firm\'s page, you can send the files there instead of by email: at '
                 '<a href="https://files.merchient.com/w">files.merchient.com/w</a> you sign in in two steps, a code sent '
-                'to your email address and then a code from an authenticator app on your phone. Files sent there do '
-                'not pass through our mailbox or Instantly.</p>',
+                'to your email address and then a code from an authenticator app on your phone. For now Akhil sends each '
+                'code by hand, so one can take a while outside his working hours; each works for 60 minutes. Files sent '
+                'there do not pass through our mailbox or Instantly.</p>',
     },
 }
 

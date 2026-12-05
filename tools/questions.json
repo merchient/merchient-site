@@ -3,7 +3,7 @@
  "source_sha256": "03bc68e3ed5f95ecb989eb1b476ea19ce34738c60fbab5d53dfa7efb89af0864",
  "source_written": "05 Dec 2026 07:51",
  "qa_table": "merchient-qa/state/cleanup/judged.tsv",
- "qa_read": "05 Dec 2026 07:54",
+ "qa_read": "05 Dec 2026 07:59",
  "questions": [
   {
    "n": 1,
@@ -227,34 +227,6 @@
    ]
   },
   {
-   "n": 10,
-   "raised": 147,
-   "question": "How right are the categories, not just the ties?",
-   "version": "Say",
-   "why": "its written answer not passed by QA yet: \"On made-up businesses, our three-month test sets had 98.24 to 99.83 percent of lines in the right category; our proof page shows each set, and where one missed our bar.\"",
-   "answer": "A tie proves every line is there, not that every category is right. Where the statements don't say, you get a question, never a guess. A client you already finished: you check our three months against your own books.",
-   "sentences": [
-    [
-     "A tie proves every line is there, not that every category is right.",
-     [
-      "not a claim"
-     ]
-    ],
-    [
-     "Where the statements don't say, you get a question, never a guess.",
-     [
-      "a promise we can keep"
-     ]
-    ],
-    [
-     "A client you already finished: you check our three months against your own books.",
-     [
-      "a promise we can keep"
-     ]
-    ]
-   ]
-  },
-  {
    "n": 11,
    "raised": 138,
    "question": "Our tax clients: don't we need their written section 7216 consent first?",
@@ -357,6 +329,40 @@
      ]
     ]
    ]
+  },
+  {
+   "n": 16,
+   "raised": 85,
+   "question": "Who is Akhil, professionally, and how do we reach him?",
+   "version": "Write",
+   "why": null,
+   "answer": "I'm Akhil Varma, Merchient's founder, working from India. I am not a CPA or an enrolled agent: an accounting credential, we do not have that yet. Your firm's reviewer approves every result. A phone number you can call: we do not have that yet; email reaches me, and I can call you at a time you name.",
+   "sentences": [
+    [
+     "I'm Akhil Varma, Merchient's founder, working from India.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "I am not a CPA or an enrolled agent: an accounting credential, we do not have that yet.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "Your firm's reviewer approves every result.",
+     [
+      "a promise we can keep"
+     ]
+    ],
+    [
+     "A phone number you can call: we do not have that yet; email reaches me, and I can call you at a time you name.",
+     [
+      "a promise we can keep"
+     ]
+    ]
+   ]
   }
  ],
  "left_out": [
@@ -369,6 +375,11 @@
    "n": 9,
    "question": "Will you sign an agreement with no blanks? Has a lawyer read it?",
    "reason": "written answer: not passed by QA yet: \"Our confidentiality agreement is on our website, with no blanks left to fill; its one open point is which of Anthropic's terms apply, and I tell you that in writing before any file.\"; spoken answer: not passed by QA yet: \"Our confidentiality agreement is on our website, with no blanks left to fill.\""
+  },
+  {
+   "n": 10,
+   "question": "How right are the categories, not just the ties?",
+   "reason": "written answer: not passed by QA yet: \"On made-up businesses, our three-month test sets had 98.24 to 99.83 percent of lines in the right category; our proof page shows each set, and where one missed our bar.\"; spoken answer: question 10, spoken answer (R6 review): it does not answer its question: it gives no measure of how right the categories are, and no gap line (/proof/ has the figures)"
   },
   {
    "n": 14,

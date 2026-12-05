@@ -12,7 +12,10 @@ fills each upload slot of /your-data/ and /test-us/ with that case's text (UPLOA
      the current version has survives;
   4. built with the 'open' setting, a sentence of /your-data/ has no row in the trace (tools/trust_trace.py), so the
      day it flips, trust_check would stop the push;
-  5. the 'open' version links outside the site anywhere but https://files.merchient.com/w.
+  5. the 'open' version links outside the site anywhere but https://files.merchient.com/w;
+  6. the setting is 'open' while the site still says otherwise elsewhere: /security/ (the accounts lane's plan, word for
+     word) does not name files.merchient.com or still says the upload link is not open, or the app's contact address
+     (its config/app.json, read only) is not akhil@merchient.com (the app names hello@, a retired address on this site).
 It also prints, as a plain line, what the accounts lane's data sheet must name before the setting can go to 'open'
 (trust_check compares the open version's promises with it on that day).
 """
@@ -30,6 +33,27 @@ import trust_check  # noqa: E402
 import trust_trace  # noqa: E402
 
 OPEN_LINKS = {'https://files.merchient.com/w'}
+APP_CONFIG = os.path.join(os.path.expanduser('~'), 'code', 'merchient-app', 'config', 'app.json')
+STALE_ON_OPEN = ('it is not open yet', 'Today files arrive by email')  # /security/ words that end the day it opens
+
+
+def open_day():
+    """What else must hold before the setting goes to 'open' (and does not yet, today)."""
+    out = []
+    sec = text_of(open(os.path.join(ROOT, 'security', 'index.html'), encoding='utf-8').read())
+    if 'files.merchient.com' not in sec or any(w in sec for w in STALE_ON_OPEN):
+        out.append('/security/ names files.merchient.com and no longer says the upload link is not open (the accounts '
+                   'lane rewords its plan; then python3 -I tools/make_security.py)')
+    try:
+        import json
+        conf = json.load(open(APP_CONFIG, encoding='utf-8'))
+        contacts = sorted({v.get(k) for v in conf.values() if isinstance(v, dict) for k in ('contact', 'reply_to')
+                           if v.get(k)})
+    except (OSError, ValueError):
+        contacts = ['(not readable)']
+    if contacts != ['akhil@merchient.com']:
+        out.append('the app\'s contact address is akhil@merchient.com (it is %s)' % ', '.join(contacts))
+    return out
 
 
 def text_of(html):
@@ -102,6 +126,9 @@ def main():
     sheet = trust_check.data_sheet()
     body = trust_check.norm(open(sheet, encoding='utf-8', errors='replace').read()) if sheet else ''
     lacking = [f for f in facts if trust_check.norm(f) not in body]
+    later = open_day()
+    if case == 'open':
+        problems += ['the upload page is set to open, but not yet: ' + x for x in later]
     for p in problems:
         print('FAIL  ' + p)
     print('upload_check: the setting is %s (%s); %d sentences only the %s version has, on none of %d published files; '
@@ -109,8 +136,9 @@ def main():
               case, 'files come by email' if case == 'email' else 'files.merchient.com is open', len(leaked), other,
               len(files), len(have), 'all well' if not problems else '%d problem(s)' % len(problems)))
     if case == 'email':
-        print('upload_check: before the setting goes to open, the accounts lane\'s data sheet must also name: %s'
-              % (', '.join(lacking) if lacking else 'nothing more'))
+        print('upload_check: before the setting goes to open: the accounts lane\'s data sheet names %s; %s; and the '
+              'machine\'s snapshots are checked (the app lane\'s HANDOVER-OPEN.md, step 1)' % (
+                  ', '.join(lacking) if lacking else '(done)', '; '.join(later) if later else '(the rest holds)'))
     return 1 if problems else 0
 
 
