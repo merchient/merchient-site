@@ -45,7 +45,6 @@ Copies of the files sit only in these places:
   - our email mailbox, if the Firm emails the files;
   - Instantly, the service our email goes through, which keeps a copy of every message and
     attachment in its inbox (Unibox);
-  - the host of our upload link, if the Firm uses the link instead of email;
   - the computer where the work is done;
   - Anthropic's Claude service, while it reads them, and afterwards as section 8 says.
 
@@ -65,8 +64,8 @@ section 7216 of the Internal Revenue Code.
 The Firm may have to oversee its service providers under the FTC's Safeguards Rule (16 CFR part
 314). So, for the Firm's files, we:
 
-  - keep safeguards in place suited to client financial records, and tell the Firm what they are
-    when it asks;
+  - keep safeguards in place suited to client financial records, as our written security plan sets
+    them out; we send the plan with this agreement;
   - use them only to do the Firm's job;
   - answer the Firm's reasonable questions about how we keep them, so that it can review us from
     time to time;

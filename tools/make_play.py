@@ -44,7 +44,8 @@ FIGURES = {
     'lines': (r'Before: (\d+) bank and card lines', 'comma'),
     'notin': (r"(\d+) of them not in the client's books at all", 'comma'),
     'tie': (r'(\d+) account-months tie', 'plain'),
-    'named': (r'(\d+) show the difference and why', 'plain'),
+    # R10: the rebuilt sample (practice lane, 6 Dec 00:05) says "2 cannot be tied: no balance printed" (QA's K12 gate)
+    'named': (r'(\d+) cannot be tied: no balance printed', 'plain'),
     'dup': (r'duplicate entries in the books removed: (\d+)', 'plain'),
     'stax': (r'sales tax payments booked as expense: (\d+)', 'plain'),
     'draw': (r'owner draws booked as expense: (\d+)', 'plain'),
@@ -107,17 +108,19 @@ def figures():
 CONTENT = [
     (0, 6, 'A made-up business, {months} months behind, with its own messy books. A real run.', 'A made-up business, 12 months behind, with its own messy books. A real run.'),
     (6, 14, "{files} files in. {lines} bank and card lines, {notin} not in the client's books.", "42 files in. 4,025 bank and card lines, 2,347 not in the client's books."),
-    (14, 24, 'Statements: {tie} account-months tie to the cent. {named} show the difference and why.', 'Statements: 34 account-months tie to the cent. 2 show the difference and why.'),
+    # R10: step 3 is the content lane's caption 3 (copy/cleanup/2026-12-04/r9/site-asks.json, 06 Dec 00:13, sha256
+    # 6bc993f2...9e63), word for word; QA's table of 06 Dec 00:36 judges it "true and shown" (caption3-carried)
+    (14, 24, 'Statements: {tie} account-months tie; {named} card months had no closing balance printed and carry to the next, which ties.', 'Statements: 34 account-months tie; 2 card months had no closing balance printed and carry to the next, which ties.'),
     (24, 32, "What we fixed in the client's books: {dup} duplicates, {stax} sales tax payments expensed.", "What we fixed in the client's books: 6 duplicates, 4 sales tax payments expensed."),
     (32, 39, "{held} lines wait for the firm's answer instead of a guess.", "9 lines wait for the firm's answer instead of a guess."),
     (39, 45, 'A made-up business. Our promise: {hours} hours, not counting time we wait on you.', 'A made-up business. Our promise: 48 hours, not counting time we wait on you.'),
 ]
 
 
-# QA cut a caption (its K12 gate of 11:16): step 3 said "tie to the cent" without "or we show the difference". Until the
-# content lane rewrites it, step 3 is the sentence QA passes, the sample's own page 2 words, with its figures.
-OVERRIDE = {3: 'Every month ties to the bank statement to the cent, or we show the difference and why: {tie} '
-               'account-months tie, {named} show the difference and why.'}
+# Where QA cut a caption, the sentence QA passes instead. R8 put the sample's page 2 sentence on step 3; QA's K12 gate of
+# 6 Dec 00:37 cut that too ("2 show the difference": the 2 are card months with no balance printed). R10 takes the
+# content lane's caption 3 into CONTENT, so nothing is overridden now.
+OVERRIDE = {}
 
 
 def captions():
