@@ -172,8 +172,9 @@ TRACE = {
         ('We have no insurance yet: no E&O cover and no cyber cover.', 'not yet',
          [(R3, 'insurance (none yet, said plainly)'), (DS, 'no professional liability (E&O) or cyber cover yet')], None),
         ('We do not have a SOC 2 report yet either.', 'not yet', [(K12V, 'No SOC 2 or E&O yet: true')], None),
-        ('Our written security plan, of 4 December 2026, is on our Security page.', 'source',
-         [(DS, 'A written security plan: ours, of 4 December 2026'), (SEC, '# Our written security plan'),
+        # R10: no date: the data sheet says the plan is of 4 December, the plan itself 'As of 5 December 2026'
+        ('Our written security plan is on our Security page.', 'source',
+         [(DS, 'A written security plan: ours'), (SEC, '# Our written security plan'),
           (R5, "From the accounts lane's written security plan when it exists")], None),  # R5
         *UPLOAD_ROWS['twofactor'],
         ('One person reads every result.', 'source', [(DS, 'one person reads every result')], [('one person reads every result',)]),
