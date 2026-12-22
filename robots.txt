@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /samples/
 
 Sitemap: https://merchient.com/sitemap.xml
